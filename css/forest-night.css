@@ -155,3 +155,22 @@ body .site-footer { color:#0A110E; border-color:rgba(10,17,14,.16); }
 body .gradient-text { color:#0A110E!important; }
 body .brand-name .gradient-text { color:#FF4A2A!important; }
 body .emblem-stage { background:transparent; }
+
+/* Minimal homepage modules */
+#work,#about,#academics { padding-block:36px; border-top:1px solid #DCE1DD; }
+#work .section-heading,#about .section-heading,#academics .section-heading { margin-bottom:22px; }
+#work .work-preview { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:16px; }
+#work .preview-card { min-height:0; padding:16px; gap:8px; border:1px solid #DCE1DD; border-radius:8px; background:#FFFFFF; box-shadow:none; }
+#work .preview-card::before,#work .preview-card::after { display:none; }
+#work .preview-image { width:100%; height:130px; object-fit:cover; border-radius:4px; }
+#work .preview-card h3,#academics h3 { color:#0A110E; }
+#work .preview-card:hover { border-color:#FF4A2A; box-shadow:none; transform:translateY(-2px); }
+#about .about-grid { display:block; }
+#about .interest-list { display:flex; flex-wrap:wrap; gap:8px; }
+#about .interest-list span { color:#0A110E; background:#FFFFFF; border:1px solid #DCE1DD; border-radius:20px; padding:7px 12px; }
+#academics .academic-strip { background:#FFFFFF; border:1px solid #DCE1DD; border-radius:8px; padding:20px; color:#0A110E; }
+#academics .academic-strip p { color:#47554E; }
+#work .project-meta,#academics .project-meta { color:#C72F16; }
+body .psychedelic-portal-link { display:flex; width:fit-content; margin:32px auto; padding:12px 20px; background:#0A110E!important; color:#FFFFFF!important; border:1px solid #0A110E; border-radius:6px; box-shadow:none; animation:none; }
+body .psychedelic-portal-link::before,body .psychedelic-portal-link::after { display:none!important; }
+body .psychedelic-portal-link:hover { background:#FF4A2A!important; color:#0A110E!important; }

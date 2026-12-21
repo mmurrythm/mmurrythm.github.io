@@ -122,3 +122,26 @@ h1 { letter-spacing:-.025em; }
 #language-switcher,#localized-language-links { background:#FFFFFF!important; color:#0A110E!important; border-color:var(--line)!important; }
 #language-switcher select,#localized-language-links select { background:#FFFFFF!important; color:#0A110E!important; }
 ::selection { background:#FF4A2A; color:#0A110E; }
+
+/* Readable light surfaces and display-family accents. */
+.gradient,.gradient-text {
+ background:none!important; -webkit-text-fill-color:currentColor!important;
+ color:#C72F16!important;
+}
+.intro h1,.hero h1 { font-family:var(--font-display); font-weight:400; }
+.brand-name,.site-header .brand,.header.site-unified .brand { font-family:var(--font-display); font-weight:400; }
+.brand-subtitle { font-family:var(--font-mono); }
+.eyebrow,.meta,.section-kicker { color:#C72F16; }
+body .ambient,body .background-art { background:#FFFFFF!important; }
+body .record-card,body .skill-item,body .profile-widget,body .identity-panel,body .article {
+ background:#FFFFFF!important; color:#0A110E; border-color:var(--line);
+}
+body .record-card h2,body .record-card h3,body .skill-item,body .profile-widget h3,
+body .identity-panel h2,body .article h2 { color:#0A110E; }
+body .record-card p,body .profile-widget p,body .identity-panel p { color:#47554E; }
+body .card:not(.seibishi-card):not(.schrodinger-card):not(.botanical-card):not(.maxwell-card):not(.graph-universe-card) {
+ background-color:#FFFFFF; color:#0A110E;
+}
+body .card:not(.seibishi-card):not(.schrodinger-card):not(.botanical-card):not(.maxwell-card):not(.graph-universe-card) h3 { color:#0A110E; }
+body .card:not(.seibishi-card):not(.schrodinger-card):not(.botanical-card):not(.maxwell-card):not(.graph-universe-card) p { color:#47554E; }
+body .site-header .nav-links a:hover,body .header.site-unified .links a:hover { color:#C72F16; }

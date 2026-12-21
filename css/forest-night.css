@@ -25,3 +25,20 @@ html[lang]:not([lang="en"]) body{background:radial-gradient(ellipse at 70% 5%,#2
 .header.site-unified .links a[aria-current=page],.site-header .nav-links a[aria-current=page]{color:#FF4A2A}
 .header.site-unified .links a[aria-current=page]::after,.site-header .nav-links a[aria-current=page]::after{background:#FF4A2A}
 .header.site-unified .menu,.site-header .menu-button{color:#FF4A2A}
+
+/* Static canvas for the portfolio. Keep foreground/text motion independent. */
+html, body, html[lang]:not([lang="en"]) body {
+  background: #0A110E !important;
+}
+body .background-art, body .ambient {
+  background: #0A110E !important;
+  animation: none !important;
+  pointer-events: none;
+}
+body .background-art::before, body .background-art::after,
+body .ambient::before, body .ambient::after {
+  content: none !important;
+  animation: none !important;
+}
+/* Electric vermilion is the single high-contrast accent on forest night. */
+:root { --bg: #0A110E; --cyan: #FF4A2A; --accent: #FF4A2A; --ac: #FF4A2A; }

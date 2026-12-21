@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap");
 /* Forest Night & Electric Vermilion — editorial tech */
 :root,:root[data-theme=dark]{
  color-scheme:dark; --bg:#0A110E;--ink:#edf2e9;--panel:rgba(17,30,23,.92);--panel-strong:#14231b;--panel-2:#14231b;--pn:rgba(17,30,23,.94);
@@ -42,3 +43,37 @@ body .ambient::before, body .ambient::after {
 }
 /* Electric vermilion is the single high-contrast accent on forest night. */
 :root { --bg: #0A110E; --cyan: #FF4A2A; --accent: #FF4A2A; --ac: #FF4A2A; }
+
+/* CANIM reference: display typography, technical labels, two-color contrast.
+   The supplied token sheet names CanimDisplay/CanimMono but contains no font
+   binaries. Use its specified web-font fallbacks until those are supplied. */
+:root {
+ --font-display: "CanimDisplay", "Space Grotesk", "Arial Black", sans-serif;
+ --font-mono: "CanimMono", "JetBrains Mono", ui-monospace, monospace;
+ --bg-panel:#0F1814; --text-primary:#F0F4F1; --text-muted:#9AA8A0;
+ --text:#F0F4F1; --muted:#9AA8A0; --mu:#9AA8A0;
+ --mono:var(--font-mono); --sans:var(--font-mono);
+ --line:rgba(240,244,241,.14); --ln:rgba(240,244,241,.14);
+}
+body { font-family:var(--font-mono); }
+h1,h2,h3,.brand-name,.site-header .brand,.header.site-unified .brand {
+ font-family:var(--font-display);
+}
+h1 { font-weight:700; letter-spacing:-.035em; }
+h2,h3 { font-weight:700; }
+.gradient-text {
+ background:none !important; -webkit-text-fill-color:currentColor !important;
+ color:#FF4A2A !important;
+}
+.site-header,.header.site-unified { background:#0A110E!important; border-bottom:1px solid var(--line)!important; }
+.site-header .brand,.header.site-unified .brand { color:#F0F4F1; font-weight:700; }
+.hero-description,.about-grid p,.intro p,.lead { color:var(--text-muted); }
+.hero-note { color:var(--text-muted); border-color:#FF4A2A; }
+.primary-link { background:#FF4A2A; color:#0A110E; }
+.primary-link:hover { background:#F0F4F1; }
+.preview-card,.academic-strip,.record-card,.skill-item,.profile-widget,.identity-panel {
+ background-color:#0F1814;
+}
+.preview-card::before { background:linear-gradient(120deg,#FF4A2A,#0A110E); }
+.preview-card::after { background:#0F1814; }
+.preview-card:hover::before,.preview-card:focus-within::before,.preview-card:active::before { animation:none; }

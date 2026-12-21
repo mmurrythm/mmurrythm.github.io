@@ -113,3 +113,102 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
  .site-header .nav-links,.header.site-unified .links{margin:0}
  .site-header .psychedelic-portal-link{display:none}
 }
+
+
+/* Exact global header specification, matched to the homepage reference image. */
+.site-header,.header.site-unified{
+  position:sticky!important;top:0!important;z-index:100!important;
+  height:74px!important;min-height:74px!important;
+  background:#fff!important;border-bottom:1px solid #aeb8b1!important;
+  backdrop-filter:none!important;
+}
+.site-header .navigation,.header.site-unified .nav{
+  width:min(1450px,calc(100% - 48px))!important;
+  min-height:73px!important;height:73px!important;margin:0 auto!important;
+  padding:0!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:28px!important;flex-wrap:nowrap!important;
+}
+.site-header .brand,.header.site-unified .brand{
+  display:inline-flex!important;align-items:center!important;gap:10px!important;
+  flex:0 0 auto!important;color:#0a110e!important;text-decoration:none!important;
+}
+.site-header .brand img,.header.site-unified .brand img{
+  display:block!important;width:30px!important;height:30px!important;
+  min-width:30px!important;object-fit:cover!important;border:0!important;
+  border-radius:50%!important;box-shadow:none!important;
+}
+.site-header .brand-name,.header.site-unified .brand-name{
+  display:block!important;color:#0a110e!important;
+  font:900 21px/1.05 system-ui,sans-serif!important;
+  letter-spacing:.12em!important;-webkit-text-stroke:.45px currentColor!important;
+}
+.site-header .brand-name .gradient,.site-header .brand-name .gradient-text,
+.header.site-unified .brand-name .gradient{
+  color:#c92e16!important;-webkit-text-fill-color:#c92e16!important;
+}
+.site-header .brand-subtitle,.header.site-unified .brand-sub{
+  display:block!important;margin-top:4px!important;color:#0a110e!important;
+  font:800 11px/1.1 var(--mono,monospace)!important;letter-spacing:.17em!important;
+}
+.site-header .nav-links,.header.site-unified .links{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:28px!important;margin:0 0 0 auto!important;padding:0!important;
+  position:static!important;flex-direction:row!important;background:transparent!important;
+  border:0!important;
+}
+.site-header .nav-links a,.header.site-unified .links a{
+  display:inline-block!important;padding:10px 0!important;border:0!important;
+  color:#0a110e!important;background:transparent!important;
+  font:900 14px/1.3 var(--mono,monospace)!important;
+  letter-spacing:.12em!important;text-decoration:none!important;
+  white-space:nowrap!important;-webkit-text-stroke:.25px currentColor!important;
+}
+.site-header .nav-links a:hover,.header.site-unified .links a:hover,
+.site-header .nav-links a[aria-current=page],.header.site-unified .links a[aria-current=page]{
+  color:#c92e16!important;
+}
+.site-header .nav-links a[aria-current=page]::after,
+.header.site-unified .links a[aria-current=page]::after{
+  content:""!important;display:block!important;height:2px!important;
+  margin-top:6px!important;background:#ff4a2a!important;
+}
+.site-header .menu-button,.header.site-unified .menu{display:none!important}
+.site-header .psychedelic-portal-link,.header.site-unified .psychedelic-portal-link{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;position:static!important;margin:0 0 0 2px!important;
+  min-height:46px!important;padding:0 17px!important;border:0!important;border-radius:6px!important;
+  background:#0a110e!important;color:#fff!important;box-shadow:none!important;
+  font:900 12px/1.3 var(--mono,monospace)!important;letter-spacing:.045em!important;
+  white-space:nowrap!important;text-decoration:none!important;animation:none!important;
+}
+.site-header .psychedelic-portal-link span,.header.site-unified .psychedelic-portal-link span{
+  display:inline!important;color:#fff!important;font:inherit!important;
+}
+.site-header .psychedelic-portal-link span[aria-hidden],
+.site-header .psychedelic-portal-link::before,.site-header .psychedelic-portal-link::after,
+.header.site-unified .psychedelic-portal-link::before,.header.site-unified .psychedelic-portal-link::after{display:none!important}
+.site-header .psychedelic-portal-link:hover,.header.site-unified .psychedelic-portal-link:hover{
+  background:#173326!important;color:#fff!important;transform:none!important;filter:none!important;
+}
+@media(max-width:1100px){
+ .site-header .navigation,.header.site-unified .nav{width:calc(100% - 32px)!important;gap:16px!important}
+ .site-header .nav-links,.header.site-unified .links{gap:16px!important}
+ .site-header .nav-links a,.header.site-unified .links a{font-size:12px!important}
+ .site-header .psychedelic-portal-link,.header.site-unified .psychedelic-portal-link{font-size:10px!important;padding-inline:12px!important}
+}
+@media(max-width:760px){
+ .site-header,.header.site-unified{height:auto!important;min-height:68px!important}
+ .site-header .navigation,.header.site-unified .nav{height:auto!important;min-height:68px!important;flex-wrap:wrap!important;gap:8px!important;padding:10px 0!important}
+ .site-header .brand-name,.header.site-unified .brand-name{font-size:17px!important}
+ .site-header .brand-subtitle,.header.site-unified .brand-sub{font-size:9px!important}
+ .site-header .menu-button,.header.site-unified .menu{display:block!important;margin-left:auto!important;color:#0a110e!important;background:#fff!important;border:1px solid #0a110e!important;padding:8px 10px!important;font:800 10px var(--mono,monospace)!important}
+ .site-header .nav-links,.header.site-unified .links{
+  display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;
+  margin:0!important;padding:8px 20px 14px!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;background:#fff!important;border-bottom:1px solid #aeb8b1!important;
+ }
+ .site-header .nav-links.is-open,.header.site-unified .links.open{display:flex!important}
+ .site-header .nav-links a,.header.site-unified .links a{padding:12px 0!important;border-bottom:1px solid #e1e5e1!important}
+ .site-header .nav-links a[aria-current=page]::after,.header.site-unified .links a[aria-current=page]::after{display:none!important}
+ .site-header .psychedelic-portal-link,.header.site-unified .psychedelic-portal-link{display:none!important}
+}

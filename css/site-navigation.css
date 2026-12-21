@@ -1,22 +1,22 @@
 @import url("./forest-night.css");
 /* Shared site navigation — all primary pages */
-.site-header,.header.site-unified {position:sticky;top:0;z-index:100;background:rgba(5,10,18,.9);border-bottom:1px solid rgba(105,202,244,.19);backdrop-filter:blur(18px)}
+.site-header,.header.site-unified {position:sticky;top:0;z-index:100;background:rgba(10,17,14,.9);border-bottom:1px solid rgba(164,192,167,.19);backdrop-filter:blur(18px)}
 .site-header .navigation,.header.site-unified .nav{width:min(1160px,calc(100% - 48px));margin:auto;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.site-header .brand,.header.site-unified .brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none;color:#edf6ff}
-.site-header .brand img,.header.site-unified .brand img{width:46px;height:46px;object-fit:cover;border:1px solid rgba(105,220,255,.32);border-radius:10px}
+.site-header .brand,.header.site-unified .brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none;color:#edf2e9}
+.site-header .brand img,.header.site-unified .brand img{width:46px;height:46px;object-fit:cover;border:1px solid rgba(255,74,42,.32);border-radius:10px}
 .site-header .brand-name,.header.site-unified .brand-name{font:750 13px/1.3 system-ui,sans-serif;letter-spacing:.16em}
-.site-header .brand-subtitle,.header.site-unified .brand-sub{display:block;margin-top:4px;color:#9aacc0;font:9px/1.3 monospace;letter-spacing:.12em}
+.site-header .brand-subtitle,.header.site-unified .brand-sub{display:block;margin-top:4px;color:#a8b9aa;font:9px/1.3 monospace;letter-spacing:.12em}
 .site-header .nav-links,.header.site-unified .links{display:flex;align-items:center;gap:clamp(13px,2.1vw,27px)}
-.site-header .nav-links a,.header.site-unified .links a{padding:10px 0;color:#9aacc0;font:10px/1.4 monospace;letter-spacing:.11em;text-decoration:none}
-.site-header .nav-links a:hover,.site-header .nav-links a[aria-current=page],.header.site-unified .links a:hover,.header.site-unified .links a[aria-current=page]{color:#66dcff}
-.site-header .nav-links a[aria-current=page]::after,.header.site-unified .links a[aria-current=page]::after{content:"";display:block;height:1px;margin-top:5px;background:#66dcff}
-.site-header .menu-button,.header.site-unified .menu{display:none;cursor:pointer;color:#66dcff;background:#091422;border:1px solid rgba(105,202,244,.25);padding:10px 12px;font:10px monospace;letter-spacing:.08em}
+.site-header .nav-links a,.header.site-unified .links a{padding:10px 0;color:#a8b9aa;font:10px/1.4 monospace;letter-spacing:.11em;text-decoration:none}
+.site-header .nav-links a:hover,.site-header .nav-links a[aria-current=page],.header.site-unified .links a:hover,.header.site-unified .links a[aria-current=page]{color:#FF4A2A}
+.site-header .nav-links a[aria-current=page]::after,.header.site-unified .links a[aria-current=page]::after{content:"";display:block;height:1px;margin-top:5px;background:#FF4A2A}
+.site-header .menu-button,.header.site-unified .menu{display:none;cursor:pointer;color:#FF4A2A;background:#111e17;border:1px solid rgba(164,192,167,.25);padding:10px 12px;font:10px monospace;letter-spacing:.08em}
 @media(max-width:760px){
 .site-header .navigation,.header.site-unified .nav{min-height:72px;width:calc(100% - 32px)}
 .site-header .menu-button,.header.site-unified .menu{display:block}
-.site-header .nav-links,.header.site-unified .links{display:none;position:absolute;top:100%;left:0;right:0;padding:10px 20px 18px;flex-direction:column;align-items:stretch;gap:0;background:#091422;border-bottom:1px solid rgba(105,202,244,.19)}
+.site-header .nav-links,.header.site-unified .links{display:none;position:absolute;top:100%;left:0;right:0;padding:10px 20px 18px;flex-direction:column;align-items:stretch;gap:0;background:#111e17;border-bottom:1px solid rgba(164,192,167,.19)}
 .site-header .nav-links.is-open,.header.site-unified .links.open{display:flex}
-.site-header .nav-links a,.header.site-unified .links a{padding:13px 0;border-bottom:1px solid rgba(105,202,244,.19)}
+.site-header .nav-links a,.header.site-unified .links a{padding:13px 0;border-bottom:1px solid rgba(164,192,167,.19)}
 .site-header .nav-links a[aria-current=page]::after,.header.site-unified .links a[aria-current=page]::after{display:none}
 }
 

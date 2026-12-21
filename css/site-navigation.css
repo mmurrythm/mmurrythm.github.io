@@ -71,3 +71,45 @@ body:has(.header.site-unified) > .wrap > .switch{margin:8px 0}
   font-weight:900;
   letter-spacing:.12em;
 }
+
+
+/* Homepage-matched compact header, shared across every page. */
+.site-header .navigation,.header.site-unified .nav{
+  min-height:58px;
+  width:min(1160px,calc(100% - 48px));
+  gap:20px;
+}
+.site-header .brand img,.header.site-unified .brand img{
+  width:24px;height:24px;border:0;border-radius:50%;box-shadow:none;
+}
+.site-header .brand,.header.site-unified .brand{gap:8px}
+.site-header .brand-name,.header.site-unified .brand-name{
+  font:900 16px/1.1 system-ui,sans-serif;letter-spacing:.02em;
+}
+.site-header .brand-subtitle,.header.site-unified .brand-sub{
+  font:9px/1.2 var(--mono,monospace);letter-spacing:.04em;font-weight:500;
+}
+.site-header .nav-links,.header.site-unified .links{margin-left:auto;gap:22px}
+.site-header .nav-links a,.header.site-unified .links a{
+  font:700 11px/1.4 var(--mono,monospace);letter-spacing:.02em;
+}
+.site-header .psychedelic-portal-link{
+  position:static;display:inline-flex;align-items:center;justify-content:center;
+  min-height:30px;margin:0;padding:8px 13px;border:0;border-radius:4px;
+  background:#ff4a2a;color:#fff;font:700 9px/1.4 var(--mono,monospace);
+  white-space:nowrap;box-shadow:none;animation:none;
+}
+.site-header .psychedelic-portal-link::before,.site-header .psychedelic-portal-link::after,
+.site-header .psychedelic-portal-link span[aria-hidden]{display:none!important}
+.site-header .psychedelic-portal-link:hover{transform:none;filter:none;background:#c92e16}
+html{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+@media(max-width:900px){
+ .site-header .nav-links,.header.site-unified .links{gap:12px}
+ .site-header .psychedelic-portal-link{font-size:8px;padding-inline:9px}
+}
+@media(max-width:760px){
+ .site-header .navigation,.header.site-unified .nav{min-height:58px;width:calc(100% - 32px)}
+ .site-header .nav-links,.header.site-unified .links{margin:0}
+ .site-header .psychedelic-portal-link{display:none}
+}

@@ -18,3 +18,10 @@ html:has(#cv) { --ink:#edf2e9; }
 #language-switcher,#localized-language-links{background:#111e17!important;border-color:var(--line)!important}
 #language-switcher select,#localized-language-links select{background:#14231b!important;color:#edf2e9!important}
 #localized-language-links a:hover{color:#FF4A2A!important}
+
+/* Localized editions and shared atmospheric surfaces */
+html[lang]:not([lang="en"]) body{background:radial-gradient(ellipse at 70% 5%,#203429 0,transparent 45%),#0A110E}
+.header.site-unified .brand .gradient,.site-header .gradient-text{color:#FF4A2A}
+.header.site-unified .links a[aria-current=page],.site-header .nav-links a[aria-current=page]{color:#FF4A2A}
+.header.site-unified .links a[aria-current=page]::after,.site-header .nav-links a[aria-current=page]::after{background:#FF4A2A}
+.header.site-unified .menu,.site-header .menu-button{color:#FF4A2A}

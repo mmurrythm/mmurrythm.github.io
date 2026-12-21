@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap");
 /* Forest Night & Electric Vermilion — editorial tech */
 :root,:root[data-theme=dark]{
@@ -77,3 +78,47 @@ h2,h3 { font-weight:700; }
 .preview-card::before { background:linear-gradient(120deg,#FF4A2A,#0A110E); }
 .preview-card::after { background:#0F1814; }
 .preview-card:hover::before,.preview-card:focus-within::before,.preview-card:active::before { animation:none; }
+
+/* White-led editorial identity */
+:root,:root[data-theme=dark] {
+ color-scheme:light;
+ --bg:#FFFFFF; --ink:#0A110E; --text:#0A110E; --text-primary:#0A110E;
+ --muted:#47554E; --mu:#47554E; --text-muted:#47554E;
+ --panel:#FFFFFF; --panel-strong:#F4F6F4; --panel-2:#F4F6F4; --pn:#FFFFFF; --bg-panel:#FFFFFF;
+ --line:rgba(10,17,14,.18); --ln:rgba(10,17,14,.18);
+ --cyan:#C72F16; --accent:#C72F16; --ac:#C72F16; --accent-ink:#FFFFFF;
+ --violet:#C72F16; --pink:#C72F16; --gold:#C72F16; --gold-bright:#C72F16; --blue:#C72F16;
+ --font-display:"UnifrakturMaguntia", Georgia, serif;
+ --font-mono:"JetBrains Mono",ui-monospace,monospace;
+ --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --serif:Georgia,serif;
+}
+html,body,html[lang]:not([lang="en"]) body,body .background-art,body .ambient {
+ background:#FFFFFF!important;
+}
+body { color:#0A110E; font-family:var(--sans); }
+h1,h2,h3,.brand-name,.site-header .brand,.header.site-unified .brand {
+ font-family:var(--font-display);
+ font-weight:400;
+}
+h1 { letter-spacing:-.025em; }
+.gradient-text { color:#C72F16!important; }
+.site-header,.header.site-unified { background:#FFFFFF!important; border-color:var(--line)!important; }
+.site-header .brand,.header.site-unified .brand { color:#0A110E; }
+.site-header .nav-links a,.header.site-unified .links a { color:#0A110E; }
+.site-header .nav-links a[aria-current=page],.header.site-unified .links a[aria-current=page] { color:#C72F16; }
+.site-header .menu-button,.header.site-unified .menu { background:#FFFFFF; color:#0A110E; border-color:var(--line); }
+.primary-link { background:#FF4A2A; color:#0A110E; }
+.primary-link:hover { background:#0A110E; color:#FFFFFF; }
+.hero-description,.about-grid p,.intro p,.lead,.hero-note { color:#47554E; }
+.hero-description strong { color:#0A110E; }
+.preview-card,.academic-strip,.record-card,.skill-item,.profile-widget,.identity-panel {
+ background:#FFFFFF; color:#0A110E; border-color:var(--line);
+}
+.preview-card::before { background:linear-gradient(120deg,#FF4A2A,#0A110E); }
+.preview-card::after { background:#FFFFFF; }
+.preview-card:hover,.preview-card:focus-within { border-color:#C72F16; }
+.preview-card p:not(.eyebrow) { color:#47554E; }
+#language-switcher,#localized-language-links { background:#FFFFFF!important; color:#0A110E!important; border-color:var(--line)!important; }
+#language-switcher select,#localized-language-links select { background:#FFFFFF!important; color:#0A110E!important; }
+::selection { background:#FF4A2A; color:#0A110E; }

@@ -1,0 +1,13 @@
+/* Forest Night & Electric Vermilion — editorial tech */
+:root,:root[data-theme=dark]{
+ color-scheme:dark; --bg:#0A110E;--ink:#edf2e9;--panel:rgba(17,30,23,.92);--panel-strong:#14231b;--panel-2:#14231b;--pn:rgba(17,30,23,.94);
+ --text:#edf2e9;--muted:#a8b9aa;--mu:#a8b9aa;--line:rgba(164,192,167,.23);--ln:rgba(164,192,167,.23);
+ --cyan:#FF4A2A;--accent:#FF4A2A;--ac:#FF4A2A;--violet:#ff9272;--pink:#ff9272;--accent-ink:#0A110E;
+ --re:#FF4A2A;--im:#ffad83;--E:#ffad83;--B:#FF4A2A;--S:#e8cf82;
+ --gold:#FF4A2A;--gold-bright:#ff9272;--blue:#ff9272;
+}
+:root{--ink:#edf2e9}
+body:has(.wave-canvas){background:#0A110E}
+.site-header,.header.site-unified{background:rgba(10,17,14,.92)!important;border-color:var(--line)!important}
+body{accent-color:#FF4A2A}
+::selection{background:#FF4A2A;color:#0A110E}

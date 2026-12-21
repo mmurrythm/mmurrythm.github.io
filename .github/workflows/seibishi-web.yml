@@ -1,0 +1,42 @@
+name: Deploy SEIBISHI browser game
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/seibishi-web.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '3.1.64'
+      - name: Build browser edition
+        run: |
+          git clone --depth 1 https://github.com/mmurrythm/seibishi.git /tmp/seibishi
+          git clone --depth 1 --branch 5.5 https://github.com/raysan5/raylib.git /tmp/raylib
+          emmake make -C /tmp/raylib/src PLATFORM=PLATFORM_WEB RAYLIB_LIBTYPE=STATIC
+          cd /tmp/seibishi
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('seibishi.c')
+          s = p.read_text()
+          needle = 'while (!WindowShouldClose() &&(exitRequested==0))\n    {'
+          assert s.count(needle) == 1
+          s = '#include <emscripten.h>\n' + s.replace(needle, needle + '\n        emscripten_sleep(0);', 1)
+          p.write_text(s)
+          PY
+          mkdir -p "$GITHUB_WORKSPACE/projects/seibishi-web"
+          emcc seibishi.c -I/tmp/raylib/src /tmp/raylib/src/libraylib.a -DPLATFORM_WEB -s USE_GLFW=3 -s ASYNCIFY=1 -s ALLOW_MEMORY_GROWTH=1 -s FORCE_FILESYSTEM=1 -s ASSERTIONS=1 --preload-file assets@/assets -O2 -o "$GITHUB_WORKSPACE/projects/seibishi-web/index.html"
+      - name: Publish build to site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/seibishi-web
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish SEIBISHI WebAssembly browser build"
+            git push
+          fi

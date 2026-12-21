@@ -45,3 +45,29 @@ body:has(.header.site-unified) > .wrap > .switch{margin:8px 0}
 @media(max-width:760px){
  .site-header .nav-links,.header.site-unified .links { background:#FFFFFF; border-color:rgba(10,17,14,.16); }
 }
+
+
+/* Maximum-weight navigation typography. */
+.site-header .brand-name,.header.site-unified .brand-name {
+  font-weight:900;
+  font-size:15px;
+  letter-spacing:.13em;
+  -webkit-text-stroke:.35px currentColor;
+}
+.site-header .brand-subtitle,.header.site-unified .brand-sub {
+  font-weight:900;
+  letter-spacing:.14em;
+}
+.site-header .nav-links a,.header.site-unified .links a {
+  font-family:system-ui,sans-serif;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.12em;
+  -webkit-text-stroke:.3px currentColor;
+}
+.site-header .menu-button,.header.site-unified .menu {
+  font-family:system-ui,sans-serif;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.12em;
+}

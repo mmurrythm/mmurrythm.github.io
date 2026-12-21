@@ -145,3 +145,13 @@ body .card:not(.seibishi-card):not(.schrodinger-card):not(.botanical-card):not(.
 body .card:not(.seibishi-card):not(.schrodinger-card):not(.botanical-card):not(.maxwell-card):not(.graph-universe-card) h3 { color:#0A110E; }
 body .card:not(.seibishi-card):not(.schrodinger-card):not(.botanical-card):not(.maxwell-card):not(.graph-universe-card) p { color:#47554E; }
 body .site-header .nav-links a:hover,body .header.site-unified .links a:hover { color:#C72F16; }
+
+/* Minimal portfolio: white canvas, forest-night typography, vermilion accent. */
+body { color:#0A110E; }
+body h1, body h2, body h3, body .brand-name { color:#0A110E; }
+body .hero-description, body .hero-description strong { color:#0A110E; }
+body .hero { min-height:calc(100vh - 150px); }
+body .site-footer { color:#0A110E; border-color:rgba(10,17,14,.16); }
+body .gradient-text { color:#0A110E!important; }
+body .brand-name .gradient-text { color:#FF4A2A!important; }
+body .emblem-stage { background:transparent; }

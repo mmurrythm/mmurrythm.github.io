@@ -182,6 +182,64 @@
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mmurrythm.github.io/#website","name":"MMURRYTHM","url":"https://mmurrythm.github.io/","description":"Portfolio and engineering notebook of Muhammed Maruf-Ur-Rashid (Maruf Rythm), a Computer Science and Engineering undergraduate at BUET, Bangladesh.","publisher":{"@id":"https://mmurrythm.github.io/#person"}},{"@type":"Person","@id":"https://mmurrythm.github.io/#person","name":"Muhammed Maruf-Ur-Rashid","alternateName":["Maruf Ur Rashid","Maruf Rythm","Rythm","mmurrythm"],"url":"https://mmurrythm.github.io/","description":"Computer Science and Engineering undergraduate at Bangladesh University of Engineering and Technology (BUET), creating software projects, interactive science labs, and technical notes.","jobTitle":"CSE Undergraduate","affiliation":{"@type":"CollegeOrUniversity","name":"Bangladesh University of Engineering and Technology","alternateName":"BUET","url":"https://buet.ac.bd/"},"knowsAbout":["Computer Science and Engineering","Programming","Algorithms","Software Development","Interactive Science","Mathematics","C","C++","Java","Git","Docker"]}]}</script>
 <link rel="stylesheet" href="/css/site-navigation.css">
+<style>
+/* Compact editorial homepage */
+html { scrollbar-width:none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; }
+body { background:#fff !important; color:#10251b; --text:#10251b; --muted:#45544a; --line:#aeb8b1; --cyan:#c92e16; --mono:"JetBrains Mono",monospace; }
+body .background-art { display:none; }
+.site-header .navigation { min-height:58px; gap:20px; }
+.site-header .brand img { width:24px; height:24px; border:0; border-radius:50%; box-shadow:none; }
+.site-header .brand { gap:8px; }
+.site-header .brand-name { font:900 16px/1.1 system-ui,sans-serif; }
+.site-header .brand-subtitle { font:9px/1.2 var(--mono); }
+.site-header .nav-links { margin-left:auto; gap:22px; }
+.site-header .nav-links a { font:700 11px/1.4 var(--mono); }
+.site-header .psychedelic-portal-link { position:static; display:inline-flex; align-items:center; padding:10px 13px; margin:0; border:0; border-radius:4px; background:#ff4a2a; color:white; font:700 10px/1.4 var(--mono); white-space:nowrap; box-shadow:none; }
+.site-header .psychedelic-portal-link::before,.site-header .psychedelic-portal-link::after,.site-header .psychedelic-portal-link span[aria-hidden] { display:none; }
+.hero.container { min-height:0; grid-template-columns: minmax(190px, 29%) 1fr; gap:0; padding:0; border:1px solid #aeb8b1; border-top:0; align-items:stretch; }
+.hero .emblem-stage { min-height:0; padding:24px; border-right:1px solid #aeb8b1; }
+.hero .emblem-stage::before,.hero .emblem-stage::after { display:none; }
+.hero .emblem-stage img { width:100%; max-width:240px; height:auto; aspect-ratio:1; object-fit:cover; border:2px solid #10251b; border-radius:0; box-shadow:none; filter:none; animation:none; }
+.hero-copy { padding:22px 28px; align-self:center; }
+.hero-kicker { margin:0 0 5px; color:#c92e16; font:22px/1.2 "UnifrakturMaguntia",Georgia,serif; }
+.hero h1 { margin:0 0 10px; font:clamp(48px,7vw,100px)/.88 "UnifrakturMaguntia",Georgia,serif; letter-spacing:-.035em; color:#10251b; }
+.hero .gradient-text { color:#10251b; -webkit-text-fill-color:currentColor; }
+.hero-description { margin:0; color:#35473c; font:14px/1.45 system-ui,sans-serif; }
+.hero-description strong { font-size:20px; color:#10251b; }
+.hero-interests { margin-top:8px; }
+.hero-interests .interest-list { gap:6px; }
+.hero-interests .interest-list span { padding:4px 7px; color:#34453b; background:#f4f6f4; border:1px solid #d3d9d4; }
+.section.container { padding:14px 0; border:0; }
+.section-heading { margin-bottom:8px; align-items:center; }
+.section-heading h2 { font:700 13px/1.4 var(--mono); letter-spacing:.04em; }
+.section-heading a { font:700 10px var(--mono); }
+.work-preview { gap:10px; }
+.preview-card { min-height:0; display:grid; grid-template-columns:32% 1fr; grid-template-rows:auto auto auto; column-gap:14px; align-items:center; padding:10px; border:1px solid #89968c; border-radius:5px; background:#fff; color:#10251b; }
+.preview-card::before,.preview-card::after { display:none; }
+.preview-card .preview-image { grid-column:1; grid-row:1 / 4; width:100%; height:76px; margin:0; border:0; border-radius:4px; opacity:1; }
+.preview-card .project-meta { grid-column:2; grid-row:1; font-size:9px; color:#526157; }
+.preview-card h3 { grid-column:2; grid-row:2; margin:0; font:800 15px/1.2 system-ui,sans-serif; }
+.preview-card .secondary-link { grid-column:2; grid-row:3; margin:0; padding:0; border:0; color:#c92e16; font-size:9px; }
+.preview-card:hover,.preview-card:focus-within { transform:none; border-color:#10251b; box-shadow:none; }
+.academic-strip { padding:12px; background:#fff; border:1px solid #89968c; border-radius:5px; box-shadow:none; }
+.academic-strip .project-meta,.academic-strip h3,.academic-strip p { text-shadow:none; }
+.academic-strip h3 { font:800 16px/1.3 system-ui,sans-serif; }
+.academic-strip .profile-links a { background:#ff4a2a; color:white; border:0; border-radius:3px; }
+.site-footer { border-top:1px solid #aeb8b1; padding-block:14px; color:#45544a; }
+@media(max-width:900px) { .site-header .nav-links { gap:10px; } .site-header .psychedelic-portal-link { font-size:8px; } }
+@media(max-width:760px) {
+.site-header .navigation { flex-wrap:wrap; gap:8px; }
+.site-header .psychedelic-portal-link { display:none; }
+.site-header .nav-links { margin:0; }
+.hero.container { grid-template-columns:1fr; }
+.hero .emblem-stage { border-right:0; border-bottom:1px solid #aeb8b1; padding:16px; }
+.hero .emblem-stage img { max-width:180px; }
+.hero-copy { padding:18px; }
+.hero h1 { font-size:60px; }
+.work-preview { grid-template-columns:1fr; }
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -206,44 +264,27 @@
         <a href="projects.html">PROJECTS</a>
         <a href="academics.html">ACADEMICS</a>
         <a href="blogs.html">BLOGS</a>
-        <a href="more.html">MORE ↗</a>
+        <a href="more.html">MORE</a>
       </nav>
+    <a class="psychedelic-portal-link" href="https://playground0001.github.io" aria-label="Open psychedelic playground">
+        <span>ENTER THE PSYCHEDELIC PLAYGROUND</span><span aria-hidden="true">↗</span>
+      </a>
     </div>
   </header>
   <main id="main">
     <section class="container hero" id="top">
-      <div>
-        <h1 class="evasive-title" aria-label="Ideas in motion.">Ideas in<br><span class="gradient-text">motion.</span></h1>
-        <p class="hero-description"><strong>Muhammed Maruf-Ur-Rashid</strong><br>Computer Science &amp; Engineering</p>
+      <div class="emblem-stage">
+        <img src="assests/HEADSHOT.png" alt="Muhammed Maruf-Ur-Rashid, known as Rythm" width="1024" height="1024" loading="eager" fetchpriority="high">
       </div>
-      <div
-  class="emblem-stage"
-  aria-label="Portrait of Muhammed Maruf-Ur-Rashid framed by a futuristic circuit interface"
->
-
-  <span class="orbit-cross" aria-hidden="true"></span>
-
-  <img
-    src="assests/HEADSHOT.png"
-    alt="Muhammed Maruf-Ur-Rashid, known as Rythm"
-    width="1024"
-    height="1024"
-    loading="eager"
-    fetchpriority="high"
-  >
-</div>
-
-
-    </section>
-    <section class="container section" id="about">
-      <div class="section-heading"><h2>Interests</h2><a href="more.html">MORE ABOUT ME ↗</a></div>
-      <div class="about-grid">
-        
-        <div class="interest-list" aria-label="Areas of interest"><span>COMPUTER SCIENCE</span><span>MATHEMATICS</span><span>ENGINEERING</span><span>VISUAL EXPLANATIONS</span><span>INDEPENDENT PROJECTS</span><span>RESEARCH</span></div>
+      <div class="hero-copy">
+        <p class="hero-kicker">Type something to start</p>
+        <h1 class="evasive-title" aria-label="Ideas in motion.">Ideas in<br><span class="gradient-text">motion.</span></h1>
+        <p class="hero-description"><strong>Muhammed Maruf-Ur-Rashid</strong><br>Computer Science &amp; Engineering — BUET</p>
+        <div class="hero-interests"><span class="project-meta">INTERESTS</span><div class="interest-list" aria-label="Areas of interest"><span>GRAPH THEORY</span><span>SVG GRAPHICS</span><span>PHYSICS SIMULATION</span><span>LOW-LEVEL COMPUTING</span></div></div>
       </div>
     </section>
     <section class="container section" id="work">
-      <div class="section-heading"><h2>Selected projects</h2><a href="projects.html">ALL PROJECTS ↗</a></div>
+      <div class="section-heading"><h2>01 / PROJECTS</h2><a href="projects.html">ALL PROJECTS ↗</a></div>
       <div class="work-preview">
         <article class="preview-card">
           <img class="preview-image" src="assests/graph-universe-bg.svg" alt="Abstract graph network illustrating vertices and edges" loading="lazy" decoding="async">
@@ -276,13 +317,11 @@
       </div>
     </section>
     <section class="container section" id="academics">
-      <div class="section-heading"><h2>Academics</h2><a href="academics.html">ACADEMICS ↗</a></div>
+      <div class="section-heading"><h2>02 / ACADEMICS</h2><a href="academics.html">ACADEMICS ↗</a></div>
       <div class="academic-strip"><div><p class="project-meta">UNDERGRADUATE / BUET</p><h3>Computer Science &amp; Engineering</h3><p>Bangladesh University of Engineering and Technology · Dhaka, Bangladesh</p></div><div class="profile-links"><a href="https://www.researchgate.net/profile/Muhammed-Maruf-Ur-Rashid" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a href="https://orcid.org/0009-0000-2438-780X" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://github.com/mmurrythm" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
     </section>
 
-    <a class="psychedelic-portal-link" href="https://playground0001.github.io" aria-label="Open psychedelic playground">
-        <span>ENTER THE PSYCHEDELIC PLAYGROUND</span><span aria-hidden="true">↗</span>
-      </a>
+
     </main>
   <footer class="container site-footer"><span>© <span id="year"></span> MUHAMMED MARUF-UR-RASHID</span></footer>
   <script>

@@ -24,3 +24,24 @@
 .header.site-unified .links a{background:none;border:0;border-radius:0}
 .header.site-unified .nav{padding:0;flex-wrap:nowrap}
 body:has(.header.site-unified) > .wrap > .switch{margin:8px 0}
+
+/* White header, forest-night navigation, vermilion interaction. */
+.site-header,.header.site-unified { background:#FFFFFF; border-bottom:1px solid rgba(10,17,14,.16); }
+.site-header .brand,.header.site-unified .brand,
+.site-header .brand-name,.header.site-unified .brand-name,
+.site-header .brand-subtitle,.header.site-unified .brand-sub {
+ color:#0A110E; font-weight:800;
+}
+.site-header .nav-links a,.header.site-unified .links a {
+ color:#0A110E; font-weight:800;
+}
+.site-header .nav-links a:hover,.header.site-unified .links a:hover,
+.site-header .nav-links a[aria-current=page],.header.site-unified .links a[aria-current=page] {
+ color:#C72F16;
+}
+.site-header .menu-button,.header.site-unified .menu {
+ color:#0A110E; background:#FFFFFF; border-color:#0A110E; font-weight:800;
+}
+@media(max-width:760px){
+ .site-header .nav-links,.header.site-unified .links { background:#FFFFFF; border-color:rgba(10,17,14,.16); }
+}

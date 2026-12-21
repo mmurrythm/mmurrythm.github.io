@@ -18,3 +18,8 @@
 .site-header .nav-links a,.header.site-unified .links a{padding:13px 0;border-bottom:1px solid rgba(105,202,244,.19)}
 .site-header .nav-links a[aria-current=page]::after,.header.site-unified .links a[aria-current=page]::after{display:none}
 }
+
+/* Localized pages retain their language selector below the header. */
+.header.site-unified .links a{background:none;border:0;border-radius:0}
+.header.site-unified .nav{padding:0;flex-wrap:nowrap}
+body:has(.header.site-unified) > .wrap > .switch{margin:8px 0}

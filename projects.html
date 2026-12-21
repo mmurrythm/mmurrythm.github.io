@@ -162,6 +162,48 @@ main{padding-bottom:14px}
 @media(max-width:760px){.site-header .psychedelic-portal-link{display:none}.projects{grid-template-columns:1fr}.card,.small-card{min-height:126px}.intro{padding-block:28px 18px}.intro h1{font-size:clamp(36px,10vw,50px)}.rule{margin-inline:-18px}.container{width:calc(100% - 36px)}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
+
+<style>
+/* Project shelf thumbnails: framed image panels matching the supplied reference. */
+.projects .card.seibishi-card,.projects .card.schrodinger-card,
+.projects .card.botanical-card,.projects .card.maxwell-card,
+.projects .card.graph-universe-card{
+  grid-template-columns:minmax(0,1fr);
+  padding:12px 31% 12px 12px;
+  min-height:124px;
+  background:#fff!important;
+  overflow:hidden;
+}
+.projects .card.seibishi-card:after,.projects .card.schrodinger-card:after,
+.projects .card.botanical-card:after,.projects .card.maxwell-card:after,
+.projects .card.graph-universe-card:after{
+  content:"";display:block!important;position:absolute;z-index:0;
+  right:10px;top:10px;bottom:10px;width:27%;
+  border:1px solid #89968c;border-radius:5px;background-color:#f4f6f4;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+}
+.projects .card.seibishi-card:after{background-image:url("https://raw.githubusercontent.com/mmurrythm/seibishi/main/screenshots/gameplay.png")}
+.projects .card.schrodinger-card:after{background-image:url("assests/schrodinger-wavefunction/schrodinger-wavefunction.png")}
+.projects .card.botanical-card:after{background-image:url("assests/botanical-resonance-bg.svg")}
+.projects .card.maxwell-card:after{background-image:url("assests/maxwell-field/maxwell-field-bg.png")}
+.projects .card.graph-universe-card:after{background-image:url("assests/graph-universe-bg.svg")}
+.projects .card .meta,.projects .card h3,.projects .card p,
+.projects .card .tags,.projects .card .project-actions,.projects .card>.action{
+  position:relative;z-index:1;grid-column:1;max-width:100%;
+}
+.projects .card h3{font-family:"UnifrakturMaguntia",Georgia,serif;font-size:18px;font-weight:700;letter-spacing:0}
+.projects .card .meta,.projects .card .action,.projects .card .tag{font-family:var(--mono)}
+.projects .card .action{white-space:normal}
+@media(max-width:760px){
+ .projects .card.seibishi-card,.projects .card.schrodinger-card,
+ .projects .card.botanical-card,.projects .card.maxwell-card,
+ .projects .card.graph-universe-card{padding-right:34%;min-height:130px}
+ .projects .card.seibishi-card:after,.projects .card.schrodinger-card:after,
+ .projects .card.botanical-card:after,.projects .card.maxwell-card:after,
+ .projects .card.graph-universe-card:after{width:29%}
+}
+</style>
+
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="ambient" aria-hidden="true"></div>
 <header class="site-header"><div class="container navigation"><a class="brand" href="https://mmurrythm.github.io/" aria-label="MMURRYTHM home"><img src="assests/logo.png" alt=""><span class="brand-name">MMURRYTHM<span class="gradient">.</span><small class="brand-subtitle">PERSONAL LABORATORY</small></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">MENU +</button><nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="https://mmurrythm.github.io/">HOME</a><a href="projects.html" aria-current="page">PROJECTS</a><a href="academics.html">ACADEMICS</a><a href="blogs.html">BLOGS</a><a href="more.html">MORE</a></nav><a class="psychedelic-portal-link" href="https://playground0001.github.io" aria-label="Open psychedelic playground"><span>ENTER THE PSYCHEDELIC PLAYGROUND</span></a></div></header>

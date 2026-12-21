@@ -11,3 +11,10 @@ body:has(.wave-canvas){background:#0A110E}
 .site-header,.header.site-unified{background:rgba(10,17,14,.92)!important;border-color:var(--line)!important}
 body{accent-color:#FF4A2A}
 ::selection{background:#FF4A2A;color:#0A110E}
+
+/* Page-specific semantics: Schrödinger uses --ink for its background. */
+html:has(.app) { --ink:#0A110E; }
+html:has(#cv) { --ink:#edf2e9; }
+#language-switcher,#localized-language-links{background:#111e17!important;border-color:var(--line)!important}
+#language-switcher select,#localized-language-links select{background:#14231b!important;color:#edf2e9!important}
+#localized-language-links a:hover{color:#FF4A2A!important}

@@ -120,14 +120,14 @@ const oc=new THREE.OrbitControls(cam,rd.domElement);oc.enableDamping=true;
 const tc=new THREE.TransformControls(cam,rd.domElement);tc.size=.8;scene.add(tc);
 tc.addEventListener('dragging-changed',e=>oc.enabled=!e.value);
 tc.addEventListener('objectChange',()=>{tc.object.userData.s?dL=1:dI=1});
-scene.add(new THREE.AmbientLight(0xffffff,.55),new THREE.HemisphereLight(0xffffff,0x445566,.4));
+scene.add(new THREE.AmbientLight(0xffffff,.55),new THREE.HemisphereLight(0xffffff,0x304436,.4));
 const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(15,30,10);scene.add(dl);
-const grid=new THREE.GridHelper(60,60,0x7a8aa8,0x7a8aa8);grid.position.y=-8;grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
+const grid=new THREE.GridHelper(60,60,0x617b65,0x617b65);grid.position.y=-8;grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
 const probe=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),new THREE.MeshBasicMaterial({color:0xffd43b}));probe.position.set(0,3,3);scene.add(probe);
 const gM=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.28}),gauss=new THREE.Mesh(new THREE.SphereGeometry(1,28,16),gM);scene.add(gauss);
 const kM=new THREE.MeshBasicMaterial(),pick=new THREE.Group(),tor=new THREE.Mesh(new THREE.TorusGeometry(1,.035,8,64).rotateX(Math.PI/2),kM);
-pick.add(tor,new THREE.ArrowHelper(new V3(0,1,0),new V3(),1.4,0x9c36b5,.3,.18));scene.add(pick);
-const ar=c=>{const A=new THREE.ArrowHelper(new V3(0,1,0),new V3(),1,c,.3,.18);scene.add(A);return A},aE=ar(0xff922b),aB=ar(0x4dabf7),aF=ar(0x51cf66);
+pick.add(tor,new THREE.ArrowHelper(new V3(0,1,0),new V3(),1.4,0xe8cf82,.3,.18));scene.add(pick);
+const ar=c=>{const A=new THREE.ArrowHelper(new V3(0,1,0),new V3(),1,c,.3,.18);scene.add(A);return A},aE=ar(0xffad83),aB=ar(0xff4a2a),aF=ar(0xe8cf82);
 const mE=new THREE.LineBasicMaterial({transparent:true}),mB=new THREE.LineBasicMaterial({transparent:true}),LG=new THREE.Group();scene.add(LG);
 const COL={};
 function theme(){const b=new THREE.Color(cv('--bg'));scene.background=b;scene.fog.color=b;mE.color.set(cv('--E'));mB.color.set(cv('--B'));gM.color.set(cv('--ac'));kM.color.set(cv('--S'));COL.B=cv('--B');COL.S=cv('--S');dL=1}
@@ -141,7 +141,7 @@ for(let i=0;i<=160;i++){const t=i/160,g=t*TAU*8;o.push([R*Math.cos(g),-2+4*t,R*M
 function geo(s){const m=s.mesh,R=s.size;m.geometry.dispose();let g;
 if(s.type==='charge')g=new THREE.SphereGeometry(.25+R*.1,20,14);else if(s.type==='wire')g=new THREE.CylinderGeometry(.07,.07,200,8);
 else if(s.type==='loop')g=new THREE.TorusGeometry(R,.09,10,48).rotateX(Math.PI/2);else g=new THREE.CylinderGeometry(R,R,4,24,1,true);
-m.geometry=g;m.material.color.set(s.type==='charge'?(s.q>=0?0xff5d5d:0x4aa8ff):(s.q>=0?0xf5b301:0xb57bee));
+m.geometry=g;m.material.color.set(s.type==='charge'?(s.q>=0?0xff4a2a:0xff9272):(s.q>=0?0xf5b301:0xe8cf82));
 if(s.type==='solenoid'){m.material.transparent=true;m.material.opacity=.16;m.material.side=THREE.DoubleSide;
 m.children.slice().forEach(c=>{c.geometry.dispose();m.remove(c)});m.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(lp(s).map(p=>new V3(...p))),new THREE.LineBasicMaterial({color:0xf5b301})))}}
 function addSrc(type,pos,q,size,rz){const s={type,q:q??(type==='charge'?2:3),size:size??(type==='charge'?.4:2)};

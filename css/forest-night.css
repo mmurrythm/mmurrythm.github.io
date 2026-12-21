@@ -174,3 +174,70 @@ body .emblem-stage { background:transparent; }
 body .psychedelic-portal-link { display:flex; width:fit-content; margin:32px auto; padding:12px 20px; background:#0A110E!important; color:#FFFFFF!important; border:1px solid #0A110E; border-radius:6px; box-shadow:none; animation:none; }
 body .psychedelic-portal-link::before,body .psychedelic-portal-link::after { display:none!important; }
 body .psychedelic-portal-link:hover { background:#FF4A2A!important; color:#0A110E!important; }
+
+
+/* Unified controls and utility widgets — White / Forest Night / Electric Vermilion.
+   Replace legacy neutral-grey chrome while keeping embedded app themes isolated. */
+:root {
+  --control-bg:#FFFFFF;
+  --control-bg-soft:#F4F6F4;
+  --control-ink:#0A110E;
+  --control-muted:#47554E;
+  --control-line:#DCE1DD;
+  --control-accent:#FF4A2A;
+}
+body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.action-button,.widget-button) {
+  background-color:var(--control-bg-soft);
+  color:var(--control-ink);
+  border:1px solid var(--control-line);
+  box-shadow:none;
+}
+body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.action-button,.widget-button):hover,
+body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.action-button,.widget-button):focus-visible {
+  background-color:var(--control-accent);
+  color:var(--control-ink);
+  border-color:var(--control-accent);
+}
+body :is(button.primary,.btn-primary,.button-primary,.primary-button,.primary-link,input[type="submit"]) {
+  background-color:var(--control-accent);
+  color:var(--control-ink);
+  border-color:var(--control-accent);
+}
+body :is(button.primary,.btn-primary,.button-primary,.primary-button,.primary-link,input[type="submit"]):hover {
+  background-color:var(--control-ink);
+  color:#FFFFFF;
+  border-color:var(--control-ink);
+}
+body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea) {
+  background-color:#FFFFFF;
+  color:var(--control-ink);
+  border:1px solid var(--control-line);
+  accent-color:var(--control-accent);
+}
+body :is(input,select,textarea)::placeholder { color:var(--control-muted); opacity:.8; }
+body :is(input,select,textarea):focus-visible {
+  outline:2px solid var(--control-accent);
+  outline-offset:2px;
+  border-color:var(--control-accent);
+}
+body :is(.widget,.utility-widget,.tool-widget,.control-panel,.filter-bar,.toolbar,.pagination,.tabs,.tab-list,.chip,.tag,.badge,.status-chip) {
+  border-color:var(--control-line);
+}
+body :is(.widget,.utility-widget,.tool-widget,.control-panel,.filter-bar,.toolbar,.pagination,.tabs,.tab-list) {
+  background-color:var(--control-bg-soft);
+  color:var(--control-ink);
+}
+body :is(.chip,.tag,.badge,.status-chip) {
+  background-color:#F4F6F4;
+  color:var(--control-ink);
+}
+body :is(.widget,.utility-widget,.tool-widget,.control-panel,.filter-bar,.toolbar,.pagination,.tabs,.tab-list) :is(p,small,label,.muted,.description) {
+  color:var(--control-muted);
+}
+body :is(button:disabled,[role="button"][aria-disabled="true"],input:disabled,select:disabled,textarea:disabled) {
+  background-color:#F4F6F4;
+  color:#7A867F;
+  border-color:#DCE1DD;
+  opacity:1;
+  cursor:not-allowed;
+}

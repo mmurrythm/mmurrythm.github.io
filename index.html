@@ -399,7 +399,7 @@
         traces.forEach(t => {
           const drift = reducedMotion.matches ? 0 : (time * .001 * t.speed);
           const pulse = .25 + ((Math.sin(t.phase + drift) + 1) * .23);
-          ctx.strokeStyle = `rgba(63, 181, 237, ${pulse})`;
+          ctx.strokeStyle = `rgba(255, 74, 42, ${pulse})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           if (t.horizontal) {
@@ -412,7 +412,7 @@
             ctx.lineTo(t.x + 12, y + t.length); ctx.lineTo(t.x + 12, y + t.length + 15);
           }
           ctx.stroke();
-          ctx.fillStyle = `rgba(120, 224, 255, ${pulse + .12})`;
+          ctx.fillStyle = `rgba(255, 146, 114, ${pulse + .12})`;
           ctx.beginPath(); ctx.arc(t.x, t.y, 1.4, 0, Math.PI * 2); ctx.fill();
         });
       }

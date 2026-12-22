@@ -4,8 +4,12 @@
     <atom:link href="https://mmurrythm.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <title>MMURRYTHM | Notes &amp; Articles</title>
     <link>https://mmurrythm.github.io/blogs.html</link>
-    <description>Technical explanations, project notes, experiments, and questions from the MMURRYTHM personal laboratory.</description>
+    <description>Technical deep dives and notebook entries on game AI, graph theory, quantum wavefunctions, electromagnetic fields, and C programming from the MMURRYTHM personal laboratory.</description>
     <language>en</language>
+    <category>Engineering Notes</category>
+    <category>Mathematics</category>
+    <category>Physics</category>
+    <category>Programming</category>
     <image><url>https://mmurrythm.github.io/assests/logo.png</url><title>MMURRYTHM</title><link>https://mmurrythm.github.io/</link></image>
     <item>
       <title>Inside SEIBISHI: Building a Maze Enemy That Adapts</title>
@@ -14,10 +18,10 @@
       <description>A source-level engineering deep dive into SEIBISHI's grid model, line-of-sight checks, difficulty-scaled enemy policies, predictive movement, scoring, and persistence trade-offs.</description>
       <category>Programming</category><category>Game Development</category><category>C</category>
     </item>
-    <item><title>Graph Theory, Without the Intimidation</title><link>https://mmurrythm.github.io/blogs/graph-universe/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/graph-universe/</guid><description>An approachable introduction to vertices, edges, degree, paths, connected graphs, cycles, the handshake lemma, and graph density.</description><category>Mathematics</category><category>Computer Science</category></item>
-    <item><title>The Schrödinger Wavefunction</title><link>https://mmurrythm.github.io/blogs/schrodinger-wavefunction/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/schrodinger-wavefunction/</guid><description>Notes on the Schrödinger wavefunction and its interactive visualization.</description><category>Physics</category></item>
-    <item><title>Learning C by Building a Solution Collection</title><link>https://mmurrythm.github.io/blogs/cse102-solutions/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/cse102-solutions/</guid><description>A practical collection of C programming exercises, pointers, arrays, and algorithms.</description><category>Programming</category></item>
-    <item><title>SEIBISHI: A Maze of Strategy, Survival, and Code</title><link>https://mmurrythm.github.io/blogs/seibishi/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/seibishi/</guid><description>A closer look at the C and raylib maze game, its gameplay systems, design decisions, and engineering.</description><category>Game Development</category></item>
-    <item><title>Reading the Invisible: Maxwell Field Lab</title><link>https://mmurrythm.github.io/blogs/maxwell-field/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/maxwell-field/</guid><description>A visual companion to Maxwell's equations, electric flux, magnetic induction, the Poynting vector, and the limits of a simplified field model.</description><category>Physics</category></item>
+    <item><title>Graph Theory, Without the Intimidation</title><link>https://mmurrythm.github.io/blogs/graph-universe/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/graph-universe/</guid><description>A first-year introduction to vertices, edges, degree, paths, connectivity, cycles, the handshake lemma, and graph density, with challenges for the interactive 3D playground.</description><category>Mathematics</category><category>Computer Science</category></item>
+    <item><title>The Schrödinger Wavefunction</title><link>https://mmurrythm.github.io/blogs/schrodinger-wavefunction/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/schrodinger-wavefunction/</guid><description>A visual introduction to quantum states, probability density, superposition, nodes, and the time-dependent Schrödinger equation.</description><category>Physics</category></item>
+    <item><title>Learning C by Building a Solution Collection</title><link>https://mmurrythm.github.io/blogs/cse102-solutions/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/cse102-solutions/</guid><description>A growing collection of CSE 102 coursework and practice solutions covering functions, strings, pointers, dynamic arrays, matrices, and algorithms.</description><category>Programming</category></item>
+    <item><title>SEIBISHI: A Maze of Strategy, Survival, and Code</title><link>https://mmurrythm.github.io/blogs/seibishi/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/seibishi/</guid><description>A C and raylib maze-survival game with ten levels, adaptive enemy behavior, three difficulty modes, scoring, player profiles, and persistent progress.</description><category>Game Development</category></item>
+    <item><title>Reading the Invisible: Maxwell Field Lab</title><link>https://mmurrythm.github.io/blogs/maxwell-field/</link><guid isPermaLink="true">https://mmurrythm.github.io/blogs/maxwell-field/</guid><description>A visual companion to the interactive 3D electromagnetic laboratory, covering Maxwell’s equations, electric flux, magnetic induction, the Poynting vector, and the limits of a simplified field model.</description><category>Physics</category></item>
   </channel>
 </rss>

@@ -54,3 +54,5 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 30
+
+# Re-run audit after the December 2026 portfolio cleanup.

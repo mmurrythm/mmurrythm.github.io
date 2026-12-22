@@ -25,7 +25,7 @@
         const parts = item.title && item.link
           ? ['<article class="preview-card' + (item.image ? '' : ' preview-card-no-image') + '">', item.image, '<p class="project-meta">' + (item.meta || '') + '</p>', '<h3>' + item.title + '</h3>', item.link, '</article>']
           : [item.open, item.image, item.meta, item.head, item.heading, ...(item.paragraphs || []), item.tags, item.actions, item.footer, '</article>'];
-        appendTrustedMarkup(fragment, parts.filter(Boolean).join('\\n'));
+        appendTrustedMarkup(fragment, parts.filter(Boolean).join('\n'));
       });
 
       container.replaceChildren(fragment);

@@ -1,0 +1,12 @@
+# mmurrythm.github.io llms.txt
+
+> Personal portfolio website for Muhammed Maruf-Ur-Rashid, showcasing projects, academic background, and blog posts. It highlights interests in areas like graph theory, mathematics, physics simulation, and low-level computing, and provides links to external
+
+- [Blog Posts Index](https://mmurrythm.github.io/blogs.html): List and link to blog posts featuring game AI, mathematics, physics notes, and C coursework.
+- [Personal Academic Portfolio](https://mmurrythm.github.io): Showcase Muhammed Maruf-Ur-Rashid’s projects, academic background, and blog.
+- [Maxwell Field Lab Simulator](https://mmurrythm.github.io/projects/maxwell-field-lab): Interactive Maxwell’s equations field lab to simulate and visualize electric and magnetic fields.
+- [Living Projects Index](https://mmurrythm.github.io/projects.html): Maintain a living index of software projects and experiments with links to interactive labs and source code.
+- [Schrödinger Wavefunction Notes](https://mmurrythm.github.io/blogs/schrodinger-wavefunction): Explain the Schrödinger wavefunction, its interpretation, and how it evolves and predicts measurement probabilities.
+- [Academics and Admission Milestones](https://mmurrythm.github.io/academics.html): Showcase academic background, skills, and admission milestones across institutions.
+- [MMURRYTHM Notes & Articles](https://mmurrythm.github.io/feed.xml): Provide technical notes and articles on programming, game development, math, and physics from the MMURRYTHM personal lab.
+- [Botanical Resonance Playground](https://mmurrythm.github.io/projects/botanical-resonance): Interact with a simulated living flower by pulsing and shaking to observe its mechanical motion.

@@ -81,22 +81,6 @@ window.PortfolioCollections = {
       "actions": "",
       "footer": "<div class=\"preview-footer\"><span class=\"preview-tags\">VERTICES · EDGES · PATHS · NETWORKS</span><a class=\"repo-link\" href=\"blogs/graph-universe.html\">READ ARTICLE ↗</a></div>"
     },
-
-  ],
-  "blogs": [
-    {
-      "open": "<article class=\"article article-preview\" id=\"graph-universe\">",
-      "image": "<img class=\"blog-preview-image\" src=\"/assests/graph-universe-bg.svg\" alt=\"Graph theory visualization preview\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
-      "meta": "",
-      "head": "<div class=\"article-head\"><span>MATHEMATICS NOTES</span><span>GRAPH THEORY · COMPUTER SCIENCE</span></div>",
-      "heading": "<h2>Graph Theory, Without the Intimidation</h2>",
-      "paragraphs": [
-        "<p>A first-year-friendly introduction to vertices, edges, degree, paths, connected graphs, cycles, the handshake lemma, and density—with small challenges for the interactive 3D playground.</p>"
-      ],
-      "tags": "",
-      "actions": "",
-      "footer": "<div class=\"preview-footer\"><span class=\"preview-tags\">VERTICES · EDGES · PATHS · NETWORKS</span><a class=\"repo-link\" href=\"blogs/graph-universe.html\">READ ARTICLE ↗</a></div>"
-    },
     {
       "open": "<article class=\"article article-preview\" id=\"schrodinger-wavefunction\">",
       "image": "<img class=\"blog-preview-image\" src=\"https://mmurrythm.github.io/assests/schrodinger-wavefunction/schrodinger-wavefunction.png\" alt=\"Schrödinger wavefunction preview\" loading=\"lazy\" decoding=\"async\" width=\"1307\" height=\"567\">",

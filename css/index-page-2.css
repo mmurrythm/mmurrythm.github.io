@@ -1,9 +1,9 @@
 
 /* Compact editorial homepage */
 .hero .hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-.hero-cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 16px; border:1px solid #c92e16; color:#a92310; background:#fff; font:700 12px/1.3 Arial,sans-serif; text-decoration:none; }
-.hero-cta-primary { background:#c92e16; color:#fff; }
-.hero-cta:hover { background:#a92310; color:#fff; }
+.hero-cta { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 14px; border:1px solid #c9d1cb; border-radius:3px; color:#405047; background:#f7f8f6; font:600 11px/1.3 Arial,sans-serif; text-decoration:none; transition:background .18s ease,border-color .18s ease,color .18s ease; }
+.hero-cta-primary { border-color:#e6b5a9; background:#fbefeb; color:#963b2b; }
+.hero-cta:hover { border-color:#b77b6d; background:#f2e5e0; color:#76291d; }
 .hero-cta:focus-visible { outline:2px solid #10251b; outline-offset:3px; }
 html { scrollbar-width:none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; }
@@ -51,3 +51,14 @@ body .background-art { display:none; }
 /* Homepage project cards without artwork use the full card width. */
 .preview-card.preview-card-no-image{grid-template-columns:1fr}
 .preview-card.preview-card-no-image .project-meta,.preview-card.preview-card-no-image h3,.preview-card.preview-card-no-image .secondary-link{grid-column:1}
+
+/* Homepage identity and concise areas-of-interest hierarchy. */
+.hero-identity{margin:0 0 5px}
+.hero-name{margin:0!important;color:#10251b;font:800 clamp(21px,2.5vw,28px)/1.2 system-ui,sans-serif;letter-spacing:-.035em}
+.hero-description{margin:2px 0 0!important;color:#526157!important;font:13px/1.5 system-ui,sans-serif!important}
+.hero-summary{max-width:520px;margin:10px 0 0;color:#35473c;font:14px/1.65 system-ui,sans-serif}
+.hero-interests{margin-top:15px}
+.hero-interests>.project-meta{display:block;margin-bottom:7px;color:#68756b;font:700 9px/1.4 var(--mono);letter-spacing:.1em}
+.hero-interests .interest-list{gap:6px 7px}
+.hero-interests .interest-list span{padding:5px 8px;border:1px solid #d9dfda;border-radius:3px;background:#fafbf9;color:#34453b;font:10px/1.35 var(--mono);letter-spacing:0}
+@media(max-width:760px){.hero-name{font-size:22px}.hero-summary{font-size:13px}.hero-interests{margin-top:13px}}

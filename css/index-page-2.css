@@ -47,3 +47,7 @@ body .background-art { display:none; }
 .hero h1 { font-size:60px; }
 .work-preview { grid-template-columns:1fr; }
 }
+
+/* Homepage project cards without artwork use the full card width. */
+.preview-card.preview-card-no-image{grid-template-columns:1fr}
+.preview-card.preview-card-no-image .project-meta,.preview-card.preview-card-no-image h3,.preview-card.preview-card-no-image .secondary-link{grid-column:1}

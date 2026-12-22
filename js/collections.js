@@ -24,6 +24,7 @@
         }
         const parts = item.title && item.link
           ? ['<article class="preview-card' + (item.image ? '' : ' preview-card-no-image') + '">', item.image, '<p class="project-meta">' + (item.meta || '') + '</p>', '<h3>' + item.title + '</h3>', item.link, '</article>']
+          : [item.open, item.image, item.meta, item.head, item.heading, ...(item.paragraphs || []), item.tags, item.actions, item.footer, '</article>'];
           : [item.open, item.image, item.meta, item.head, item.heading, ...(item.paragraphs || []), item.tags, item.footer, item.actions, '</article>'];
         appendTrustedMarkup(fragment, parts.filter(Boolean).join('\n'));
       });
@@ -38,6 +39,10 @@
     const template = document.createElement('template');
     template.innerHTML = markup;
 
+    // Ignore legacy Status rows in project evidence.
+    template.content.querySelectorAll('.project-evidence p').forEach(row => {
+      const label = row.querySelector('strong');
+      if (label && label.textContent.trim().replace(/:$/, '').toLowerCase() === 'status') row.remove();
     // Never render legacy Status rows in project evidence, even if stale
     // collection data is served from a browser cache.
     template.content.querySelectorAll('.project-evidence p').forEach(row => {

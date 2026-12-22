@@ -1,6 +1,28 @@
 /* Shared site shell: header, navigation and footer. */
 (()=>{
   if(!document.querySelector('link[data-typography-system]')){const typeLink=document.createElement('link');typeLink.rel='stylesheet';typeLink.href='/css/typography-system.css';typeLink.dataset.typographySystem='';document.head.appendChild(typeLink);}
+  /* Remove decorative north-east arrows from link labels and give those links one quiet button treatment. */
+  const normalizeArrowLinks = root => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (/[↗↗]/u.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const link = node.parentElement?.closest('a');
+      if (link) link.classList.add('soft-link-button');
+      node.nodeValue = node.nodeValue.replace(/[↗↗]/gu, '').replace(/\\s{2,}/g, ' ');
+    });
+  };
+  normalizeArrowLinks(document.body);
+  const arrowObserver = new MutationObserver(records => records.forEach(record => {
+    record.addedNodes.forEach(node => {
+      if (node.nodeType === Node.TEXT_NODE && /[↗↗]/u.test(node.nodeValue)) {
+        const link = node.parentElement?.closest('a');
+        if (link) link.classList.add('soft-link-button');
+        node.nodeValue = node.nodeValue.replace(/[↗↗]/gu, '').replace(/\\s{2,}/g, ' ');
+      } else if (node.nodeType === Node.ELEMENT_NODE) normalizeArrowLinks(node);
+    });
+  }));
+  arrowObserver.observe(document.body, { childList:true, subtree:true });
   const header = document.querySelector('[data-site-header]');
   const footer = document.querySelector('[data-site-footer]');
   if(header) header.outerHTML = "<header class=\"site-header\">\n    <div class=\"container navigation\">\n      <a class=\"brand\" href=\"https://mmurrythm.github.io/\" aria-label=\"MMURRYTHM home\">\n        <img src=\"/assests/logo.png\" alt=\"MMURRYTHM logo\" width=\"264\" height=\"264\">\n        <span class=\"brand-name\">MMURRYTHM<span class=\"gradient-text\">.</span><small class=\"brand-subtitle\">PERSONAL LABORATORY</small></span>\n      </a>\n      <button class=\"menu-button\" type=\"button\" aria-expanded=\"false\" aria-controls=\"primary-navigation\">MENU +</button>\n      <nav class=\"nav-links\" id=\"primary-navigation\" aria-label=\"Main navigation\">\n        <a href=\"https://mmurrythm.github.io/\">HOME</a>\n        <a href=\"projects.html\">PROJECTS</a>\n        <a href=\"academics.html\">ACADEMICS</a>\n        <a href=\"blogs.html\">BLOGS</a>\n        <a class=\"mobile-contact-link\" href=\"https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marufbd24fb@gmail.com\" target=\"_blank\" rel=\"noopener noreferrer\">CONTACT / COLLABORATE ↗</a>\n      </nav>\n    <a class=\"psychedelic-portal-link\" href=\"https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marufbd24fb@gmail.com\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Email Muhammed Maruf-Ur-Rashid\">\n        <span>CONTACT / COLLABORATE</span><span aria-hidden=\"true\">↗</span>\n      </a>\n    </div>\n  </header>";

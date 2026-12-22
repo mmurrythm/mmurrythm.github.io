@@ -106,3 +106,19 @@ html[data-palette="dark"] body main.container > .intro h1 .academic-intro-first 
   -webkit-text-fill-color: #F4F1E9 !important;
   background: none !important;
 }
+
+
+/* Keep the first line of the academic intro on the exact h1 type scale. */
+body main.container > .intro h1 .academic-intro-first{
+  display:inline-block!important;
+  font-size:inherit!important;
+  font-family:inherit!important;
+  font-weight:inherit!important;
+  line-height:inherit!important;
+  letter-spacing:inherit!important;
+  text-transform:inherit!important;
+  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) both!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body main.container > .intro h1 .academic-intro-first{animation:none!important}
+}

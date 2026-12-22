@@ -1,7 +1,7 @@
 /* Shared site behaviour: the sole owner of navigation state and menu interaction. */
 (() => {
   const normalizePath = path => {
-    const normalized = path.replace(/\\/index\\.html$/, '/').replace(/\\/$/, '') || '/';
+    const normalized = path.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
     return normalized;
   };
 

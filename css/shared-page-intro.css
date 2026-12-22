@@ -1,0 +1,58 @@
+/* Shared intro typography and alignment for Projects, Academics and Blogs. */
+body main.container > .intro{
+  width:100%!important;
+  max-width:850px!important;
+  margin:0!important;
+  padding:clamp(64px,8vw,104px) 0 42px!important;
+  text-align:left!important;
+}
+body main.container > .intro h1{
+  max-width:850px!important;
+  margin:12px 0 18px!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(42px,5.6vw,68px)!important;
+  font-weight:800!important;
+  line-height:1.06!important;
+  letter-spacing:-.045em!important;
+  text-align:left!important;
+  text-transform:none!important;
+}
+body main.container > .intro h1 .gradient,
+body main.container > .intro h1 .gradient-text{
+  font:inherit!important;
+  line-height:inherit!important;
+  letter-spacing:inherit!important;
+  background:linear-gradient(105deg,#ffad83,#ff7654 53%,#ffc0a4 80%)!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+}
+body main.container > .intro p{
+  max-width:660px!important;
+  margin:0!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:15px!important;
+  font-weight:400!important;
+  line-height:1.85!important;
+  letter-spacing:.005em!important;
+  color:var(--muted,#a8b9aa)!important;
+  text-align:left!important;
+}
+@media(max-width:700px){
+  body main.container > .intro{
+    padding-top:54px!important;
+    padding-bottom:32px!important;
+  }
+  body main.container > .intro h1{
+    font-size:clamp(36px,9vw,52px)!important;
+    line-height:1.08!important;
+    letter-spacing:-.04em!important;
+    margin-bottom:15px!important;
+  }
+  body main.container > .intro p{
+    font-size:14px!important;
+    line-height:1.8!important;
+    letter-spacing:0!important;
+  }
+}

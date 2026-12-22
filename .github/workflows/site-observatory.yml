@@ -11,6 +11,7 @@ on:
       - "**/*.css"
       - "**/*.js"
       - "sitemap.xml"
+      - "feed.xml"
       - "robots.txt"
       - ".github/workflows/site-observatory.yml"
       - ".github/scripts/site-observatory.mjs"

@@ -2,7 +2,7 @@
 
 The source repository for [mmurrythm.github.io](https://mmurrythm.github.io/), the personal website and digital laboratory of Muhammed Maruf-Ur-Rashid (Maruf Rythm), a Computer Science and Engineering undergraduate at BUET.
 
-The site brings together personal information, software and creative projects, academic material, and writing. It is a lightweight static website built with HTML, CSS, and JavaScript, without a framework or package-based build step.
+The site brings together personal information, software and creative projects, academic material, and writing. It is a lightweight static website built with HTML, CSS, and JavaScript, without a frontend framework. GitHub Actions prepares an optimized Pages artifact from the static source.
 
 ## Website
 
@@ -11,7 +11,7 @@ The site brings together personal information, software and creative projects, a
 - **Academics** — [academics.html](academics.html): academic background and related information.
 - **Blogs** — [blogs.html](blogs.html): articles, notes, and writing. Subscribe through the [RSS feed](feed.xml).
 
-The website uses a shared visual language across its pages: a dark foundation, vermillion accents, and a clean Arial/system sans-serif typography. The master header is kept consistent across pages, with the current page or section highlighted and underlined. A common footer carries the copyright line and profile links.
+The website uses a shared visual language across its pages: electric vermillion, off-white and forest-night palettes, and system typography. A palette control switches the site appearance. Shared styles and components keep navigation, text motion, and the footer consistent. The master header is kept consistent across pages, with the current page or section highlighted and underlined. A common footer carries the copyright line and profile links.
 
 ## Featured project: SEIBISHI
 
@@ -28,14 +28,20 @@ The GitHub Actions workflow at [.github/workflows/seibishi-web.yml](.github/work
 ├── academics.html
 ├── blogs.html
 ├── README.md
+├── feed.xml               # RSS 2.0 article feed
+├── llms.txt               # site overview for language models
+├── css/                   # shared and page-specific styles
+├── js/                    # navigation, collections and interactions
+├── scripts/               # Pages optimization and fragment generation
 ├── robots.txt
 ├── sitemap.xml
 ├── .github/
 │   └── workflows/
+│       ├── static.yml     # optimized Pages deployment
 │       └── seibishi-web.yml
 ├── projects/
 │   └── seibishi-web/       # generated browser build
-└── assests/
+└── assests/               # images and other visual assets
     └── logo.png
 ```
 
@@ -43,7 +49,7 @@ The GitHub Actions workflow at [.github/workflows/seibishi-web.yml](.github/work
 
 ## Run locally
 
-No dependencies or build commands are required. Open index.html in a browser, or start a static HTTP server from the repository root to test navigation and relative paths:
+No frontend dependencies are required for local browsing. Start a static HTTP server from the repository root to test navigation and root-relative paths:
 
 ```bash
 python -m http.server 8000
@@ -53,7 +59,7 @@ Then visit http://localhost:8000.
 
 ## Deployment
 
-The site is hosted with [GitHub Pages](https://pages.github.com/) at [https://mmurrythm.github.io/](https://mmurrythm.github.io/). Check the repository's **Settings → Pages** configuration for the active publishing branch and folder.
+The site is hosted with [GitHub Pages](https://pages.github.com/) at [https://mmurrythm.github.io/](https://mmurrythm.github.io/). The [Pages workflow](.github/workflows/static.yml) builds the deployment artifact, including WebP image optimization, a compact header logo, and pre-rendered navigation fragments. The source retains the original assets. Check [Actions](https://github.com/mmurrythm/mmurrythm.github.io/actions) for deployment status.
 
 The SEIBISHI browser build is handled separately by the GitHub Actions workflow described above. After a successful workflow run and publication, the game is available at [https://mmurrythm.github.io/projects/seibishi-web/](https://mmurrythm.github.io/projects/seibishi-web/).
 
@@ -68,7 +74,8 @@ The sitemap is available at [sitemap.xml](sitemap.xml), and [robots.txt](robots.
 - Respect prefers-reduced-motion when adding or changing animation.
 - Keep the existing logo and asset paths intact unless every reference is updated.
 - Keep project, academic, and publication claims factual. Distinguish planned work from completed and publicly available work.
-- When adding or removing pages, update the navigation and sitemap together.
+- When adding or removing articles, update the blog listing and [RSS feed](feed.xml) together; update the sitemap and navigation when public pages change.
+- Retest mobile Lighthouse performance, image delivery, contrast, and keyboard navigation after deployment. Performance scores vary by run.
 
 ## Public profiles
 

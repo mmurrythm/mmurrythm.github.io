@@ -54,7 +54,7 @@ jobs:
           EM_JS(int, WebPointerHit, (float x, float y, float w, float h), {
               const p = window.__seibishiPointer;
               if (!p || !p.pressed || Date.now() - p.time > 500) return 0;
-              const c = Module.canvas;
+              const c = Module.canvas || document.querySelector('canvas');
               if (!c) return 0;
               const r = c.getBoundingClientRect();
               const px = (p.x - r.left) * (c.width / r.width);
@@ -67,20 +67,20 @@ jobs:
               return !!(window.__seibishiPointer && window.__seibishiPointer.down);
           });
           EM_JS(float, WebPointerX, (), {
-              const p = window.__seibishiPointer, c = Module.canvas;
+              const p = window.__seibishiPointer, c = Module.canvas || document.querySelector('canvas');
               if (!p || !c) return 0;
               const r = c.getBoundingClientRect();
               return (p.x - r.left) * (c.width / r.width);
           });
           EM_JS(float, WebPointerY, (), {
-              const p = window.__seibishiPointer, c = Module.canvas;
+              const p = window.__seibishiPointer, c = Module.canvas || document.querySelector('canvas');
               if (!p || !c) return 0;
               const r = c.getBoundingClientRect();
               return (p.y - r.top) * (c.height / r.height);
           });
           static void InstallWebPointerBridge(void) {
               EM_ASM({
-                  const c = Module.canvas;
+                  const c = Module.canvas || document.querySelector('canvas');
                   if (!c || c.dataset.pointerBridge) return;
                   c.dataset.pointerBridge = '1';
                   c.style.touchAction = 'none';

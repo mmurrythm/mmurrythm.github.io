@@ -37,6 +37,13 @@
     if (typeof markup !== 'string' || !markup.trim()) return;
     const template = document.createElement('template');
     template.innerHTML = markup;
+
+    // Ignore legacy Status rows in project evidence.
+    template.content.querySelectorAll('.project-evidence p').forEach(row => {
+      const label = row.querySelector('strong');
+      if (label && label.textContent.trim().replace(/:$/, '').toLowerCase() === 'status') row.remove();
+    });
+
     parent.append(template.content.cloneNode(true));
   }
 

@@ -30,19 +30,28 @@
     }
 
     if (item.mode === 'draft-to-ink') {
-      const pen = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      pen.classList.add('hero-pen-stroke');
-      pen.setAttribute('viewBox', '0 0 1000 170');
-      pen.setAttribute('preserveAspectRatio', 'none');
-      pen.setAttribute('aria-hidden', 'true');
-      pen.setAttribute('focusable', 'false');
+      /* Put one copy of the stroke behind the letters and short sections above
+         them, creating an alternating over/under weave. */
+      const text = document.createElement('span');
+      text.className = 'hero-line-text';
+      while (line2.firstChild) text.append(line2.firstChild);
 
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.classList.add('hero-ink-path');
-      path.setAttribute('pathLength', '1483');
-      path.setAttribute('d', 'M -35,108 C 10,45 38,148 72,118 C 106,88 122,22 158,64 C 188,98 212,136 244,72 C 272,14 318,22 332,78 C 346,136 392,142 428,84 C 454,42 478,12 512,56 C 548,102 582,144 632,102 C 674,66 688,18 726,64 C 758,104 786,144 824,84 C 854,36 888,28 914,82 C 938,132 978,138 1025,92 C 1052,66 1055,112 1030,118');
-      pen.append(path);
-      line2.append(pen);
+      const makePen = (layer) => {
+        const pen = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        pen.classList.add('hero-pen-stroke', layer);
+        pen.setAttribute('viewBox', '0 0 1000 170');
+        pen.setAttribute('preserveAspectRatio', 'none');
+        pen.setAttribute('aria-hidden', 'true');
+        pen.setAttribute('focusable', 'false');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.classList.add('hero-ink-path');
+        path.setAttribute('pathLength', '1483');
+        path.setAttribute('d', 'M -35,108 C 10,45 38,148 72,118 C 106,88 122,22 158,64 C 188,98 212,136 244,72 C 272,14 318,22 332,78 C 346,136 392,142 428,84 C 454,42 478,12 512,56 C 548,102 582,144 632,102 C 674,66 688,18 726,64 C 758,104 786,144 824,84 C 854,36 888,28 914,82 C 938,132 978,138 1025,92 C 1052,66 1055,112 1030,118');
+        pen.append(path);
+        return pen;
+      };
+
+      line2.append(makePen('hero-pen-under'), text, makePen('hero-pen-over'));
       const reveal = () => intro.classList.add('is-revealed');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {

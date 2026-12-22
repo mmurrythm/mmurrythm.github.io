@@ -63,8 +63,23 @@ window.PortfolioCollections = {
         "<p>A beginner-friendly 3D graph playground. Rotate the network, move vertices, build connections, and learn vertices, edges, degree, paths, and density by experimenting.</p>"
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">3D INTERACTION</span><span class=\"tag\">GRAPH THEORY</span><span class=\"tag\">BUILD YOUR OWN</span></div>",
-      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/graph-universe.html\">OPEN THE PLAYGROUND <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/graph-universe.html\">READ BEGINNER NOTES <span aria-hidden=\"true\">↗</span></a></div>",
-      "footer": ""
+      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/graph-universe.html\">OPEN THE PLAYGROUND <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/graph-universe.html\">READ BEGINNER NOTES <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/graph-universe.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
+      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive graph-playground design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Canvas 2D</p></div>"
+    }
+  ],
+  "blogs": [
+    {
+      "open": "<article class=\"article article-preview\" id=\"graph-universe\">",
+      "image": "<img class=\"blog-preview-image\" src=\"/assests/graph-universe-bg.svg\" alt=\"Graph theory visualization preview\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
+      "meta": "",
+      "head": "<div class=\"article-head\"><span>MATHEMATICS NOTES</span><span>GRAPH THEORY · COMPUTER SCIENCE</span></div>",
+      "heading": "<h2>Graph Theory, Without the Intimidation</h2>",
+      "paragraphs": [
+        "<p>A first-year-friendly introduction to vertices, edges, degree, paths, connected graphs, cycles, the handshake lemma, and density—with small challenges for the interactive 3D playground.</p>"
+      ],
+      "tags": "",
+      "actions": "",
+      "footer": "<div class=\"preview-footer\"><span class=\"preview-tags\">VERTICES · EDGES · PATHS · NETWORKS</span><a class=\"repo-link\" href=\"blogs/graph-universe.html\">READ ARTICLE ↗</a></div>"
     },
 
   ],

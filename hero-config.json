@@ -1,0 +1,19 @@
+{
+  "blogs.html": {
+    "mode": "draft-to-ink",
+    "line1": "Think it through.",
+    "line2": "Write it down.",
+    "cursor": true
+  },
+  "academics.html": {
+    "mode": "spotlight-path",
+    "line1": "A path through",
+    "line2": "questions and systems."
+  },
+  "projects.html": {
+    "mode": "highlight-build",
+    "line1": "Built, tested,",
+    "line2": "still becoming.",
+    "statusTags": ["[v0.4-alpha]", "[iterating...]", "[open log]"]
+  }
+}

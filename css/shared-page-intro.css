@@ -1,4 +1,9 @@
 /* Shared intro typography and alignment for Projects, Academics and Blogs. */
+body main.container{
+  width:min(1100px,calc(100% - 40px))!important;
+  max-width:1100px!important;
+  margin-inline:auto!important;
+}
 body main.container > .intro{
   width:100%!important;
   max-width:850px!important;
@@ -40,6 +45,9 @@ body main.container > .intro p{
   text-align:left!important;
 }
 @media(max-width:700px){
+  body main.container{
+    width:calc(100% - 32px)!important;
+  }
   body main.container > .intro{
     padding-top:54px!important;
     padding-bottom:32px!important;

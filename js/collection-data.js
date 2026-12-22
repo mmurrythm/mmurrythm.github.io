@@ -156,29 +156,41 @@ window.PortfolioCollections = {
     "<div class=\"record-unit\"><span class=\"record-emblem\"><img src=\"assests/academics/ccpc-mark.webp\" alt=\"Chattogram Cantonment Public College crest\" loading=\"lazy\" decoding=\"async\" width=\"96\" height=\"100\"></span><details class=\"record-card\">\n<summary><div class=\"record-top\"><div><div class=\"record-type\">Higher Secondary · HSC 2025</div><div class=\"record-rank\">GPA 5.00</div></div></div><h3>Chattogram Cantonment Public College</h3><p class=\"record-subtitle\">Science · Session 2023–2024 · Chattogram</p></summary>\n<div class=\"record-detail\"><p><strong>HSC result:</strong> PASS · GPA 5.00 · total 1,144 / 1,300 marks.</p><p><strong>Institutional rank:</strong> 32 / 758.</p><p><strong>Group rank:</strong> 825 / 21,148 — approximately the top 3.9% of that group.</p><p class=\"record-note\">Rankings and denominators are reported by the linked individual result record. Institutional and group ranks are different measures.</p><table class=\"subject-marks\" aria-label=\"HSC subject-wise marks\"><thead><tr><th>Subject</th><th>Marks</th></tr></thead><tbody><tr><td>Bangla</td><td>182 / 200</td></tr><tr><td>English</td><td>166 / 200</td></tr><tr><td>Physics</td><td>177 / 200</td></tr><tr><td>Chemistry</td><td>182 / 200</td></tr><tr><td>Biology</td><td>169 / 200</td></tr><tr><td>Higher Mathematics</td><td>180 / 200</td></tr><tr><td>ICT</td><td>88 / 100</td></tr></tbody></table><a href=\"https://boardexamrankings.vercel.app/hsc/2025/individual/108456/\" target=\"_blank\" rel=\"noopener noreferrer\">HSC INDIVIDUAL RESULT ↗</a><br><a href=\"https://ccpc.edu.bd/\" target=\"_blank\" rel=\"noopener noreferrer\">COLLEGE WEBSITE ↗</a></div>\n</details></div>"
   ],
   "homePreviews": [
-  {
-    "image": "<img class=\"preview-image\" src=\"assests/graph-universe-bg.svg\" alt=\"Abstract graph network illustrating vertices and edges\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
-    "meta": "INTERACTIVE MATHEMATICS",
-    "title": "Graph Universe",
-    "link": "<a class=\"secondary-link\" href=\"projects/graph-universe.html\">EXPLORE THE PROJECT</a>"
-  },
-  {
-    "image": "<img class=\"preview-image\" src=\"assests/graph-universe-bg.svg\" alt=\"Graph Universe visual motif accompanying the explanatory blog\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
-    "meta": "VISUAL FIELD NOTES",
-    "title": "Inside the Graph Universe",
-    "link": "<a class=\"secondary-link\" href=\"blogs/graph-universe.html\">READ THE BLOG</a>"
-  },
-  {
-    "image": "<img class=\"preview-image\" src=\"assests/maxwell-field/maxwell-field-1.png\" alt=\"Electromagnetic field visualization from Maxwell Field Lab\" loading=\"lazy\" decoding=\"async\" width=\"969\" height=\"688\">",
-    "meta": "PHYSICS SIMULATION",
-    "title": "Maxwell Field Lab",
-    "link": "<a class=\"secondary-link\" href=\"projects/maxwell-field-lab.html\">OPEN THE LAB</a>"
-  },
-  {
-    "image": "<img class=\"preview-image\" src=\"assests/seibishi-gameplay.webp\" alt=\"Gameplay screenshot from the Seibishi game project\" loading=\"lazy\" decoding=\"async\" width=\"300\" height=\"169\">",
-    "meta": "SOFTWARE PROJECT",
-    "title": "Seibishi",
-    "link": "<a class=\"secondary-link\" href=\"https://github.com/mmurrythm/seibishi\" target=\"_blank\" rel=\"noopener noreferrer\">OPEN REPOSITORY ↗</a>"
-  }
-]
+    {
+      "image": "<img class=\"preview-image\" src=\"https://raw.githubusercontent.com/mmurrythm/seibishi/main/screenshots/gameplay.png\" alt=\"Gameplay screenshot from SEIBISHI maze-survival game\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
+      "meta": "C + RAYLIB",
+      "title": "SEIBISHI",
+      "link": "<a class=\"secondary-link\" href=\"projects/seibishi.html\">OPEN THE GAME</a>"
+    },
+    {
+      "image": "<img class=\"preview-image\" src=\"/assests/schrodinger-wavefunction/schrodinger-wavefunction.png\" alt=\"Schrödinger wavefunction visualization\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
+      "meta": "QUANTUM MECHANICS LAB",
+      "title": "Schrödinger Equation Lab",
+      "link": "<a class=\"secondary-link\" href=\"projects/schrodinger.html\">OPEN THE LAB</a>"
+    },
+    {
+      "image": "<img class=\"preview-image\" src=\"/assests/botanical-resonance-bg.svg\" alt=\"Generative botanical resonance flower illustration\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
+      "meta": "BOTANICAL PHYSICS",
+      "title": "Botanical Resonance",
+      "link": "<a class=\"secondary-link\" href=\"projects/botanical-resonance.html\">EXPLORE THE FLOWER</a>"
+    },
+    {
+      "image": "<img class=\"preview-image\" src=\"/assests/maxwell-field/maxwell-field-bg.png\" alt=\"Maxwell electromagnetic field visualization\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
+      "meta": "ELECTROMAGNETISM LAB",
+      "title": "Maxwell Field Lab",
+      "link": "<a class=\"secondary-link\" href=\"projects/maxwell-field-lab.html\">OPEN THE FIELD LAB</a>"
+    },
+    {
+      "image": "<img class=\"preview-image\" src=\"/assests/graph-universe-bg.svg\" alt=\"Graph Universe network visualization\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
+      "meta": "GRAPH THEORY LAB",
+      "title": "Graph Universe",
+      "link": "<a class=\"secondary-link\" href=\"projects/graph-universe.html\">OPEN THE PLAYGROUND</a>"
+    },
+    {
+      "image": "",
+      "meta": "THE WIDER WORKBENCH",
+      "title": "More experiments soon.",
+      "link": "<a class=\"secondary-link\" href=\"https://github.com/mmurrythm\" target=\"_blank\" rel=\"noopener noreferrer\">EXPLORE GITHUB ↗</a>"
+    }
+  ]
 };

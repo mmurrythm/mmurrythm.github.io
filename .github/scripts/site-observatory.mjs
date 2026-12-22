@@ -8,27 +8,11 @@ const outDir = "reports";
 const lighthouseDir = path.join(outDir, "lighthouse");
 fs.mkdirSync(lighthouseDir, { recursive: true });
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+// Audit the sitemap from the checked-out commit, not a potentially stale deployment.
+const xml = fs.readFileSync("sitemap.xml", "utf8");
+const urls = [...xml.matchAll(/<loc>\s*(.*?)\s*<\/loc>/g)].map((match) => match[1].trim());
+if (!urls.length) throw new Error("sitemap contains no <loc> URLs");
 
-async function getSitemap() {
-  let lastError;
-  for (let attempt = 1; attempt <= 12; attempt++) {
-    try {
-      const response = await fetch(`${base}/sitemap.xml`, { cache: "no-store" });
-      if (!response.ok) throw new Error(`sitemap returned HTTP ${response.status}`);
-      const xml = await response.text();
-      const urls = [...xml.matchAll(/<loc>\s*(.*?)\s*<\/loc>/g)].map((match) => match[1].trim());
-      if (!urls.length) throw new Error("sitemap contains no <loc> URLs");
-      return urls;
-    } catch (error) {
-      lastError = error;
-      await sleep(5000);
-    }
-  }
-  throw lastError;
-}
-
-const urls = await getSitemap();
 const browser = await chromium.launch({ headless: true });
 const results = [];
 const internalLinks = new Map();

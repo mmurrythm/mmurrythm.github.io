@@ -113,3 +113,34 @@ html[data-palette] body :is(button,input,select,textarea,a,[tabindex]):focus-vis
 .palette-slider::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--forest-green-night);border-radius:50%;background:var(--electric-vermillion);box-shadow:0 0 0 2px var(--palette-bg)}
 .palette-slider:focus-visible{outline:2px solid var(--electric-vermillion);outline-offset:3px}
 @media(max-width:760px){.site-footer{gap:12px}.footer-theme{margin-left:auto}.palette-slider{width:54px}}
+
+
+/* Center footer profile icons and expose the contact action in the mobile menu. */
+@media(max-width:760px){
+  .site-footer .footer-links{
+    align-self:center!important;
+    justify-content:center!important;
+    width:100%!important;
+  }
+  .site-header .nav-links .mobile-contact-link{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    margin-top:8px!important;
+    padding:13px 14px!important;
+    min-height:44px!important;
+    color:#fff!important;
+    background:#FF4A2A!important;
+    border:0!important;
+    font:700 11px/1.2 var(--mono,monospace)!important;
+    letter-spacing:.04em!important;
+  }
+  .site-header .nav-links .mobile-contact-link:hover,
+  .site-header .nav-links .mobile-contact-link:focus-visible{
+    color:#fff!important;
+    background:#C92E16!important;
+  }
+}
+@media(min-width:761px){
+  .site-header .nav-links .mobile-contact-link{display:none!important}
+}

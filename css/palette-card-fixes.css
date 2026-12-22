@@ -41,3 +41,18 @@ html[data-palette] body :is(.article-feature:before,.static-card:before){backgro
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+
+/* Last-resort guard: no status badge, status label, or status metadata inside project cards. */
+.projects .card [class*="status" i],
+.projects .card [id*="status" i],
+.projects .card [data-status],
+.projects .card [aria-label*="status" i],
+.projects .card [title*="status" i] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}

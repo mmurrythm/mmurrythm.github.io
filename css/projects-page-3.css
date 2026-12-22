@@ -37,3 +37,20 @@
  .projects .card.botanical-card:after,.projects .card.maxwell-card:after,
  .projects .card.graph-universe-card:after{width:29%}
 }
+
+
+/* Keep project artwork visible as real image elements, independent of CSS backgrounds. */
+.projects .card.seibishi-card,.projects .card.schrodinger-card,
+.projects .card.botanical-card,.projects .card.maxwell-card,
+.projects .card.graph-universe-card{padding-right:31%!important}
+.projects .card.seibishi-card:after,.projects .card.schrodinger-card:after,
+.projects .card.botanical-card:after,.projects .card.maxwell-card:after,
+.projects .card.graph-universe-card:after{display:none!important}
+.projects .card .project-card-image{
+ position:absolute;z-index:0;right:10px;top:10px;bottom:10px;
+ width:27%;height:calc(100% - 20px);object-fit:contain;
+ border:1px solid #89968c;border-radius:5px;background:#f4f6f4;
+}
+.projects .card .meta,.projects .card h3,.projects .card p,
+.projects .card .tags,.projects .card .project-actions,.projects .card>.action{z-index:1}
+@media(max-width:760px){.projects .card .project-card-image{width:29%}}

@@ -169,3 +169,16 @@ html[data-palette] body :is(button,input,select,textarea,a,[tabindex]):focus-vis
     text-align:center!important;
   }
 }
+
+/* Accessible palette: accent text must remain legible on both surfaces. */
+html[data-palette="light"]{--palette-accent:#a82b18}
+html[data-palette="dark"]{--palette-accent:#ff806a}
+html[data-palette] body :is(.project-meta,.eyebrow,.meta,.section-kicker,.tag,.pill){color:var(--palette-ink)!important}
+html[data-palette] body :is(a,.gradient-text,.gradient,.accent,.highlight){color:var(--palette-accent)!important}
+html[data-palette] body .site-header :is(.brand-name,.brand-subtitle,.nav-links a){color:var(--palette-ink)!important}
+html[data-palette] body .site-header :is(.psychedelic-portal-link,.mobile-contact-link),
+html[data-palette] body .site-header .psychedelic-portal-link span{background-color:#ff4a2a!important;color:#0a110e!important}
+html[data-palette] body .site-header .mobile-contact-link:hover,
+html[data-palette] body .site-header .mobile-contact-link:focus-visible{background-color:#ff806a!important;color:#0a110e!important}
+html[data-palette] body .hero .hero-cta-primary{color:var(--palette-accent)!important;-webkit-text-fill-color:currentColor!important}
+html[data-palette] body :is(a,button,input):focus-visible{outline:3px solid var(--palette-accent)!important;outline-offset:3px!important}

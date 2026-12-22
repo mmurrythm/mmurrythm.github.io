@@ -1,0 +1,30 @@
+/* Card palette repair: loaded after every page-specific stylesheet. */
+html[data-palette="light"] body :is(.academic-strip,.academic-strip .profile-links,.work-preview .preview-card,.projects .card,.article-shelf .article-feature,.article-shelf .static-card,.article-list .article,.article-list .article-preview,.article-list .topic){
+  background-color:var(--matte-white)!important;
+  color:var(--forest-green-night)!important;
+  border-color:color-mix(in srgb,var(--forest-green-night) 28%,transparent)!important;
+}
+html[data-palette="dark"] body :is(.academic-strip,.academic-strip .profile-links,.work-preview .preview-card,.projects .card,.article-shelf .article-feature,.article-shelf .static-card,.article-list .article,.article-list .article-preview,.article-list .topic){
+  background-color:var(--forest-green-night)!important;
+  color:var(--matte-white)!important;
+  border-color:color-mix(in srgb,var(--matte-white) 28%,transparent)!important;
+}
+html[data-palette] body :is(.academic-strip h3,.academic-strip p,.academic-strip .project-meta,.academic-strip .profile-links a,.preview-card h3,.preview-card .project-meta,.projects .card h3,.projects .card p,.projects .card .project-evidence p,.projects .card .project-evidence strong,.projects .card .tag,.article-feature h2,.article-feature p,.static-card h2,.static-card p,.article-preview h2,.article-preview p,.article-preview strong,.article-head,.topic h3,.topic p){
+  color:var(--palette-ink)!important;
+}
+html[data-palette] body :is(.academic-strip .profile-links a,.preview-card .secondary-link,.projects .card .action,.projects .card .project-source a,.article-feature .repo-link,.static-card .repo-link,.article-preview .repo-link,.feed-subscribe a){
+  color:var(--electric-vermillion)!important;
+  border-color:var(--electric-vermillion)!important;
+  background-color:transparent!important;
+}
+html[data-palette] body :is(.academic-strip .profile-links a:hover,.projects .card .action:hover,.article-feature .repo-link:hover,.static-card .repo-link:hover,.article-preview .repo-link:hover){
+  color:var(--palette-ink)!important;
+  background-color:var(--electric-vermillion)!important;
+}
+html[data-palette] body :is(.projects .card .tag,.projects .card .project-evidence,.projects .card .project-actions,.article-feature .feature-art,.static-card .blog-preview-image){
+  border-color:var(--palette-line)!important;
+}
+html[data-palette] body :is(.projects .card .tag){background-color:var(--palette-bg)!important;color:var(--palette-ink)!important}
+html[data-palette] body :is(.article-feature .feature-art){background-color:var(--palette-panel)!important}
+html[data-palette] body :is(.article-feature .eyebrow,.static-card .preview-tags,.article-preview .preview-tags,.projects .card .meta){color:var(--electric-vermillion)!important}
+html[data-palette] body :is(.article-feature:before,.static-card:before){background:var(--electric-vermillion)!important}

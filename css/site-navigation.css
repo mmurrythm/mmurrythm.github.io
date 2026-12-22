@@ -288,3 +288,19 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
  .site-footer{width:calc(100% - 32px)!important;min-height:0!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;padding:22px 0!important}
  .footer-links{gap:12px!important}
 }
+
+
+/* Homepage header dimensions and styling, shared across every page. */
+.site-header .navigation { min-height:58px; gap:20px; }
+.site-header .brand img { width:24px; height:24px; border:0; border-radius:50%; box-shadow:none; }
+.site-header .brand { gap:8px; }
+.site-header .brand-name { font:900 16px/1.1 system-ui,sans-serif; }
+.site-header .brand-subtitle { font:9px/1.2 var(--mono); }
+.site-header .nav-links { margin-left:auto; gap:22px; }
+.site-header .nav-links a { font:700 11px/1.4 var(--mono); }
+.site-header .psychedelic-portal-link { position:static; display:inline-flex; align-items:center; padding:10px 13px; margin:0; border:0; border-radius:4px; background:#ff4a2a; color:white; font:700 10px/1.4 var(--mono); white-space:nowrap; box-shadow:none; }
+.site-header .psychedelic-portal-link::before,.site-header .psychedelic-portal-link::after,.site-header .psychedelic-portal-link span[aria-hidden] { display:none; }
+@media(max-width:760px){
+ .site-header .navigation{min-height:58px;gap:12px}
+ .site-header .psychedelic-portal-link{display:none}
+}

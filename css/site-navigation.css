@@ -358,3 +358,25 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
  .site-header .nav-links a[aria-current="page"]::after{display:block!important}
  .site-header .psychedelic-portal-link{display:none!important}
 }
+
+/* Shared animated title scale and cadence, including the second line. */
+body main :is(.intro,.hero) h1 {
+  font-size:clamp(36px, 5vw, 58px)!important;
+  line-height:1.02!important;
+}
+body main :is(.intro,.hero) h1 :is(.gradient,.gradient-text,.typing-cursor) {
+  font-size:inherit!important;
+  line-height:inherit!important;
+}
+.typing-cursor {
+  display:inline-block;
+  margin-left:.08em;
+  color:#C92E16;
+  vertical-align:baseline;
+  animation:portfolio-typing-blink .8s steps(2,start) infinite;
+}
+.typing-cursor-done { opacity:.75; }
+@keyframes portfolio-typing-blink { to { visibility:hidden; } }
+@media (prefers-reduced-motion:reduce) {
+  .typing-cursor { display:none!important; animation:none!important; }
+}

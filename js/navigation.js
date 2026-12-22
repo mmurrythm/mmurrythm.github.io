@@ -34,6 +34,7 @@
    const m=document.createElement('template');m.innerHTML=d.meta.join('');document.head.append(m.content);document.title=d.title;
    if(mode==='push')history.pushState({},'',url.href);
    active=url.href;mark(url);
+   document.dispatchEvent(new Event('portfolio:pagechange'));
    for(const source of d.scripts){const s=document.createElement('script');s.textContent=source;document.body.append(s);s.remove()}
    if(mode==='push'){window.scrollTo(0,0);next.setAttribute('tabindex','-1');next.focus({preventScroll:true})}
    if(window.gtag)window.gtag('event','page_view',{page_path:url.pathname,page_title:document.title,page_location:url.href});

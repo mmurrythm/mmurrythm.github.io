@@ -27,3 +27,16 @@
 .type-large.type-normal,.type-large-normal{font-size:var(--type-large)!important;font-style:normal!important;font-weight:400!important}
 .type-large.type-italic,.type-large-italic{font-size:var(--type-large)!important;font-style:italic!important;font-weight:400!important}
 .type-large.type-bold,.type-large-bold{font-size:var(--type-large)!important;font-style:normal!important;font-weight:700!important}
+
+/* Site-wide enforcement: every rendered text node inherits one of the nine
+   size/treatment pairs. Semantic roles select the pair; page CSS cannot
+   silently introduce a fourth size or an intermediate weight/style. */
+:where(body *){font-size:var(--type-medium)!important;font-style:normal!important;font-weight:400!important}
+:where(h1,h2,.hero-title,.page-title,.intro-title,.section-title){font-size:var(--type-large)!important;font-style:normal!important;font-weight:700!important}
+:where(h3,h4,h5,h6,.card-title,.project-title,.brand-name){font-size:var(--type-medium)!important;font-style:normal!important;font-weight:700!important}
+:where(small,.eyebrow,.meta,.project-meta,.tag,.caption,.micro-note,.portal-kicker,.footer-theme-label,.palette-endpoint){font-size:var(--type-small)!important;font-style:normal!important;font-weight:400!important}
+:where(em,i,.italic,.lead-note,.article-deck){font-style:italic!important;font-weight:400!important}
+:where(strong,b,.bold,th){font-style:normal!important;font-weight:700!important}
+:where(.type-small,.type-small-normal,.type-small-italic,.type-small-bold){font-size:var(--type-small)!important}
+:where(.type-medium,.type-medium-normal,.type-medium-italic,.type-medium-bold){font-size:var(--type-medium)!important}
+:where(.type-large,.type-large-normal,.type-large-italic,.type-large-bold){font-size:var(--type-large)!important}

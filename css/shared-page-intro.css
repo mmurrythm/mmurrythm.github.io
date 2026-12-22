@@ -265,3 +265,27 @@ body main.container > .intro h1.hero-text-uniform .hero-line-2{animation-delay:.
   .mode-draft-to-ink .hero-write-line::after,
   .mode-spotlight-path .hero-spotlight-line::after{animation:none!important;clip-path:none!important;transform:none!important}
 }
+
+/* One animation owner per text line. Nested styled spans must never animate
+   independently: compounded transforms make glyphs look duplicated/offset. */
+body main.container > .intro h1.hero-text-uniform{
+  animation:none!important;
+  transform:none!important;
+}
+body main.container > .intro h1.hero-text-uniform .hero-line-1,
+body main.container > .intro h1.hero-text-uniform .hero-line-2{
+  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) both!important;
+  transform:none;
+}
+body main.container > .intro h1.hero-text-uniform .hero-line-2{
+  animation-delay:.12s!important;
+}
+body main.container > .intro h1.hero-text-uniform .hero-line-1 *,
+body main.container > .intro h1.hero-text-uniform .hero-line-2 *{
+  animation:none!important;
+  transform:none!important;
+}
+body main.container > .intro h1.hero-text-uniform .hero-line-1::before,
+body main.container > .intro h1.hero-text-uniform .hero-line-1::after{
+  animation:none!important;
+}

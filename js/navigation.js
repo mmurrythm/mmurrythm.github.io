@@ -1,4 +1,4 @@
-/* Persistent shell: only content fragments are fetched on primary navigation. */
+/* Persistent navigation for the four primary pages. */
 (()=>{
  const paths=new Map([['/','index'],['/index.html','index'],['/projects.html','projects'],['/academics.html','academics'],['/blogs.html','blogs']]);
  const page=u=>u.origin===location.origin?paths.get(u.pathname):null;
@@ -7,8 +7,9 @@
  const start=document.createComment('page art start'),end=document.createComment('page art end');
  document.body.prepend(start);header.before(end);
  const cache=new Map();let serial=0,active=location.href;
+ const metadata='meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],meta[property^="twitter:"],link[rel="canonical"],link[rel="alternate"][hreflang],script[type="application/ld+json"]';
  const fetchPage=name=>{
-  if(!cache.has(name))cache.set(name,fetch('/fragments/'+name+'.json').then(r=>{if(!r.ok)throw Error('Fragment unavailable');return r.json()}).catch(e=>{cache.delete(name);throw e}));
+  if(!cache.has(name))cache.set(name,fetch(name==='index'?'/':'/'+name+'.html').then(r=>{if(!r.ok)throw Error('Page unavailable');return r.text()}).then(html=>new DOMParser().parseFromString(html,'text/html')).catch(e=>{cache.delete(name);throw e}));
   return cache.get(name);
  };
  const mark=url=>{
@@ -16,27 +17,28 @@
   const b=header.querySelector('.menu-button'),n=header.querySelector('.nav-links');
   if(b&&n){n.classList.remove('is-open');b.setAttribute('aria-expanded','false');b.textContent='MENU +'}
  };
- const metadata='meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],meta[property^="twitter:"],link[rel="canonical"],link[rel="alternate"][hreflang]';
  async function navigate(url,mode){
   const id=++serial;
   try{
    const d=await fetchPage(page(url));if(id!==serial)return;
-   const t=document.createElement('template');t.innerHTML=d.main;
-   const next=t.content.querySelector('main#main');if(!next)throw Error('Invalid fragment');
-   const art=document.createElement('template');art.innerHTML=d.art;
-   const styles=d.styles.map(h=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild});
-   document.querySelectorAll('style').forEach(s=>s.remove());
-   const anchor=document.querySelector('link[href="/css/site-navigation.css"]');
-   styles.forEach(s=>anchor?anchor.before(s):document.head.append(s));
+   const next=d.querySelector('main#main'),slot=d.querySelector('[data-site-header]');
+   if(!next||!slot)throw Error('Invalid page');
+   const art=document.createDocumentFragment();
+   for(const n of d.body.childNodes){if(n===slot)break;if(n.nodeType===1&&!n.matches('script,noscript,link,style'))art.append(document.importNode(n,true))}
+   const styles=[...d.querySelectorAll('link[rel="stylesheet"]')].map(n=>document.importNode(n,true));
+   document.querySelectorAll('link[rel="stylesheet"]').forEach(n=>n.remove());
+   styles.forEach(n=>document.head.append(n));
    while(start.nextSibling&&start.nextSibling!==end)start.nextSibling.remove();
-   end.before(art.content);document.querySelector('main#main').replaceWith(next);
+   end.before(art);
+   const main=document.importNode(next,true);document.querySelector('main#main').replaceWith(main);
    document.querySelectorAll(metadata).forEach(n=>n.remove());
-   const m=document.createElement('template');m.innerHTML=d.meta.join('');document.head.append(m.content);document.title=d.title;
+   d.querySelectorAll(metadata).forEach(n=>document.head.append(document.importNode(n,true)));
+   document.title=d.title;
    if(mode==='push')history.pushState({},'',url.href);
    active=url.href;mark(url);
    document.dispatchEvent(new Event('portfolio:pagechange'));
-   for(const source of d.scripts){const s=document.createElement('script');s.textContent=source;document.body.append(s);s.remove()}
-   if(mode==='push'){window.scrollTo(0,0);next.setAttribute('tabindex','-1');next.focus({preventScroll:true})}
+   fetch('https://api.counterapi.dev/v1/mmurrythm-github-io/total-page-views/up',{cache:'no-store'}).catch(()=>{});
+   if(mode==='push'){window.scrollTo(0,0);main.setAttribute('tabindex','-1');main.focus({preventScroll:true})}
    if(window.gtag)window.gtag('event','page_view',{page_path:url.pathname,page_title:document.title,page_location:url.href});
   }catch(e){if(id===serial)location.href=url.href}
  }

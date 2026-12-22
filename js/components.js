@@ -1,4 +1,4 @@
-/* Shared homepage shell. Loaded before site.js and navigation.js. */
+/* Shared site shell: header, navigation and footer. */
 (()=>{
   const header = document.querySelector('[data-site-header]');
   const footer = document.querySelector('[data-site-footer]');

@@ -48,27 +48,38 @@
       }
     });
 
-    const themeButtons = document.querySelectorAll('[data-theme-choice]');
-    const applyTheme = theme => {
-      document.body.classList.toggle('light-theme', theme === 'light');
-      document.documentElement.style.colorScheme = theme;
-      themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
+    const paletteSlider = document.querySelector('[data-palette-slider]');
+    const applyPalette = mode => {
+      const dark = mode === 'dark';
+      document.documentElement.dataset.palette = dark ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      if (paletteSlider) {
+        paletteSlider.value = dark ? '1' : '0';
+        paletteSlider.setAttribute('aria-valuetext', dark
+          ? 'Forest green night background, matte white text'
+          : 'Matte white background, forest green night text');
+      }
     };
-    let savedTheme = null;
-    try { savedTheme = localStorage.getItem('mmurrythm-theme'); } catch {}
-    const initialTheme = savedTheme === 'light' || savedTheme === 'dark'
-      ? savedTheme
-      : (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    applyTheme(initialTheme);
-    themeButtons.forEach(button => {
-      if (button.dataset.initialized === 'true') return;
-      button.dataset.initialized = 'true';
-      button.addEventListener('click', () => {
-        const theme = button.dataset.themeChoice;
-        applyTheme(theme);
-        try { localStorage.setItem('mmurrythm-theme', theme); } catch {}
+    let savedPalette = null;
+    try { savedPalette = localStorage.getItem('mmurrythm-palette'); } catch {}
+    applyPalette(savedPalette === 'dark' ? 'dark' : 'light');
+    if (paletteSlider && paletteSlider.dataset.initialized !== 'true') {
+      paletteSlider.dataset.initialized = 'true';
+      const setPalette = () => {
+        const mode = Number(paletteSlider.value) === 1 ? 'dark' : 'light';
+        applyPalette(mode);
+        try { localStorage.setItem('mmurrythm-palette', mode); } catch {}
+      };
+      paletteSlider.addEventListener('input', setPalette);
+      paletteSlider.addEventListener('change', setPalette);
+      paletteSlider.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+          event.preventDefault();
+          paletteSlider.value = event.key === 'ArrowLeft' || event.key === 'Home' ? '0' : '1';
+          setPalette();
+        }
       });
-    });
+    }
 
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();

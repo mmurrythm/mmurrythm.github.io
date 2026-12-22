@@ -50,7 +50,6 @@
     #circuit { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .52; }
     @keyframes atmosphere { to { transform: rotate(360deg); } }
     .container { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
-    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(5, 10, 18, .82); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
     .navigation { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
     .hero { min-height: min(760px, calc(100vh - 82px)); display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(30px, 6vw, 88px); padding-block: 82px 72px; }
     .eyebrow { color: var(--cyan); font: 10px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
@@ -129,7 +128,6 @@
     .profile-links { display: flex; flex-wrap: wrap; gap: 12px 22px; }
     .profile-links a { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; font-size: 12px; }
     .profile-links a:hover { color: var(--cyan); }
-    .site-footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 24px 34px; color: #6f879d; font: 9px var(--mono); letter-spacing: .09em; }
     @media (max-width: 850px) { .navigation { gap: 16px; } .hero { gap: 24px; } }
     @media (max-width: 720px) {
       .container { width: calc(100% - 36px); }
@@ -140,7 +138,6 @@
       .about-grid, .work-preview { grid-template-columns: 1fr; }
       .section-heading { align-items: flex-start; }
       .academic-strip { align-items: flex-start; }
-      .site-footer { flex-direction: column; gap: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
@@ -173,15 +170,6 @@ html { scrollbar-width:none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; }
 body { background:#fff !important; color:#10251b; --text:#10251b; --muted:#45544a; --line:#aeb8b1; --cyan:#c92e16; --mono:"JetBrains Mono",monospace; }
 body .background-art { display:none; }
-.site-header .navigation { min-height:58px; gap:20px; }
-.site-header .brand img { width:24px; height:24px; border:0; border-radius:50%; box-shadow:none; }
-.site-header .brand { gap:8px; }
-.site-header .brand-name { font:900 16px/1.1 system-ui,sans-serif; }
-.site-header .brand-subtitle { font:9px/1.2 var(--mono); }
-.site-header .nav-links { margin-left:auto; gap:22px; }
-.site-header .nav-links a { font:700 11px/1.4 var(--mono); }
-.site-header .psychedelic-portal-link { position:static; display:inline-flex; align-items:center; padding:10px 13px; margin:0; border:0; border-radius:4px; background:#ff4a2a; color:white; font:700 10px/1.4 var(--mono); white-space:nowrap; box-shadow:none; }
-.site-header .psychedelic-portal-link::before,.site-header .psychedelic-portal-link::after,.site-header .psychedelic-portal-link span[aria-hidden] { display:none; }
 .hero.container { min-height:0; grid-template-columns: minmax(190px, 29%) 1fr; gap:0; padding:0; border:1px solid #aeb8b1; border-top:0; align-items:stretch; }
 .hero .emblem-stage { min-height:0; padding:24px; border-right:1px solid #aeb8b1; }
 .hero .emblem-stage::before,.hero .emblem-stage::after { display:none; }
@@ -211,12 +199,8 @@ body .background-art { display:none; }
 .academic-strip .project-meta,.academic-strip h3,.academic-strip p { text-shadow:none; }
 .academic-strip h3 { font:800 16px/1.3 system-ui,sans-serif; }
 .academic-strip .profile-links a { background:#ff4a2a; color:white; border:0; border-radius:3px; }
-.site-footer { border-top:1px solid #aeb8b1; padding-block:14px; color:#45544a; }
-@media(max-width:900px) { .site-header .nav-links { gap:10px; } .site-header .psychedelic-portal-link { font-size:8px; } }
+@media(max-width:900px) { }
 @media(max-width:760px) {
-.site-header .navigation { flex-wrap:wrap; gap:8px; }
-.site-header .psychedelic-portal-link { display:none; }
-.site-header .nav-links { margin:0; }
 .hero.container { grid-template-columns:1fr; }
 .hero .emblem-stage { border-right:0; border-bottom:1px solid #aeb8b1; padding:16px; }
 .hero .emblem-stage img { max-width:180px; }
@@ -316,9 +300,8 @@ body .background-art { display:none; }
 <style>
 .psychedelic-portal{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:28px;overflow:hidden;margin:42px auto 34px;padding:clamp(24px,4vw,42px);border:1px solid rgba(185,154,255,.35);border-radius:18px;background:radial-gradient(ellipse at 12% 115%,rgba(154,65,255,.22),transparent 52%),radial-gradient(ellipse at 92% -10%,rgba(255,74,42,.17),transparent 48%),linear-gradient(125deg,rgba(14,10,31,.97),rgba(5,10,18,.96) 58%,rgba(16,9,31,.96));box-shadow:inset 0 0 42px rgba(125,73,255,.07),0 18px 60px rgba(0,0,0,.16)}
 .psychedelic-portal-orbit{position:absolute;z-index:-1;right:20%;top:-115px;width:250px;height:250px;border:1px solid rgba(185,154,255,.19);border-radius:47% 53% 64% 36%;transform:rotate(34deg);box-shadow:0 0 0 22px rgba(185,154,255,.025),0 0 0 54px rgba(255,74,42,.025);pointer-events:none}
-.psychedelic-portal-copy{max-width:580px}.portal-kicker{display:block;margin-bottom:12px;color:var(--violet);font:10px/1.5 var(--mono);letter-spacing:.13em}.psychedelic-portal h2{margin:0 0 8px;color:var(--text);font-size:clamp(23px,3.6vw,38px);line-height:1.13;letter-spacing:-.045em}.psychedelic-portal p{margin:0;max-width:48ch;color:var(--muted);font-size:13px;line-height:1.75}
-.psychedelic-portal-link{position:relative;isolation:isolate;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;min-height:38px;max-width:100%;margin:42px auto 38px;padding:10px 16px;border:1px solid rgba(235,188,255,.7);border-radius:5px;overflow:hidden;background-color:#140a2c;background-image:linear-gradient(110deg,rgba(12,7,31,.38),rgba(5,12,25,.52)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 90'%3E%3Cdefs%3E%3CradialGradient id='a'%3E%3Cstop stop-color='%23ff35b8'/%3E%3Cstop offset='1' stop-color='%23300a68' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b'%3E%3Cstop stop-color='%2300f5ff'/%3E%3Cstop offset='1' stop-color='%23001c6a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='320' height='90' fill='%23080920'/%3E%3Cellipse cx='70' cy='40' rx='100' ry='65' fill='url(%23a)'/%3E%3Cellipse cx='255' cy='48' rx='105' ry='65' fill='url(%23b)'/%3E%3Cg fill='none' stroke='%23f6a8ff' stroke-opacity='.5'%3E%3Cpath d='M-10 52 Q30 2 70 52 T150 52 T230 52 T330 52'/%3E%3Cpath d='M-10 61 Q30 11 70 61 T150 61 T230 61 T330 61'/%3E%3Cpath d='M-10 43 Q30 -7 70 43 T150 43 T230 43 T330 43'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,cover;background-position:center;color:#fff0ff;font:9px/1.4 var(--mono);letter-spacing:.06em;text-align:center;box-shadow:0 0 18px rgba(190,75,255,.18),inset 0 0 18px rgba(0,245,255,.06);animation:psychedelic-pulse 7s ease-in-out infinite;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,filter .25s ease}.psychedelic-portal-link:before{content:"";position:absolute;z-index:-1;inset:-2px;background:linear-gradient(115deg,#ff35b8,#784bff,#00f5ff,#35e0cf,#ffad42,#ff35b8);background-size:300% 300%;opacity:.42;filter:blur(12px);animation:psychedelic-flow 8s linear infinite;pointer-events:none}.psychedelic-portal-link>*{position:relative}@keyframes psychedelic-flow{0%{background-position:0% 50%;filter:blur(12px) hue-rotate(0deg)}50%{background-position:100% 50%;filter:blur(15px) hue-rotate(35deg)}100%{background-position:0% 50%;filter:blur(12px) hue-rotate(0deg)}}@keyframes psychedelic-pulse{0%,100%{background-position:50% 50%;box-shadow:0 0 18px rgba(190,75,255,.18),inset 0 0 18px rgba(0,245,255,.06)}50%{background-position:65% 45%;box-shadow:0 0 25px rgba(190,75,255,.25),0 0 22px rgba(0,245,255,.12),inset 0 0 20px rgba(255,53,184,.08)}}.psychedelic-portal-link span:last-child{font-size:14px;color:#8ffaff}.psychedelic-portal-link:hover{transform:translateY(-3px) scale(1.025);border-color:#8ffaff;filter:saturate(1.35);box-shadow:0 0 28px rgba(222,74,255,.4),0 0 34px rgba(0,245,255,.22)}.psychedelic-portal-link:focus-visible{outline:2px solid #8ffaff;outline-offset:4px}
-@media(max-width:760px){.psychedelic-portal-link{width:fit-content;margin:34px auto 30px;padding:10px 12px;font-size:8px}}@media(prefers-reduced-motion:reduce){.psychedelic-portal-link,.psychedelic-portal-link:before{animation:none!important;transition:none!important}.psychedelic-portal-link:hover{transform:none}}
+.psychedelic-portal-copy{max-width:580px}.portal-kicker{display:block;margin-bottom:12px;color:var(--violet);font:10px/1.5 var(--mono);letter-spacing:.13em}.psychedelic-portal h2{margin:0 0 8px;color:var(--text);font-size:clamp(23px,3.6vw,38px);line-height:1.13;letter-spacing:-.045em}.psychedelic-portal p{margin:0;max-width:48ch;color:var(--muted);font-size:13px;line-height:1.75}@keyframes psychedelic-flow{0%{background-position:0% 50%;filter:blur(12px) hue-rotate(0deg)}50%{background-position:100% 50%;filter:blur(15px) hue-rotate(35deg)}100%{background-position:0% 50%;filter:blur(12px) hue-rotate(0deg)}}@keyframes psychedelic-pulse{0%,100%{background-position:50% 50%;box-shadow:0 0 18px rgba(190,75,255,.18),inset 0 0 18px rgba(0,245,255,.06)}50%{background-position:65% 45%;box-shadow:0 0 25px rgba(190,75,255,.25),0 0 22px rgba(0,245,255,.12),inset 0 0 20px rgba(255,53,184,.08)}}
+@media(max-width:760px){}@media(prefers-reduced-motion:reduce){}
 </style>
 
   <script src="/js/site.js" defer></script>

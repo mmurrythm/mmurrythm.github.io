@@ -2,10 +2,10 @@
 (()=>{
  const paths=new Map([['/','index'],['/index.html','index'],['/projects.html','projects'],['/academics.html','academics'],['/blogs.html','blogs']]);
  const page=u=>u.origin===location.origin?paths.get(u.pathname):null;
- const header=document.querySelector('.site-header'), skip=document.querySelector('body > a[href="#main"]');
- if(!header||!skip||!document.querySelector('main#main')||!page(new URL(location.href)))return;
+ const header=document.querySelector('.site-header');
+ if(!header||!document.querySelector('main#main')||!page(new URL(location.href)))return;
  const start=document.createComment('page art start'),end=document.createComment('page art end');
- skip.after(start);header.before(end);
+ document.body.prepend(start);header.before(end);
  const cache=new Map();let serial=0,active=location.href;
  const fetchPage=name=>{
   if(!cache.has(name))cache.set(name,fetch('/fragments/'+name+'.json').then(r=>{if(!r.ok)throw Error('Fragment unavailable');return r.json()}).catch(e=>{cache.delete(name);throw e}));

@@ -38,12 +38,23 @@
     const template = document.createElement('template');
     template.innerHTML = markup;
 
-    // Remove legacy Status evidence rows, including stale cached collection data.
+    // Remove project status UI and its contents completely, including legacy
+    // stack/status wrappers and stale fragments from cached collection data.
+    template.content.querySelectorAll(
+      '.stack-status, .project-status, .status, [data-status], [class*="stack-status"], [class*="project-status"]'
+    ).forEach(node => node.remove());
+
     template.content.querySelectorAll('.project-evidence p').forEach(row => {
       const label = row.querySelector('strong');
-      if (label && label.textContent.trim().replace(/:$/, '').toLowerCase() === 'status') {
+      const value = label?.textContent.trim().replace(/:$/, '').toLowerCase();
+      if (value === 'status' || value === 'stack status' || value === 'project status') {
         row.remove();
       }
+    });
+
+    // Remove status-only containers left empty after the label/value is stripped.
+    template.content.querySelectorAll('.project-evidence, .project-meta, .meta').forEach(node => {
+      if (!node.textContent.trim() && !node.querySelector('img, a, button')) node.remove();
     });
 
     parent.append(template.content.cloneNode(true));

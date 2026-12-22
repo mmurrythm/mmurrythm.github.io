@@ -64,218 +64,17 @@ body main.container > .intro p{
   }
 }
 
-/* Meaning-led headline interactions. Typography and alignment remain shared above. */
-.hero-interactive .hero-title { isolation:isolate; }
-.mode-draft-to-ink .hero-line-2{
-  display:inline-block;
-  opacity:.48;
-  background-size:200% 100%!important;
-  background-position:0 0!important;
-  transition:opacity .65s ease,background-position .8s cubic-bezier(.2,.7,.2,1),transform .35s ease!important;
-}
-.mode-draft-to-ink.is-revealed .hero-line-2,
-.mode-draft-to-ink:hover .hero-line-2,
-.mode-draft-to-ink:focus-within .hero-line-2{
-  opacity:1;
-  background-position:100% 0!important;
-  transform:translateX(3px);
-}
-.hero-caret{
-  display:inline-block;
-  width:.085em;
-  height:.78em;
-  margin-left:.13em;
-  vertical-align:-.04em;
-  background:#ff7654;
-  animation:hero-caret-blink 1s steps(2,start) infinite;
-}
-@keyframes hero-caret-blink{to{visibility:hidden}}
 
-.mode-spotlight-path .hero-line-2{
-  --spot-x:50%;
-  display:inline-block;
-  background:radial-gradient(ellipse 190px 95px at var(--spot-x) 52%,#ff572f 0%,#ffad83 48%,#ffd0ba 100%)!important;
-  background-clip:text!important;
-  -webkit-background-clip:text!important;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  transition:filter .25s ease;
-  position:relative;
-}
-.mode-spotlight-path .hero-line-2::after{
-  content:"";
-  position:absolute;
-  left:2%;right:2%;bottom:-.11em;height:2px;
-  background:linear-gradient(90deg,transparent,#ff7654 18%,#ffad83 50%,#ff7654 82%,transparent);
-  opacity:.62;
-  transform:scaleX(.72);
-  transform-origin:left;
-  transition:transform .45s ease,opacity .3s ease;
-}
-.mode-spotlight-path .hero-line-2:hover::after{transform:scaleX(1);opacity:1}
-
-.mode-highlight-build .hero-title .hero-line-1,
-.mode-highlight-build .hero-title .hero-line-2{
-  position:relative;
-  display:table;
-  padding:.035em .16em .07em!important;
-  margin-left:-.16em;
-  color:#101611!important;
-  -webkit-text-fill-color:#101611!important;
-  background:linear-gradient(105deg,#ff4824,#ff7654 55%,#ff4824)!important;
-  background-size:200% 100%!important;
-  background-position:0 0;
-  box-decoration-break:clone;
-  -webkit-box-decoration-break:clone;
-}
-.mode-highlight-build .hero-title .hero-line-1{display:inline-block;margin-bottom:0!important;vertical-align:baseline}
-.mode-highlight-build .hero-title{
-  line-height:1.14!important;
-}
-.mode-highlight-build .hero-title .hero-line-2{
-  display:table;
-  isolation:isolate;
-  overflow:hidden;
-  transition:transform .28s cubic-bezier(.2,.8,.2,1),background-position .6s ease!important;
-}
-.mode-highlight-build .hero-line-2::before{
-  content:"";
-  position:absolute;
-  inset:-30% auto -30% -45%;
-  width:28%;
-  z-index:-1;
-  background:linear-gradient(100deg,transparent,rgba(255,235,220,.45),transparent);
-  transform:translateX(-220%) skewX(-18deg);
-  transition:transform .8s ease;
-}
-.mode-highlight-build .hero-line-2:hover,
-.mode-highlight-build .hero-line-2:focus-within{
-  transform:translateX(5px) rotate(-.35deg);
-  background-position:100% 0!important;
-}
-.mode-highlight-build .hero-line-2:hover::before,
-.mode-highlight-build .hero-line-2:focus-within::before{transform:translateX(620%) skewX(-18deg)}
-.hero-status{
-  display:inline-block;
-  margin-left:.55em;
-  padding:.22em .42em;
-  border:1px solid rgba(16,22,17,.42);
-  border-radius:2px;
-  font:600 .19em/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;
-  letter-spacing:.035em;
-  vertical-align:.42em;
-  white-space:nowrap;
-  cursor:pointer;
-  opacity:.72;
-  transition:opacity .2s ease,transform .2s ease,background .2s ease;
-}
-.hero-status:hover,.hero-status:focus-visible{opacity:1;transform:translateY(-2px);background:rgba(16,22,17,.09);outline:2px solid #101611;outline-offset:3px}
-@media(max-width:700px){
-  .mode-highlight-build .hero-line-2:hover{transform:none}
-  .hero-status{font-size:.22em;margin-left:.35em}
-}
-@media(prefers-reduced-motion:reduce){
-  .hero-caret{animation:none}
-  .mode-draft-to-ink .hero-line-2,.mode-spotlight-path .hero-line-2,.mode-highlight-build .hero-line-2,.hero-status{transition:none!important}
-  .mode-highlight-build .hero-line-2::before{display:none}
-}
-/* Continuous ink weave: both copies share one dash phase. */
-.mode-draft-to-ink .hero-line-2{display:inline-block;position:relative;isolation:isolate;overflow:visible;opacity:1;transform:none!important;background:none!important;-webkit-text-fill-color:initial!important;color:inherit!important}
-.hero-line-text{position:relative;z-index:2;display:inline-block;background:linear-gradient(90deg,#ff7b54 0%,#ff9878 55%,#ffb299 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.hero-pen-stroke{position:absolute;left:-2%;top:-8%;width:104%;height:118%;overflow:visible;pointer-events:none}
-.hero-pen-under{z-index:1}.hero-pen-over{z-index:3}
-.hero-ink-path{fill:none;stroke:rgba(13,18,15,1);stroke-width:11.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:860 623;stroke-dashoffset:1483;animation:nonstopInkLoop 4s linear infinite}
-@keyframes nonstopInkLoop{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.hero-ink-path{animation:none;stroke-dasharray:860 623;stroke-dashoffset:0}}
-
-
-/* Keep the canonical entrance reveal, then layer each page's own editorial motion. */
-body main.container > .intro h1.hero-text-uniform .hero-line-1,
-body main.container > .intro h1.hero-text-uniform .hero-line-2{
-  display:inline-block;
-  position:relative;
-  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) both!important;
-}
-body main.container > .intro h1.hero-text-uniform .hero-line-2{animation-delay:.12s!important}
-
-/* BLOGS — a pen-like ink sweep writes the second line, with a quiet cursor. */
-.mode-draft-to-ink .hero-write-line{
-  background:linear-gradient(90deg,#ff7b54 0%,#ff9878 52%,#ffb299 100%)!important;
-  background-size:220% 100%!important;
-  background-position:100% 0!important;
-  background-clip:text!important;
-  -webkit-background-clip:text!important;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  clip-path:inset(0 100% 0 0);
-  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) .12s both,ink-write 1.55s cubic-bezier(.65,0,.25,1) .35s forwards!important;
-}
-.mode-draft-to-ink .hero-write-line::after{
-  content:"";
-  position:absolute;
-  top:.12em;right:0;width:.075em;height:.72em;
-  background:#ff7654;
-  opacity:0;
-  animation:ink-cursor 1.55s steps(1,end) .35s both;
-}
-@keyframes ink-write{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
-@keyframes ink-cursor{0%,95%{opacity:1}100%{opacity:0}}
-
-/* ACADEMICS — a focused light travels along the path, then leaves a fine underline. */
-.mode-spotlight-path .hero-spotlight-line{
-  background:linear-gradient(100deg,currentColor 0%,currentColor 38%,#ff7654 49%,#ffd0ba 52%,currentColor 65%,currentColor 100%)!important;
-  background-size:260% 100%!important;
-  background-position:100% 0!important;
-  background-clip:text!important;
-  -webkit-background-clip:text!important;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) .12s both,path-spotlight 1.8s cubic-bezier(.2,.7,.2,1) .25s both!important;
-}
-.mode-spotlight-path .hero-spotlight-line::after{
-  content:"";
-  position:absolute;left:0;right:0;bottom:-.09em;height:2px;
-  background:linear-gradient(90deg,transparent,#ff7654 12%,#ffad83 50%,#ff7654 88%,transparent);
-  transform:scaleX(0);transform-origin:left;
-  animation:path-underline .9s cubic-bezier(.2,.7,.2,1) 1.25s forwards;
-}
-@keyframes path-spotlight{0%{background-position:100% 0}100%{background-position:0 0}}
-@keyframes path-underline{to{transform:scaleX(1)}}
-
-/* PROJECTS — a restrained vermillion marker passes under the second line. */
-.mode-highlight-build .hero-marker-line{
-  isolation:isolate;
-  padding:.025em .12em .075em!important;
-  margin-left:-.12em;
-  color:var(--palette-bg,#F4F1E9)!important;
-  -webkit-text-fill-color:var(--palette-bg,#F4F1E9)!important;
-  background:linear-gradient(105deg,#ff4a2a 0%,#ffad83 48%,#ff4a2a 100%)!important;
-  background-size:0% 100%!important;
-  background-repeat:no-repeat!important;
-  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) .12s both,marker-build .9s cubic-bezier(.2,.7,.2,1) .3s forwards!important;
-}
-@keyframes marker-build{to{background-size:100% 100%}}
-
-@media(prefers-reduced-motion:reduce){
-  body main.container > .intro h1.hero-text-uniform .hero-line-1,
-  body main.container > .intro h1.hero-text-uniform .hero-line-2,
-  .mode-draft-to-ink .hero-write-line,
-  .mode-spotlight-path .hero-spotlight-line,
-  .mode-highlight-build .hero-marker-line,
-  .mode-draft-to-ink .hero-write-line::after,
-  .mode-spotlight-path .hero-spotlight-line::after{animation:none!important;clip-path:none!important;transform:none!important}
-}
-
-/* One animation owner per text line. Nested styled spans must never animate
-   independently: compounded transforms make glyphs look duplicated/offset. */
+/* Uniform intro motion: same reveal, duration, easing and stagger everywhere. */
 body main.container > .intro h1.hero-text-uniform{
   animation:none!important;
   transform:none!important;
 }
 body main.container > .intro h1.hero-text-uniform .hero-line-1,
 body main.container > .intro h1.hero-text-uniform .hero-line-2{
+  display:inline-block;
+  position:relative;
   animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) both!important;
-  transform:none;
 }
 body main.container > .intro h1.hero-text-uniform .hero-line-2{
   animation-delay:.12s!important;
@@ -285,7 +84,15 @@ body main.container > .intro h1.hero-text-uniform .hero-line-2 *{
   animation:none!important;
   transform:none!important;
 }
-body main.container > .intro h1.hero-text-uniform .hero-line-1::before,
-body main.container > .intro h1.hero-text-uniform .hero-line-1::after{
-  animation:none!important;
+body main.container > .intro p{
+  animation:site-text-rise .82s cubic-bezier(.2,.7,.2,1) .18s both!important;
+}
+@keyframes site-text-rise{
+  from{opacity:0;transform:translate3d(0,12px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  body main.container > .intro h1.hero-text-uniform .hero-line-1,
+  body main.container > .intro h1.hero-text-uniform .hero-line-2,
+  body main.container > .intro p{animation:none!important}
 }

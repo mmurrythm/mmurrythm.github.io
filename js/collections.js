@@ -36,7 +36,7 @@ const collections={
 function render(){
  document.querySelectorAll('[data-collection]').forEach(el=>{
   const entries=collections[el.dataset.collection];
-  if(entries && !el.dataset.rendered){el.innerHTML=entries.join('\\n');el.dataset.rendered='true';}
+  if(entries && !el.dataset.rendered){el.innerHTML=entries.join('\n');el.dataset.rendered='true';}
  });
 }
 render();document.addEventListener('portfolio:pagechange',render);

@@ -19,8 +19,8 @@
       if (time - last >= 32) {
         last = time;
         x += (tx - x) * .14; y += (ty - y) * .14;
-        const w = size, h = size, scale = 1.075, offset = (1 - 1 / scale) * w / 2;
-        const dx = x * 13, dy = y * 13;
+        const w = size, h = size, scale = 1.035, offset = (1 - 1 / scale) * w / 2;
+        const dx = x * 6, dy = y * 6;
         const dst = output.data, src = source.data;
         for (let py = 0; py < h; py++) {
           for (let px = 0; px < w; px++) {
@@ -32,12 +32,13 @@
           }
         }
         ctx.putImageData(output, 0, 0);
+        canvas.hidden = false;
       }
       frame = requestAnimationFrame(draw);
     }
     function start() {
       if (!ready || motion.matches || document.hidden || frame) return;
-      canvas.hidden = false; last = 0; frame = requestAnimationFrame(draw);
+      last = 0; frame = requestAnimationFrame(draw);
     }
     function point(e) {
       if (motion.matches || e.pointerType === 'touch') return;

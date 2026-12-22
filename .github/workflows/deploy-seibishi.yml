@@ -125,7 +125,7 @@ jobs:
           )
           code = code.replace(
               'if (mouseOver && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || IsKeyPressed(KEY_ENTER))',
-              'if ((mouseOver && webMouseClicked(menuButton)) || IsKeyPressed(KEY_ENTER))'
+              'if (webMouseClicked(menuButton) || IsKeyPressed(KEY_ENTER))'
           )
           code = code.replace(
               'if ((mouseOver && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) || IsKeyPressed(KEY_ENTER))',
@@ -143,7 +143,7 @@ jobs:
           brace_end = code.index("{", line_end)
           insert_at = brace_end + 1
           if "emscripten_sleep(0);" not in code:
-              code = code[:insert_at] + "\n        emscripten_sleep(0);" + code[insert_at:]
+              code = code[:insert_at] + "\n        emscripten_sleep(0);\n        if (WebPointerIsDown()) SetMousePosition((int)WebPointerX(), (int)WebPointerY());" + code[insert_at:]
           source.write_text(code)
           PY
 

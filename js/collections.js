@@ -61,7 +61,10 @@
     ).forEach(node => node.remove());
     template.content.querySelectorAll('.project-evidence p').forEach(row => {
       const label = row.querySelector('strong');
-      if (label && /^(?:project\s+)?status$/i.test(label.textContent.trim().replace(/:$/, ''))) row.remove();
+      if (label && /^(?:project\s+)?(?:status|role)$/i.test(label.textContent.trim().replace(/:$/, ''))) row.remove();
+    });
+    template.content.querySelectorAll('.project-evidence').forEach(node => {
+      if (!node.textContent.trim()) node.remove();
     });
     parent.append(template.content.cloneNode(true));
   }

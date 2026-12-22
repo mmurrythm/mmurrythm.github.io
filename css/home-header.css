@@ -41,6 +41,10 @@
   .site-header .brand-name { font-size:18px!important; }
 }
 
+/* One compact, consistent header-to-content rhythm across every page. */
+body main#main{padding-top:22px!important}
+@media(max-width:760px){body main#main{padding-top:16px!important}}
+
 /* Reserve injected shell geometry to prevent late-header layout shifts. */
 [data-site-header]{min-height:76px}
 @media(max-width:760px){[data-site-header]{min-height:60px}}

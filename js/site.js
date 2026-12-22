@@ -48,6 +48,28 @@
       }
     });
 
+    const themeButtons = document.querySelectorAll('[data-theme-choice]');
+    const applyTheme = theme => {
+      document.body.classList.toggle('light-theme', theme === 'light');
+      document.documentElement.style.colorScheme = theme;
+      themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
+    };
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('mmurrythm-theme'); } catch {}
+    const initialTheme = savedTheme === 'light' || savedTheme === 'dark'
+      ? savedTheme
+      : (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    applyTheme(initialTheme);
+    themeButtons.forEach(button => {
+      if (button.dataset.initialized === 'true') return;
+      button.dataset.initialized = 'true';
+      button.addEventListener('click', () => {
+        const theme = button.dataset.themeChoice;
+        applyTheme(theme);
+        try { localStorage.setItem('mmurrythm-theme', theme); } catch {}
+      });
+    });
+
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
   };

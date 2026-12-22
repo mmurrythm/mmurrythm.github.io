@@ -56,8 +56,8 @@
       if (paletteSlider) {
         paletteSlider.value = dark ? '1' : '0';
         paletteSlider.setAttribute('aria-valuetext', dark
-          ? 'Forest green night background, matte white text'
-          : 'Matte white background, forest green night text');
+          ? 'Dark theme'
+          : 'Light theme');
       }
     };
     let savedPalette = null;

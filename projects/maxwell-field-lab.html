@@ -14,11 +14,11 @@
 <meta name="description" content="Explore Maxwell's equations with an interactive electromagnetic field lab featuring field lines, flux, induction, and visual experiments.">
 <link rel="icon" href="../assests/logo.png" type="image/png">
 <style>
-:root{--bg:#0A110E;--pn:rgba(7,16,29,.88);--ink:#edf2e9;--mu:#a8b9aa;--ln:rgba(255,74,42,.2);--ac:#FF4A2A;--E:#ffb36b;--B:#FF4A2A;--S:#ff9272;--ok:#69dbb0;--wn:#ffd166;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme=dark]{--bg:#0A110E;--pn:rgba(7,16,29,.9);--ink:#edf2e9;--mu:#a8b9aa;--ln:rgba(255,74,42,.2);--ac:#FF4A2A;--E:#ffb36b;--B:#FF4A2A;--S:#ff9272;--ok:#69dbb0;--wn:#ffd166;color-scheme:dark}
+:root{--bg:#000000;--pn:rgba(7,16,29,.88);--ink:#edf2e9;--mu:#a8b9aa;--ln:rgba(255,74,42,.2);--ac:#FF4A2A;--E:#ffb36b;--B:#FF4A2A;--S:#ff9272;--ok:#69dbb0;--wn:#ffd166;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#000000;--pn:rgba(7,16,29,.9);--ink:#edf2e9;--mu:#a8b9aa;--ln:rgba(255,74,42,.2);--ac:#FF4A2A;--E:#ffb36b;--B:#FF4A2A;--S:#ff9272;--ok:#69dbb0;--wn:#ffd166;color-scheme:dark}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:13px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 12% 15%,rgba(255,74,42,.13),transparent 38%),radial-gradient(ellipse at 88% 48%,rgba(255,74,42,.12),transparent 42%);mix-blend-mode:screen}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:none;mix-blend-mode:normal}
 #cv{z-index:0}
 #cv{position:fixed;inset:0}
 .pn{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));width:min(320px,calc(100vw - 20px));max-height:calc(100% - 126px - env(safe-area-inset-top,0px));overflow:auto;background:var(--pn);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:3px;padding:14px;z-index:5;box-shadow:0 18px 60px rgba(0,0,0,.22)}
@@ -73,15 +73,15 @@ input[type=range]{width:100%;accent-color:var(--ac);margin:2px 0 8px}
 <header class="site-header">
     <div class="container navigation">
       <a class="brand" href="https://mmurrythm.github.io/" aria-label="MMURRYTHM home">
-        <img src="assests/logo.png" alt="">
+        <img src="/assests/logo.png" alt="">
         <span class="brand-name">MMURRYTHM<span class="gradient-text">.</span><small class="brand-subtitle">PERSONAL LABORATORY</small></span>
       </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">MENU +</button>
       <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
-        <a href="https://mmurrythm.github.io/" aria-current="page">HOME</a>
-        <a href="projects.html">PROJECTS</a>
-        <a href="academics.html">ACADEMICS</a>
-        <a href="blogs.html">BLOGS</a>
+        <a href="https://mmurrythm.github.io/">HOME</a>
+        <a href="/projects.html" aria-current="page">PROJECTS</a>
+        <a href="/academics.html">ACADEMICS</a>
+        <a href="/blogs.html">BLOGS</a>
       </nav>
     <a class="psychedelic-portal-link" href="https://playground0001.github.io" aria-label="Open psychedelic playground">
         <span>ENTER THE PSYCHEDELIC PLAYGROUND</span><span aria-hidden="true">↗</span>

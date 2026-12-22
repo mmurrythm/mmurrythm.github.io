@@ -66,9 +66,7 @@ window.PortfolioCollections = {
       "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/graph-universe.html\">OPEN THE PLAYGROUND <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/graph-universe.html\">READ BEGINNER NOTES <span aria-hidden=\"true\">↗</span></a></div>",
       "footer": ""
     },
-    {
-      "template": "<article class=\"card workbench-card\" id=\"wider-workbench\" data-progress=\"0\">\n<div class=\"paper-rays\" aria-hidden=\"true\"></div>\n<div class=\"paper-parcel\">\n<button class=\"paper-object\" type=\"button\" aria-label=\"Unwrap the crumpled paper\" aria-controls=\"workbench-copy\">\n<span class=\"paper-sheet\" aria-hidden=\"true\"></span><span class=\"paper-ball\" aria-hidden=\"true\"></span><span class=\"paper-crease\" aria-hidden=\"true\"></span>\n</button>\n<p class=\"paper-instruction\" id=\"paper-instruction\">A message is trying to get your attention!!! unwrap 3 times</p>\n<div class=\"paper-progress\" aria-hidden=\"true\"><span></span><span></span><span></span></div>\n<div class=\"paper-copy\" id=\"workbench-copy\" aria-live=\"polite\" aria-hidden=\"true\">\n<div class=\"meta\">THE WIDER WORKBENCH</div>\n<h3>More experiments soon.</h3>\n<p>New entries will appear here soon.</p>\n<a class=\"action\" href=\"https://github.com/mmurrythm\" target=\"_blank\" rel=\"noopener noreferrer\">EXPLORE GITHUB <span aria-hidden=\"true\">↗</span></a>\n</div>\n</div>\n</article>"
-    }
+
   ],
   "blogs": [
     {

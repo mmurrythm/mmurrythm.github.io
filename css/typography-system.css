@@ -31,7 +31,11 @@
 /* Site-wide enforcement: every rendered text node inherits one of the nine
    size/treatment pairs. Semantic roles select the pair; page CSS cannot
    silently introduce a fourth size or an intermediate weight/style. */
-:where(body *){font-size:var(--type-medium)!important;font-style:normal!important;font-weight:400!important}
+/* Set typography on semantic parents; descendants inherit it. Applying a
+   medium size to every span was shrinking nested headline lines and causing
+   their baselines to collide with the surrounding large heading. */
+:where(body){font-size:var(--type-medium);font-style:normal;font-weight:400}
+:where(body *){font-size:inherit!important;font-style:inherit!important;font-weight:inherit!important}
 :where(h1,h2,.hero-title,.page-title,.intro-title,.section-title){font-size:var(--type-large)!important;font-style:normal!important;font-weight:700!important}
 :where(h3,h4,h5,h6,.card-title,.project-title,.brand-name){font-size:var(--type-medium)!important;font-style:normal!important;font-weight:700!important}
 :where(small,.eyebrow,.meta,.project-meta,.tag,.caption,.micro-note,.portal-kicker,.footer-theme-label,.palette-endpoint){font-size:var(--type-small)!important;font-style:normal!important;font-weight:400!important}

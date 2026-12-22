@@ -1,5 +1,5 @@
 /* Lightweight depth-map parallax. White depth values are nearer the viewer. */
-(() => {
+function initDepthPortrait() {
   'use strict';
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.depth-portrait[data-depth-src]').forEach(stage => {
@@ -70,4 +70,6 @@
     depth.addEventListener('load', prepare, {once:true});
     depth.src = stage.dataset.depthSrc; prepare();
   });
-})();
+}
+initDepthPortrait();
+document.addEventListener('portfolio:pagechange',initDepthPortrait);

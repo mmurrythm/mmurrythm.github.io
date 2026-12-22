@@ -212,3 +212,8 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
  .site-header .nav-links a[aria-current=page]::after,.header.site-unified .links a[aria-current=page]::after{display:none!important}
  .site-header .psychedelic-portal-link,.header.site-unified .psychedelic-portal-link{display:none!important}
 }
+
+/* Keep the current-page underline visible in the mobile menu too. */
+@media(max-width:760px){
+ .site-header .nav-links a[aria-current=page]::after,.header.site-unified .links a[aria-current=page]::after{display:block!important;}
+}

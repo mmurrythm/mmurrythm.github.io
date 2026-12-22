@@ -84,7 +84,17 @@ jobs:
                   if (!c || c.dataset.pointerBridge) return;
                   c.dataset.pointerBridge = '1';
                   c.style.touchAction = 'none';
+                  c.tabIndex = 0;
+                  c.style.outline = 'none';
                   window.__seibishiPointer = ({ x: 0, y: 0, down: false, pressed: false, time: 0 });
+                  // Keep keyboard input attached to the game canvas, not the page.
+                  c.addEventListener('pointerdown', () => c.focus({ preventScroll: true }), { passive: true });
+                  window.addEventListener('keydown', e => {
+                      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+                      const active = document.activeElement;
+                      const editable = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
+                      if (!editable && active !== c) c.focus({ preventScroll: true });
+                  }, { passive: false });
                   const update = e => {
                       const p = window.__seibishiPointer;
                       p.x = e.clientX; p.y = e.clientY; p.time = Date.now();

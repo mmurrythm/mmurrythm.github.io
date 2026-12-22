@@ -101,9 +101,9 @@ html[data-palette] body :is(svg [fill]:not([fill="none"]),svg [stroke]:not([stro
 html[data-palette] ::selection{background:var(--electric-vermillion);color:var(--forest-green-night)}
 html[data-palette] body :is(button,input,select,textarea,a,[tabindex]):focus-visible{outline-color:var(--electric-vermillion)!important}
 
-/* Capsule selector: the vermillion thumb is the permanent third palette colour. */
+/* Minimal footer theme slider. */
 .site-footer{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
-.footer-theme{display:flex;align-items:center;gap:8px;margin-left:auto;padding:7px 11px;border:1px solid var(--palette-line);border-radius:999px;background:var(--palette-bg);color:var(--palette-ink)}
+.footer-theme{display:flex;align-items:center;gap:0;margin-left:auto;padding:0;border:0;border-radius:0;background:transparent;color:inherit}
 .footer-theme-label{font:700 9px/1 Arial,sans-serif;letter-spacing:.12em;color:var(--palette-ink)}
 .palette-endpoint{font:700 8px/1 Arial,sans-serif;letter-spacing:.06em;white-space:nowrap;color:var(--palette-ink)}
 .palette-accent{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--electric-vermillion)}
@@ -112,4 +112,4 @@ html[data-palette] body :is(button,input,select,textarea,a,[tabindex]):focus-vis
 .palette-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:2px solid var(--forest-green-night);border-radius:50%;background:var(--electric-vermillion);box-shadow:0 0 0 2px var(--palette-bg)}
 .palette-slider::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--forest-green-night);border-radius:50%;background:var(--electric-vermillion);box-shadow:0 0 0 2px var(--palette-bg)}
 .palette-slider:focus-visible{outline:2px solid var(--electric-vermillion);outline-offset:3px}
-@media(max-width:760px){.site-footer{gap:12px}.footer-theme{margin:0;max-width:100%;gap:6px;padding:7px 9px}.palette-endpoint{font-size:7px}.palette-slider{width:54px}}
+@media(max-width:760px){.site-footer{gap:12px}.footer-theme{margin-left:auto}.palette-slider{width:54px}}

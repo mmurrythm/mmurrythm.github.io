@@ -1,20 +1,25 @@
-# MMURRYTHM — Personal Website
+# MMURRYTHM. | Personal Laboratory
 
-The source for [mmurrythm.github.io](https://mmurrythm.github.io/), a static personal website for Muhammed Maruf-Ur-Rashid (Rythm), a Computer Science & Engineering undergraduate at BUET.
+The source repository for [mmurrythm.github.io](https://mmurrythm.github.io/), the personal website and digital laboratory of Muhammed Maruf-Ur-Rashid (Maruf Rythm), a Computer Science and Engineering undergraduate at BUET.
 
-The visual system uses a dark, circuit-inspired backdrop, cyan-to-violet iridescent accents, the site's logo, and restrained ambient motion. The site is intentionally built with plain HTML, CSS, and JavaScript so it can be maintained page by page without a build toolchain.
+The site brings together personal information, software and creative projects, academic material, and writing. It is a lightweight static website built with HTML, CSS, and JavaScript, without a framework or package-based build step.
 
-## Site map
+## Website
 
-- **Home** — `index.html`: introduction and selected links.
-- **Projects** — `projects.html`: project and experiment overview.
-- **Academics** — `academics.html`: education and admission-related academic information.
-- **Blogs** — `blogs.html`: writing and notes; it clearly indicates that entries are pending rather than presenting unpublished articles as existing posts.
-- **More** — `more.html`: research identifiers, profiles, social links, and useful destinations.
+- **Home** — [index.html](index.html): introduction, profile, and selected work.
+- **Projects** — [projects.html](projects.html): software projects, experiments, and the SEIBISHI browser game.
+- **Academics** — [academics.html](academics.html): academic background and related information.
+- **Blogs** — [blogs.html](blogs.html): articles, notes, and writing.
 
-The shared navigation links these five pages. Each page currently keeps its styles and small navigation/year script inline to make independent revisions straightforward.
+The website uses a shared visual language across its pages: a dark foundation, vermillion accents, and consistent typography. The master header is kept consistent across pages, with the current page or section highlighted and underlined. A common footer carries the copyright line and profile links.
 
-## Repository layout
+## Featured project: SEIBISHI
+
+[SEIBISHI](https://github.com/mmurrythm/seibishi) is also published as a browser-playable build at [projects/seibishi-web/](https://mmurrythm.github.io/projects/seibishi-web/).
+
+The GitHub Actions workflow at [.github/workflows/seibishi-web.yml](.github/workflows/seibishi-web.yml) builds the game for the web using Emscripten and raylib, then publishes the generated browser files to the website repository. It can be run manually with the workflow_dispatch event. The workflow also runs when its own workflow file changes.
+
+## Repository structure
 
 ```text
 .
@@ -22,39 +27,53 @@ The shared navigation links these five pages. Each page currently keeps its styl
 ├── projects.html
 ├── academics.html
 ├── blogs.html
-├── more.html
 ├── README.md
 ├── robots.txt
 ├── sitemap.xml
+├── .github/
+│   └── workflows/
+│       └── seibishi-web.yml
+├── projects/
+│   └── seibishi-web/       # generated browser build
 └── assests/
     └── logo.png
 ```
 
-**Note:** `assests/` is the existing repository directory name (including its spelling). The pages reference `assests/logo.png`; do not rename the folder unless every reference is updated at the same time.
+**Asset directory note:** assests/ is the existing directory name, including its spelling. Pages reference assets using this path, so do not rename it unless all references are updated.
 
-## Local preview
+## Run locally
 
-No framework, package manager, or build step is required. Open `index.html` in a browser, or serve the repository root with any static HTTP server to test relative links and page navigation.
+No dependencies or build commands are required. Open index.html in a browser, or start a static HTTP server from the repository root to test navigation and relative paths:
 
-## GitHub Pages deployment
+```bash
+python -m http.server 8000
+```
 
-This repository's default branch is `docs`. Check **Settings → Pages** to confirm that GitHub Pages publishes from the intended branch and folder. Once a change is committed to that publishing source and the deployment finishes, visit [https://mmurrythm.github.io/](https://mmurrythm.github.io/).
+Then visit http://localhost:8000.
 
-The sitemap is at [`sitemap.xml`](sitemap.xml) and lists the five public pages. `robots.txt` allows normal crawling and points crawlers to `https://mmurrythm.github.io/sitemap.xml`.
+## Deployment
 
-## Design and accessibility notes
+The site is hosted with [GitHub Pages](https://pages.github.com/) at [https://mmurrythm.github.io/](https://mmurrythm.github.io/). Check the repository's **Settings → Pages** configuration for the active publishing branch and folder.
 
-- The pages provide a skip-to-content link, keyboard-visible focus styles, responsive layouts, and a collapsible mobile navigation menu.
-- Motion is reduced when the visitor enables the operating system's `prefers-reduced-motion` setting.
-- Keep the dark circuit / cyan-violet iridescent identity and the existing logo consistent when revising individual pages.
-- Keep content factual. Do not describe planned posts, projects, awards, or research as published accomplishments until they exist and can be verified.
-- Update the sitemap when adding or removing public pages. Update `robots.txt` only if crawling policy or the sitemap URL changes.
+The SEIBISHI browser build is handled separately by the GitHub Actions workflow described above. After a successful workflow run and publication, the game is available at [https://mmurrythm.github.io/projects/seibishi-web/](https://mmurrythm.github.io/projects/seibishi-web/).
 
-## Public links
+The sitemap is available at [sitemap.xml](sitemap.xml), and [robots.txt](robots.txt) references it for crawlers. Update the sitemap whenever public pages are added or removed.
 
-- GitHub profile: [github.com/mmurrythm](https://github.com/mmurrythm)
-- Featured project repository: [Seibishi](https://github.com/mmurrythm/seibishi)
-- ResearchGate: [Muhammed Maruf-Ur-Rashid](https://www.researchgate.net/profile/Muhammed-Maruf-Ur-Rashid)
-- ORCID: [0009-0000-2438-780X](https://orcid.org/0009-0000-2438-780X)
-- Facebook: [mmurrythm](https://facebook.com/mmurrythm)
-- Instagram: [mmurrythm](https://instagram.com/mmurrythm)
+## Maintenance notes
+
+- Keep the shared header and footer consistent across all public pages.
+- Preserve the active-page navigation treatment, including its vermillion highlight and underline.
+- Keep the responsive navigation usable on mobile, including its dropdown interaction.
+- Maintain keyboard-visible focus states and a usable skip-to-content link.
+- Respect prefers-reduced-motion when adding or changing animation.
+- Keep the existing logo and asset paths intact unless every reference is updated.
+- Keep project, academic, and publication claims factual. Distinguish planned work from completed and publicly available work.
+- When adding or removing pages, update the navigation and sitemap together.
+
+## Public profiles
+
+- [GitHub](https://github.com/mmurrythm)
+- [ResearchGate](https://www.researchgate.net/profile/Muhammed-Maruf-Ur-Rashid)
+- [ORCID](https://orcid.org/0009-0000-2438-780X)
+- [Facebook](https://facebook.com/mmurrythm)
+- [Instagram](https://instagram.com/mmurrythm)

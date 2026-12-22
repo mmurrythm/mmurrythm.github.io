@@ -227,3 +227,19 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 .footer-links a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #aeb8b1;border-radius:50%;color:#0a110e;text-decoration:none;font:800 10px/1 var(--mono,monospace);letter-spacing:0;}
 .footer-links a:hover,.footer-links a:focus-visible{color:#c92e16;border-color:#c92e16;}
 @media(max-width:600px){.site-footer{justify-content:flex-start;}}
+
+/* Spacious vermilion profile buttons, shared by all page footers. */
+.site-footer{gap:24px;padding-block:22px;}
+.footer-links{gap:14px;row-gap:12px;}
+.footer-links a{
+  width:44px;height:44px;flex:0 0 44px;box-sizing:border-box;
+  background:#ff4a2a;border:1px solid #ff4a2a;color:#fff;
+  transition:background-color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.footer-links a svg{width:21px;height:21px;color:#fff;}
+.footer-links a:hover,.footer-links a:focus-visible{
+  background:#c92e16;border-color:#c92e16;color:#fff;transform:translateY(-2px);
+}
+.footer-links a:focus-visible{outline:2px solid #0a110e;outline-offset:3px;}
+@media(max-width:600px){.footer-links{gap:12px;}.site-footer{gap:16px;}}
+@media(prefers-reduced-motion:reduce){.footer-links a{transition:none;}.footer-links a:hover,.footer-links a:focus-visible{transform:none;}}

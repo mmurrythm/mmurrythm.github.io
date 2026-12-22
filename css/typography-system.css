@@ -40,3 +40,46 @@
 :where(.type-small,.type-small-normal,.type-small-italic,.type-small-bold){font-size:var(--type-small)!important}
 :where(.type-medium,.type-medium-normal,.type-medium-italic,.type-medium-bold){font-size:var(--type-medium)!important}
 :where(.type-large,.type-large-normal,.type-large-italic,.type-large-bold){font-size:var(--type-large)!important}
+
+
+/* Quiet opaque treatment for links that previously carried a decorative ↗. */
+a.soft-link-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:.45em!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  padding:.62em .9em!important;
+  border:1px solid color-mix(in srgb,var(--palette-ink,#0A110E) 13%,transparent)!important;
+  border-radius:6px!important;
+  background:color-mix(in srgb,var(--palette-ink,#0A110E) 7%,transparent)!important;
+  color:inherit!important;
+  text-decoration:none!important;
+  transition:background-color .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+a.soft-link-button:hover,a.soft-link-button:focus-visible{
+  background:color-mix(in srgb,var(--palette-accent,#FF4A2A) 13%,transparent)!important;
+  border-color:color-mix(in srgb,var(--palette-accent,#FF4A2A) 42%,transparent)!important;
+  transform:translateY(-1px);
+}
+
+
+/* Uniform text motion: one restrained reveal, one timing curve, one scale system. */
+.hero-text-uniform{
+  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) both!important;
+}
+.hero-text-uniform .hero-line-2{
+  display:inline-block;
+  animation:site-text-rise .82s cubic-bezier(.2,.7,.2,1) .1s both!important;
+}
+body main.container > .intro p{
+  animation:site-text-rise .82s cubic-bezier(.2,.7,.2,1) .18s both!important;
+}
+@keyframes site-text-rise{
+  from{opacity:0;transform:translate3d(0,12px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-text-uniform,.hero-text-uniform .hero-line-2,body main.container > .intro p{animation:none!important}
+}

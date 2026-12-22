@@ -128,8 +128,8 @@ jobs:
               'if (webMouseClicked(menuButton) || IsKeyPressed(KEY_ENTER))'
           )
           code = code.replace(
-              'if (webMouseClicked(menuButton) || IsKeyPressed(KEY_ENTER))',
-              'if ((mouseOver && webMouseClicked(menuButton)) || IsKeyPressed(KEY_ENTER))'
+              'if ((mouseOver && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) || IsKeyPressed(KEY_ENTER))',
+              'if (webMouseClicked(menuButton) || IsKeyPressed(KEY_ENTER))'
           )
           init = 'InitWindow(screenwidth, screenheight, "SEIBISHI");'
           if init not in code:

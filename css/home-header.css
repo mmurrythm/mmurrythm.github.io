@@ -144,3 +144,28 @@ html[data-palette] body :is(button,input,select,textarea,a,[tabindex]):focus-vis
 @media(min-width:761px){
   .site-header .nav-links .mobile-contact-link{display:none!important}
 }
+
+
+/* Desktop footer: keep profile icons geometrically centered between the edges. */
+@media(min-width:761px){
+  .site-footer{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+    align-items:center!important;
+  }
+  .site-footer>span{grid-column:1;justify-self:start}
+  .site-footer>.footer-links{grid-column:2;justify-self:center;justify-content:center!important}
+  .site-footer>.footer-theme{grid-column:3;justify-self:end}
+}
+
+/* Mobile contact action remains a distinct final item in the expanded menu. */
+@media(max-width:760px){
+  .site-header .nav-links .mobile-contact-link{
+    display:flex!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    margin-top:10px!important;
+    justify-content:center!important;
+    text-align:center!important;
+  }
+}

@@ -166,6 +166,11 @@
 <link rel="stylesheet" href="/css/site-navigation.css">
 <style>
 /* Compact editorial homepage */
+.hero .hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.hero-cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 16px; border:1px solid #c92e16; color:#a92310; background:#fff; font:700 12px/1.3 Arial,sans-serif; text-decoration:none; }
+.hero-cta-primary { background:#c92e16; color:#fff; }
+.hero-cta:hover { background:#a92310; color:#fff; }
+.hero-cta:focus-visible { outline:2px solid #10251b; outline-offset:3px; }
 html { scrollbar-width:none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; }
 body { background:#fff !important; color:#10251b; --text:#10251b; --muted:#45544a; --line:#aeb8b1; --cyan:#c92e16; --mono:"JetBrains Mono",monospace; }
@@ -229,7 +234,7 @@ body .background-art { display:none; }
   <header class="site-header">
     <div class="container navigation">
       <a class="brand" href="https://mmurrythm.github.io/" aria-label="MMURRYTHM home">
-        <img src="/assests/logo.png" alt="">
+        <img src="/assests/logo.png" alt="MMURRYTHM logo" width="264" height="264">
         <span class="brand-name">MMURRYTHM<span class="gradient-text">.</span><small class="brand-subtitle">PERSONAL LABORATORY</small></span>
       </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">MENU +</button>
@@ -254,34 +259,38 @@ body .background-art { display:none; }
         <h1 class="evasive-title" aria-label="Ideas in motion.">Ideas in<br><span class="gradient-text">motion.</span></h1>
         <p class="hero-description"><strong>Muhammed Maruf-Ur-Rashid</strong><br>Computer Science &amp; Engineering — BUET</p>
         <div class="hero-interests"><span class="project-meta">INTERESTS</span><div class="interest-list" aria-label="Areas of interest"><span>GRAPH THEORY</span><span>MATHEMATICS</span><span>PHYSICS SIMULATION</span><span>LOW-LEVEL COMPUTING</span></div></div>
+        <div class="hero-actions" aria-label="Explore the portfolio">
+          <a class="hero-cta hero-cta-primary" href="projects.html">Explore projects</a>
+          <a class="hero-cta" href="blogs.html">Read the blog</a>
+        </div>
       </div>
     </section>
     <section class="container section" id="work">
       <div class="section-heading"><h2>PROJECTS:</h2><a href="projects.html">ALL PROJECTS</a></div>
       <div class="work-preview">
         <article class="preview-card">
-          <img class="preview-image" src="assests/graph-universe-bg.svg" alt="Abstract graph network illustrating vertices and edges" loading="lazy" decoding="async">
+          <img class="preview-image" src="assests/graph-universe-bg.svg" alt="Abstract graph network illustrating vertices and edges" loading="lazy" decoding="async" width="1200" height="700">
           <p class="project-meta">INTERACTIVE MATHEMATICS</p>
           <h3>Graph Universe</h3>
           
           <a class="secondary-link" href="projects/graph-universe.html">EXPLORE THE PROJECT</a>
         </article>
         <article class="preview-card">
-          <img class="preview-image" src="assests/graph-universe-bg.svg" alt="Graph Universe visual motif accompanying the explanatory blog" loading="lazy" decoding="async">
+          <img class="preview-image" src="assests/graph-universe-bg.svg" alt="Graph Universe visual motif accompanying the explanatory blog" loading="lazy" decoding="async" width="1200" height="700">
           <p class="project-meta">VISUAL FIELD NOTES</p>
           <h3>Inside the Graph Universe</h3>
           
           <a class="secondary-link" href="blogs/graph-universe.html">READ THE BLOG</a>
         </article>
         <article class="preview-card">
-          <img class="preview-image" src="assests/maxwell-field/maxwell-field-1.png" alt="Electromagnetic field visualization from Maxwell Field Lab" loading="lazy" decoding="async">
+          <img class="preview-image" src="assests/maxwell-field/maxwell-field-1.png" alt="Electromagnetic field visualization from Maxwell Field Lab" loading="lazy" decoding="async" width="969" height="688">
           <p class="project-meta">PHYSICS SIMULATION</p>
           <h3>Maxwell Field Lab</h3>
           
           <a class="secondary-link" href="projects/maxwell-field-lab.html">OPEN THE LAB</a>
         </article>
         <article class="preview-card">
-          <img class="preview-image" src="assests/seibishi-gameplay.webp" alt="Gameplay screenshot from the Seibishi game project" loading="lazy" decoding="async">
+          <img class="preview-image" src="assests/seibishi-gameplay.webp" alt="Gameplay screenshot from the Seibishi game project" loading="lazy" decoding="async" width="300" height="169">
           <p class="project-meta">SOFTWARE PROJECT</p>
           <h3>Seibishi</h3>
           

@@ -17,14 +17,37 @@
   <meta property="og:site_name" content="MMURRYTHM">
   <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assests/logo.png" type="image/png">
-<link rel="stylesheet" href="/css/forest-night.css"></head><body>
-<header class="top"><a class="brand" href="../projects.html"><img src="../assests/logo.png" alt=""><span>MMURRYTHM<span style="color:var(--cyan)">.</span><small>PERSONAL LABORATORY</small></span></a><a href="../projects.html">← PROJECTS</a></header>
+<link rel="stylesheet" href="/css/forest-night.css"><link rel="stylesheet" href="/css/site-navigation.css">
+</head><body>
+<header class="site-header">
+  <div class="container navigation">
+    <a class="brand" href="https://mmurrythm.github.io/" aria-label="MMURRYTHM home">
+      <img src="/assests/logo.png" alt="">
+      <span class="brand-name">MMURRYTHM<span class="gradient-text">.</span><small class="brand-subtitle">PERSONAL LABORATORY</small></span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">MENU +</button>
+    <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+      <a href="/">HOME</a><a href="/projects.html">PROJECTS</a><a href="/academics.html">ACADEMICS</a><a href="/blogs.html">BLOGS</a>
+    </nav>
+    <a class="psychedelic-portal-link" href="https://playground0001.github.io" aria-label="Open psychedelic playground"><span>ENTER THE PSYCHEDELIC PLAYGROUND</span><span aria-hidden="true">↗</span></a>
+  </div>
+</header>
 <main class="layout"><section class="stage" id="stage"><canvas id="flower"></canvas><div class="hint">DRAG A PETAL · PULSE THE STEM · WATCH IT SETTLE</div></section>
 <aside class="panel"><div class="eyebrow">03 / BOTANICAL SYSTEMS</div><h1>Botanical Resonance</h1><p class="sub">A little flower, treated as a living mechanical system.</p>
 <div class="group"><h2>Floral morphology</h2><div class="control"><div class="label"><label for="count">Petal count</label><output id="countOut">10</output></div><input id="count" type="range" min="5" max="18" value="10"></div><div class="control"><div class="label"><label for="length">Petal length</label><output id="lengthOut">145</output></div><input id="length" type="range" min="85" max="190" value="145"></div></div>
 <div class="group"><h2>Elasticity & environment</h2><div class="control"><div class="label"><label for="stiff">Spring stiffness</label><output id="stiffOut">0.075</output></div><input id="stiff" type="range" min=".02" max=".16" step=".005" value=".075"></div><div class="control"><div class="label"><label for="damp">Damping</label><output id="dampOut">0.91</output></div><input id="damp" type="range" min=".82" max=".98" step=".01" value=".91"></div><div class="control"><div class="label"><label for="wind">Ambient breeze</label><output id="windOut">0.6</output></div><input id="wind" type="range" min="0" max="2" step=".1" value=".6"></div></div>
 <div class="group"><h2>Iridescent palette</h2><div class="colors"><label>Petal glow<input id="petal" type="color" value="#FF4A2A"></label><label>Petal shadow<input id="shadow" type="color" value="#703a2b"></label><label>Flower core<input id="core" type="color" value="#e8cf82"></label><label>Stem & leaves<input id="leaf" type="color" value="#557c58"></label></div></div><button id="pulse">PULSE / SHAKE FLOWER ↗</button><button id="reset">RESET PHYSICS</button></aside></main>
-<footer class="foot"><span>OBSERVE · MODEL · BUILD · REVISE</span><span>INTERACTIVE BOTANICAL STUDY</span></footer>
+<footer class="container site-footer"><span>© <span class="site-year"></span> MUHAMMED MARUF-UR-RASHID</span><nav class="footer-links" aria-label="External profiles and institutions">
+<a href="https://github.com/mmurrythm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.3-2-1-2 4-.5 7-2 7-6 0-2-.5-3-2-4 0-1 0-3-1-4-2 0-4 1-5 2-2-.5-4-.5-6 0C6 3 4 2 3 2c-1 1-1 3 0 4-1 1-2 2-2 4 0 4 3 6 7 6-1 1-1 2-1 3v3"/></svg></a>
+<a href="https://codeforces.com/profile/mmurrythm" target="_blank" rel="noopener noreferrer" aria-label="Codeforces" title="Codeforces"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V11h4v10zm7 0V3h4v18zm7 0V7h4v14z"/></svg></a>
+<a href="https://www.researchgate.net/profile/Muhammed-Maruf-Ur-Rashid" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" title="ResearchGate"><svg viewBox="0 0 24 24" width="16" height="16"><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">RG</text></svg></a>
+<a href="https://orcid.org/0009-0000-2438-780X" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" width="16" height="16"><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">iD</text></svg></a>
+<a href="https://facebook.com/mmurrythm" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 22V13h3l1-4h-4V7c0-1 1-2 2-2h2V2h-3c-4 0-5 2-5 5v2H7v4h3v9z"/></svg></a>
+<a href="https://www.instagram.com/maruf_urrashid/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+<a href="https://buet.ac.bd/" target="_blank" rel="noopener noreferrer" aria-label="BUET" title="BUET"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-6 10 6-10 6zM6 12v6l6 3 6-3v-6"/></svg></a>
+<a href="https://cse.buet.ac.bd/" target="_blank" rel="noopener noreferrer" aria-label="BUET CSE" title="BUET CSE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 7-6 5 6 5m8-10 6 5-6 5m-3-13-2 16"/></svg></a>
+<a href="https://ccpc.edu.bd/" target="_blank" rel="noopener noreferrer" aria-label="Chattogram Cantonment Public College" title="Chattogram Cantonment Public College"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5c4-2 6-1 9 1 3-2 5-3 9-1v14c-4-2-6-1-9 1-3-2-5-3-9-1zM12 6v14"/></svg></a>
+</nav></footer>
 <script>
 (()=>{const $=id=>document.getElementById(id),canvas=$('flower'),ctx=canvas.getContext('2d'),stage=$('stage');let w=0,h=0,dpr=1,t=0,drag=null,last=0;
 const c={count:10,length:145,stiff:.075,damp:.91,wind:.6,petal:'#FF4A2A',shadow:'#703a2b',core:'#e8cf82',leaf:'#557c58'},nodes=[],dust=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.3,p:Math.random()*6.28}));
@@ -93,4 +116,15 @@ body{top:0!important}
 })();
 </script>
 
+<script>
+document.querySelectorAll('.site-year').forEach(el=>el.textContent=new Date().getFullYear());
+const menu=document.querySelector('.site-header .menu-button'), nav=document.querySelector('.site-header .nav-links');
+if(menu&&nav){
+ const close=()=>{nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';};
+ menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';nav.classList.toggle('is-open',open);});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+ document.addEventListener('click',e=>{if(!e.target.closest('.site-header'))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();menu.focus();}});
+}
+</script>
 </body></html>

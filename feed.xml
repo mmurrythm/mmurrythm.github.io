@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
+    <atom:link href="https://mmurrythm.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <title>MMURRYTHM | Notes &amp; Articles</title>
     <link>https://mmurrythm.github.io/blogs.html</link>
     <description>Technical explanations, project notes, experiments, and questions from the MMURRYTHM personal laboratory.</description>
     <language>en</language>
-    <managingEditor>MMURRYTHM</managingEditor>
-    <webMaster>MMURRYTHM</webMaster>
     <image>
       <url>https://mmurrythm.github.io/assests/logo.png</url>
       <title>MMURRYTHM</title>

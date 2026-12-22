@@ -48,3 +48,17 @@ body main#main{padding-top:22px!important}
 /* Reserve injected shell geometry to prevent late-header layout shifts. */
 [data-site-header]{min-height:76px}
 @media(max-width:760px){[data-site-header]{min-height:60px}}
+
+/* Shared footer appearance switch. */
+.site-footer{position:relative}
+.footer-theme{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:4px;border:1px solid #d8d8d8;border-radius:999px;background:#f4f4f2;color:#0A110E}
+.footer-theme-label{padding:0 8px;font:700 9px/1 Arial,sans-serif;letter-spacing:.1em;color:#666}
+.footer-theme .theme-choice{min-height:27px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#555;font:700 10px/1 Arial,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
+.footer-theme .theme-choice[aria-pressed="true"]{background:#0A110E;color:#fff}
+.footer-theme .theme-choice:focus-visible{outline:2px solid #FF4A2A;outline-offset:2px}
+body.light-theme{background:#f4f1e9!important;color:#1b1c1e!important;color-scheme:light}
+body.light-theme .site-footer{color:#1b1c1e}
+body.light-theme .footer-theme{background:#fff;border-color:#d7d1c4}
+body.light-theme .footer-theme .theme-choice[aria-pressed="true"]{background:#0A110E;color:#fff}
+body:not(.light-theme){color-scheme:dark}
+@media(max-width:760px){.footer-theme{margin-left:0}.footer-theme-label{padding-inline:6px}}

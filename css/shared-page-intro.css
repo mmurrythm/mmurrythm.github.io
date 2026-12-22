@@ -128,7 +128,7 @@ body main.container > .intro p{
   box-decoration-break:clone;
   -webkit-box-decoration-break:clone;
 }
-.mode-highlight-build .hero-title .hero-line-1{margin-bottom:.07em}
+.mode-highlight-build .hero-title .hero-line-1{margin-bottom:0!important}
 .mode-highlight-build .hero-title{
   line-height:1.14!important;
 }

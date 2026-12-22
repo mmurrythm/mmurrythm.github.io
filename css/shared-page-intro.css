@@ -180,37 +180,38 @@ body main.container > .intro p{
   .mode-draft-to-ink .hero-line-2,.mode-spotlight-path .hero-line-2,.mode-highlight-build .hero-line-2,.hero-status{transition:none!important}
   .mode-highlight-build .hero-line-2::before{display:none}
 }
-/* Continuous hand-drawn ink pass for the Blogs headline. */
+/* Continuous looping pen stroke for the Blogs headline. */
 .mode-draft-to-ink .hero-line-2{
+  display:inline-block;
   position:relative;
   isolation:isolate;
   overflow:visible;
+  opacity:1;
+  transform:none!important;
 }
 .hero-pen-stroke{
   position:absolute;
   left:-2%;
-  top:8%;
+  top:-8%;
   width:104%;
-  height:88%;
+  height:118%;
   overflow:visible;
   pointer-events:none;
   z-index:1;
 }
 .hero-ink-path{
   fill:none;
-  stroke:#101611;
-  stroke-width:3.2;
+  stroke:rgba(13,18,15,1);
+  stroke-width:11.9;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-dasharray:220 560;
-  stroke-dashoffset:780;
-  opacity:.78;
-  animation:hero-pen-loop 2.8s linear infinite;
+  stroke-dasharray:860 623;
+  stroke-dashoffset:1483;
+  animation:nonstopInkLoop 4s linear infinite;
 }
-@keyframes hero-pen-loop{
-  from{stroke-dashoffset:780}
+@keyframes nonstopInkLoop{
   to{stroke-dashoffset:0}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-ink-path{animation:none;stroke-dasharray:none;opacity:.55}
+  .hero-ink-path{animation:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:.6}
 }

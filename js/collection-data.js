@@ -154,5 +154,31 @@ window.PortfolioCollections = {
     "<div class=\"record-unit\"><span class=\"record-emblem\"><img src=\"assests/academics/du-mark.webp\" alt=\"University of Dhaka emblem\" loading=\"lazy\" decoding=\"async\" width=\"110\" height=\"37\"></span><details class=\"record-card\">\n<summary><div class=\"record-top\"><div><div class=\"record-type\">University · 2025–2026</div><div class=\"record-rank\">662 <small>merit rank</small></div></div></div><h3>University of Dhaka · Science Unit</h3><p class=\"record-subtitle\">Undergraduate admission · Dhaka, Bangladesh</p></summary>\n<div class=\"record-detail\"><p><strong>Admission merit position:</strong> 662 in the Science unit for the 2025–2026 session, as listed in the linked merit list.</p><p>This records the admission result, not enrolment at the University of Dhaka.</p><a href=\"https://udvash-unmesh.com/media/Files/Result/25/Ka/DUKaMeritWise.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">MERIT LIST (PDF) ↗</a><br><a href=\"https://du.ac.bd/\" target=\"_blank\" rel=\"noopener noreferrer\">UNIVERSITY WEBSITE ↗</a></div>\n</details></div>",
     "<div class=\"record-unit\"><span class=\"record-emblem\"><img src=\"assests/academics/rangamati-medical-mark.webp\" alt=\"Rangamati Medical College emblem\" loading=\"lazy\" decoding=\"async\" width=\"92\" height=\"80\"></span><details class=\"record-card\">\n<summary><div class=\"record-top\"><div><div class=\"record-type\">Medical · 2025–2026</div><div class=\"record-rank\">4,785 <small>merit position</small></div></div></div><h3>MBBS/BDS Admission</h3><p class=\"record-subtitle\">Allotted: Rangamati Medical College</p></summary>\n<div class=\"record-detail\"><p><strong>Medical admission merit position:</strong> 4,785, with Rangamati Medical College, Rangamati shown as the allotted college in the linked merit list.</p><p>This is presented as an admission allocation result, not as current medical-college enrolment.</p><a href=\"https://udvash-unmesh.com/media/Files/Result/25/Medical/MedicalMeritWise.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">MEDICAL MERIT LIST (PDF) ↗</a></div>\n</details></div>",
     "<div class=\"record-unit\"><span class=\"record-emblem\"><img src=\"assests/academics/ccpc-mark.webp\" alt=\"Chattogram Cantonment Public College crest\" loading=\"lazy\" decoding=\"async\" width=\"96\" height=\"100\"></span><details class=\"record-card\">\n<summary><div class=\"record-top\"><div><div class=\"record-type\">Higher Secondary · HSC 2025</div><div class=\"record-rank\">GPA 5.00</div></div></div><h3>Chattogram Cantonment Public College</h3><p class=\"record-subtitle\">Science · Session 2023–2024 · Chattogram</p></summary>\n<div class=\"record-detail\"><p><strong>HSC result:</strong> PASS · GPA 5.00 · total 1,144 / 1,300 marks.</p><p><strong>Institutional rank:</strong> 32 / 758.</p><p><strong>Group rank:</strong> 825 / 21,148 — approximately the top 3.9% of that group.</p><p class=\"record-note\">Rankings and denominators are reported by the linked individual result record. Institutional and group ranks are different measures.</p><table class=\"subject-marks\" aria-label=\"HSC subject-wise marks\"><thead><tr><th>Subject</th><th>Marks</th></tr></thead><tbody><tr><td>Bangla</td><td>182 / 200</td></tr><tr><td>English</td><td>166 / 200</td></tr><tr><td>Physics</td><td>177 / 200</td></tr><tr><td>Chemistry</td><td>182 / 200</td></tr><tr><td>Biology</td><td>169 / 200</td></tr><tr><td>Higher Mathematics</td><td>180 / 200</td></tr><tr><td>ICT</td><td>88 / 100</td></tr></tbody></table><a href=\"https://boardexamrankings.vercel.app/hsc/2025/individual/108456/\" target=\"_blank\" rel=\"noopener noreferrer\">HSC INDIVIDUAL RESULT ↗</a><br><a href=\"https://ccpc.edu.bd/\" target=\"_blank\" rel=\"noopener noreferrer\">COLLEGE WEBSITE ↗</a></div>\n</details></div>"
-  ]
+  ],
+  "homePreviews": [
+  {
+    "image": "<img class=\"preview-image\" src=\"assests/graph-universe-bg.svg\" alt=\"Abstract graph network illustrating vertices and edges\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
+    "meta": "INTERACTIVE MATHEMATICS",
+    "title": "Graph Universe",
+    "link": "<a class=\"secondary-link\" href=\"projects/graph-universe.html\">EXPLORE THE PROJECT</a>"
+  },
+  {
+    "image": "<img class=\"preview-image\" src=\"assests/graph-universe-bg.svg\" alt=\"Graph Universe visual motif accompanying the explanatory blog\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
+    "meta": "VISUAL FIELD NOTES",
+    "title": "Inside the Graph Universe",
+    "link": "<a class=\"secondary-link\" href=\"blogs/graph-universe.html\">READ THE BLOG</a>"
+  },
+  {
+    "image": "<img class=\"preview-image\" src=\"assests/maxwell-field/maxwell-field-1.png\" alt=\"Electromagnetic field visualization from Maxwell Field Lab\" loading=\"lazy\" decoding=\"async\" width=\"969\" height=\"688\">",
+    "meta": "PHYSICS SIMULATION",
+    "title": "Maxwell Field Lab",
+    "link": "<a class=\"secondary-link\" href=\"projects/maxwell-field-lab.html\">OPEN THE LAB</a>"
+  },
+  {
+    "image": "<img class=\"preview-image\" src=\"assests/seibishi-gameplay.webp\" alt=\"Gameplay screenshot from the Seibishi game project\" loading=\"lazy\" decoding=\"async\" width=\"300\" height=\"169\">",
+    "meta": "SOFTWARE PROJECT",
+    "title": "Seibishi",
+    "link": "<a class=\"secondary-link\" href=\"https://github.com/mmurrythm/seibishi\" target=\"_blank\" rel=\"noopener noreferrer\">OPEN REPOSITORY ↗</a>"
+  }
+]
 };

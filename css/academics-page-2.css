@@ -85,3 +85,11 @@ a:focus-visible,button:focus-visible{outline-color:var(--academic-primary)!impor
 .record-unit.buet .record-detail{border-color:rgba(10,17,14,.45)!important}
 .record-unit.buet .record-detail a:hover{text-decoration:underline!important}
 .record-unit.buet .record-card summary:focus-visible{outline:2px solid #0A110E!important}
+
+/* Academic intro: forest-night first line on the light-mode vermillion field. */
+@media (prefers-color-scheme: light) {
+  body main.container > .intro h1 {
+    color: var(--academic-secondary, #0A110E) !important;
+    -webkit-text-fill-color: var(--academic-secondary, #0A110E) !important;
+  }
+}

@@ -1,6 +1,6 @@
 /* Shared site shell: header, navigation and footer. */
 (()=>{
-  if(!document.querySelector('link[data-typography-system]')){const typeLink=document.createElement('link');typeLink.rel='stylesheet';typeLink.href='/css/typography-system.css';typeLink.dataset.typographySystem='';document.head.appendChild(typeLink);}
+  if(!document.querySelector('link[data-typography-system]')){const typeLink=document.createElement('link');typeLink.rel='stylesheet';typeLink.href='/css/typography-system.css?v=20261223-inherit-fix';typeLink.dataset.typographySystem='';document.head.appendChild(typeLink);}
   /* Remove decorative north-east arrows from link labels and give those links one quiet button treatment. */
   const normalizeArrowLinks = root => {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);

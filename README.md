@@ -9,9 +9,9 @@ The site brings together personal information, software and creative projects, a
 - **Home** — [index.html](index.html): introduction, profile, and selected work.
 - **Projects** — [projects.html](projects.html): software projects, experiments, and the SEIBISHI browser game.
 - **Academics** — [academics.html](academics.html): academic background and related information.
-- **Blogs** — [blogs.html](blogs.html): articles, notes, and writing.
+- **Blogs** — [blogs.html](blogs.html): articles, notes, and writing. Subscribe through the [RSS feed](feed.xml).
 
-The website uses a shared visual language across its pages: a dark foundation, vermillion accents, and consistent typography. The master header is kept consistent across pages, with the current page or section highlighted and underlined. A common footer carries the copyright line and profile links.
+The website uses a shared visual language across its pages: a dark foundation, vermillion accents, and a clean Arial/system sans-serif typography. The master header is kept consistent across pages, with the current page or section highlighted and underlined. A common footer carries the copyright line and profile links.
 
 ## Featured project: SEIBISHI
 
@@ -57,7 +57,7 @@ The site is hosted with [GitHub Pages](https://pages.github.com/) at [https://mm
 
 The SEIBISHI browser build is handled separately by the GitHub Actions workflow described above. After a successful workflow run and publication, the game is available at [https://mmurrythm.github.io/projects/seibishi-web/](https://mmurrythm.github.io/projects/seibishi-web/).
 
-The sitemap is available at [sitemap.xml](sitemap.xml), and [robots.txt](robots.txt) references it for crawlers. Update the sitemap whenever public pages are added or removed.
+The sitemap is available at [sitemap.xml](sitemap.xml), and [robots.txt](robots.txt) references it for crawlers. The RSS 2.0 feed is published at [feed.xml](feed.xml) and linked from the Blogs page for feed-reader subscriptions. Update the sitemap whenever public pages are added or removed.
 
 ## Maintenance notes
 

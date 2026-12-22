@@ -8,7 +8,7 @@ body main.container > .intro{
   width:100%!important;
   max-width:850px!important;
   margin:0!important;
-  padding:22px 0 26px!important;
+  padding:0 0 26px!important;
   text-align:left!important;
 }
 body main.container > .intro h1{
@@ -49,7 +49,7 @@ body main.container > .intro p{
     width:calc(100% - 32px)!important;
   }
   body main.container > .intro{
-    padding:16px 0 20px!important;
+    padding:0 0 20px!important;
   }
   body main.container > .intro h1{
     font-size:clamp(36px,9vw,52px)!important;

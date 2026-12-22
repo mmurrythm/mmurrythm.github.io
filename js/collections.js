@@ -39,12 +39,7 @@
     const template = document.createElement('template');
     template.innerHTML = markup;
 
-    // Ignore legacy Status rows in project evidence.
-    template.content.querySelectorAll('.project-evidence p').forEach(row => {
-      const label = row.querySelector('strong');
-      if (label && label.textContent.trim().replace(/:$/, '').toLowerCase() === 'status') row.remove();
-    // Never render legacy Status rows in project evidence, even if stale
-    // collection data is served from a browser cache.
+    // Remove legacy Status evidence rows, including stale cached collection data.
     template.content.querySelectorAll('.project-evidence p').forEach(row => {
       const label = row.querySelector('strong');
       if (label && label.textContent.trim().replace(/:$/, '').toLowerCase() === 'status') {

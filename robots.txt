@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mmurrythm.github.io/sitemap.xml
+
+# RSS feed
+Feed: https://mmurrythm.github.io/feed.xml

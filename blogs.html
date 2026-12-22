@@ -1,20 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRZECFDNX9"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LRZECFDNX9');</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0A110E">
-<meta name="description" content="Technical deep dives and notebook entries on C game AI, graph theory, quantum wavefunctions, electromagnetic fields, and software engineering.">
-<meta property="og:title" content="Technical Blogs &amp; Engineering Notes | MMURRYTHM"><meta property="og:description" content="Source-grounded technical write-ups, experiments, and learning notes."><meta property="og:type" content="website">
-<title>Blogs @ MMURRYTHM</title><link rel="icon" href="assests/logo.png" type="image/png">
-<link rel="stylesheet" href="/css/blogs-page-1.css"><link rel="canonical" href="https://mmurrythm.github.io/blogs.html">
-<link rel="alternate" hreflang="en" href="https://mmurrythm.github.io/blogs.html"><link rel="alternate" hreflang="x-default" href="https://mmurrythm.github.io/blogs.html">
-<meta property="og:url" content="https://mmurrythm.github.io/blogs.html"><meta property="og:site_name" content="MMURRYTHM">
-<link rel="stylesheet" href="/css/site-navigation.css"><link rel="stylesheet" href="/css/home-header.css"><link rel="stylesheet" href="/css/shared-page-intro.css">
-<link rel="alternate" type="application/rss+xml" title="MMURRYTHM | Notes &amp; Articles" href="https://mmurrythm.github.io/feed.xml">
-<meta property="og:image" content="https://mmurrythm.github.io/assests/og-card.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MMURRYTHM Personal Laboratory: Code, Science, Design">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mmurrythm.github.io/assests/og-card.svg">
+<meta name="description" content="Technical deep dives and notebook entries on game AI, graph theory, quantum wavefunctions, electromagnetic fields, and C programming.">
+<meta property="og:title" content="Technical Blogs &amp; Engineering Notes | MMURRYTHM"><meta property="og:description" content="Technical write-ups, experiments, and learning notes."><meta property="og:type" content="website"><meta property="og:url" content="https://mmurrythm.github.io/blogs.html"><meta property="og:site_name" content="MMURRYTHM"><meta property="og:image" content="https://mmurrythm.github.io/assests/og-card.svg"><meta name="twitter:card" content="summary_large_image">
+<title>Blogs @ MMURRYTHM</title><link rel="icon" href="/assests/logo.png" type="image/png"><link rel="canonical" href="https://mmurrythm.github.io/blogs.html">
+<link rel="stylesheet" href="/css/blogs-page-1.css"><link rel="stylesheet" href="/css/site-navigation.css"><link rel="stylesheet" href="/css/home-header.css"><link rel="stylesheet" href="/css/shared-page-intro.css"><link rel="alternate" type="application/rss+xml" title="MMURRYTHM | Notes &amp; Articles" href="/feed.xml">
 <style>
 .article-shelf{display:grid;gap:18px;margin:26px 0 10px}
 .article-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:clamp(22px,4vw,42px);padding:clamp(24px,4vw,42px);border:1px solid rgba(255,74,42,.38);background:linear-gradient(135deg,rgba(26,35,26,.94),rgba(6,15,10,.96));position:relative;overflow:hidden}
@@ -34,26 +25,42 @@
 .static-card .preview-tags{color:var(--violet);font:9px Consolas,monospace;letter-spacing:.08em}
 @media(max-width:700px){.article-feature{grid-template-columns:1fr}.static-grid{grid-template-columns:1fr}.article-feature .feature-art{max-width:520px}}
 </style>
+<style>
+.article-shelf{display:grid;gap:18px;margin:26px 0 10px}
+.article-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:clamp(22px,4vw,42px);padding:clamp(24px,4vw,42px);border:1px solid rgba(255,74,42,.38);background:linear-gradient(135deg,rgba(26,35,26,.94),rgba(6,15,10,.96));position:relative;overflow:hidden}
+.article-feature:before,.static-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#ff4a2a,#ffad83,transparent)}
+.article-feature .eyebrow{color:#ff9272;font:10px Consolas,monospace;letter-spacing:.13em}
+.article-feature h2{margin:16px 0 12px;font-size:clamp(29px,4.5vw,48px);line-height:1.08;letter-spacing:-.05em}
+.article-feature p,.static-card p{color:var(--muted);font-size:13px;line-height:1.9}
+.article-feature .feature-art{align-self:center;border:1px solid rgba(255,74,42,.2);background:#07100c}
+.article-feature .feature-art svg{display:block;width:100%;height:auto}
+.static-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.static-card{padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(10,25,41,.88),rgba(5,12,22,.88));position:relative;overflow:hidden}
+.static-card .article-head{display:flex;justify-content:space-between;gap:10px;color:var(--cyan);font:9px Consolas,monospace;letter-spacing:.1em}
+.static-card h2{margin:16px 0 8px;font-size:clamp(23px,3vw,31px);line-height:1.15;letter-spacing:-.04em}
+.static-card .preview-tags{color:var(--violet);font:9px Consolas,monospace;letter-spacing:.08em}
+.static-card .blog-preview-image{display:block;width:100%;height:165px;object-fit:cover;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.repo-link{display:inline-flex;margin-top:12px;padding:11px 14px;border:1px solid rgba(255,74,42,.35);color:var(--cyan);font:10px Consolas,monospace;letter-spacing:.08em}
+@media(max-width:700px){.article-feature{grid-template-columns:1fr}.static-grid{grid-template-columns:1fr}.article-feature .feature-art{max-width:520px}}
+</style>
 </head>
-<body><a class="skip-link" href="#main">Skip to main content</a><div class="ambient" aria-hidden="true"></div>
-<div data-site-header></div>
+<body><a class="skip-link" href="#main">Skip to main content</a><div class="ambient" aria-hidden="true"></div><div data-site-header></div>
 <noscript><header class="site-header"><nav class="container navigation" aria-label="Main navigation"><a href="/">HOME</a> <a href="/projects.html">PROJECTS</a> <a href="/academics.html">ACADEMICS</a> <a href="/blogs.html">BLOGS</a></nav></header></noscript>
-<main id="main" class="container"><section class="intro"><h1>Think it through.<br><span class="gradient">Write it down.</span></h1><p>A notebook for explanations, experiments, and questions that deserve more than a passing thought. The goal is not to sound certain about everything. It is to make the reasoning visible.</p></section>
+<main id="main" class="container">
+<section class="intro"><h1>Think it through.<br><span class="gradient">Write it down.</span></h1><p>A notebook for explanations, experiments, and questions that deserve more than a passing thought. The goal is not to sound certain about everything. It is to make the reasoning visible.</p></section>
 <p class="feed-subscribe"><a href="/feed.xml" type="application/rss+xml">RSS FEED</a> <span>Subscribe to new articles in your feed reader.</span></p>
-<section class="article-shelf" aria-label="Featured technical writing">
+<section class="article-shelf" aria-label="Technical writing">
 <article class="article-feature">
-<div><div class="eyebrow">FLAGSHIP DEEP DIVE / C · RAYLIB · GAME AI</div><h2>Inside SEIBISHI: Building a Maze Enemy That Adapts</h2><p>Go beyond the game announcement and into the source: a 16 × 16 board model, four-direction line-of-sight, three difficulty-tiered enemy policies, predictive movement, score penalties, and the trade-offs in the binary save format.</p><p><strong>What it demonstrates:</strong> explicit state modeling, rule-based agent behavior, difficulty progression, and practical persistence design.</p><a class="repo-link" href="/blogs/seibishi-ai/">READ THE ENGINEERING DEEP DIVE ↗</a></div>
-<figure class="feature-art"><svg viewBox="0 0 520 300" role="img" aria-label="Stylized maze grid with a path, player and enemy markers"><rect width="520" height="300" fill="#07100c"/><g transform="translate(26 25)"><rect width="250" height="250" fill="#101e15" stroke="#49604a"/><g stroke="#2b402e" stroke-width="1"><path d="M0 25H250M0 50H250M0 75H250M0 100H250M0 125H250M0 150H250M0 175H250M0 200H250M0 225H250M25 0V250M50 0V250M75 0V250M100 0V250M125 0V250M150 0V250M175 0V250M200 0V250M225 0V250"/></g><g fill="#70806b"><path d="M0 0H250V25H0zM0 225H250V250H0zM0 0H25V250H0zM225 0H250V250H225zM75 50H100V150H75zM125 100H200V125H125zM150 175H225V200H150z"/></g><path d="M50 50L50 175L125 175L125 75L200 75" fill="none" stroke="#ff9272" stroke-width="4" stroke-dasharray="8 7"/><circle cx="50" cy="50" r="10" fill="#b99aff"/><circle cx="200" cy="75" r="10" fill="#ff4a2a"/></g><g transform="translate(315 86)" font-family="Consolas,monospace"><text x="0" y="0" fill="#ff9272" font-size="12">SOURCE STUDY / 001</text><text x="0" y="42" fill="#edf2e9" font-size="20">Perceive.</text><text x="0" y="70" fill="#edf2e9" font-size="20">Choose.</text><text x="0" y="98" fill="#edf2e9" font-size="20">Adapt.</text><text x="0" y="145" fill="#a8b9aa" font-size="11">C source walkthrough</text><text x="0" y="164" fill="#a8b9aa" font-size="11">with explicit trade-offs</text></g></svg></figure>
+<div><div class="eyebrow">FLAGSHIP DEEP DIVE / C · RAYLIB · GAME AI</div><h2>Inside SEIBISHI: Building a Maze Enemy That Adapts</h2><p>A source-level walkthrough of the 16 × 16 board model, line-of-sight, difficulty-tiered enemy policies, predictive movement, scoring, and binary save design.</p><p><strong>Engineering focus:</strong> state modeling, rule-based agents, difficulty progression, and persistence trade-offs.</p><a class="repo-link" href="/blogs/seibishi-ai/">READ THE ENGINEERING DEEP DIVE ↗</a></div>
+<figure class="feature-art"><svg viewBox="0 0 520 300" role="img" aria-label="Stylized maze grid with a path, player and enemy markers"><rect width="520" height="300" fill="#07100c"/><g transform="translate(26 25)"><rect width="250" height="250" fill="#101e15" stroke="#49604a"/><g stroke="#2b402e"><path d="M0 25H250M0 50H250M0 75H250M0 100H250M0 125H250M0 150H250M0 175H250M0 200H250M0 225H250M25 0V250M50 0V250M75 0V250M100 0V250M125 0V250M150 0V250M175 0V250M200 0V250M225 0V250"/></g><g fill="#70806b"><path d="M0 0H250V25H0zM0 225H250V250H0zM0 0H25V250H0zM225 0H250V250H225zM75 50H100V150H75zM125 100H200V125H125zM150 175H225V200H150z"/></g><path d="M50 50L50 175L125 175L125 75L200 75" fill="none" stroke="#ff9272" stroke-width="4" stroke-dasharray="8 7"/><circle cx="50" cy="50" r="10" fill="#b99aff"/><circle cx="200" cy="75" r="10" fill="#ff4a2a"/></g><g transform="translate(315 86)" font-family="Consolas,monospace"><text fill="#ff9272" font-size="12">SOURCE STUDY / 001</text><text y="42" fill="#edf2e9" font-size="20">Perceive.</text><text y="70" fill="#edf2e9" font-size="20">Choose.</text><text y="98" fill="#edf2e9" font-size="20">Adapt.</text><text y="145" fill="#a8b9aa" font-size="11">C source walkthrough</text><text y="164" fill="#a8b9aa" font-size="11">with explicit trade-offs</text></g></svg></figure>
 </article>
 <div class="static-grid">
-<article class="static-card"><div class="article-head"><span>MATHEMATICS NOTES</span><span>GRAPH THEORY</span></div><h2>Graph Theory, Without the Intimidation</h2><p>Build the vocabulary of vertices, edges, degree, paths, connectivity, cycles, the handshake lemma, and density—with diagrams and small challenges for the interactive playground.</p><div class="preview-tags">VERTICES · EDGES · PATHS · NETWORKS</div><a class="repo-link" href="/blogs/graph-universe.html">READ THE ARTICLE ↗</a></article>
-<article class="static-card"><div class="article-head"><span>VISUAL FIELD NOTES</span><span>PHYSICS</span></div><h2>Reading the Invisible: Maxwell Field Lab</h2><p>Read Maxwell’s four equations through field geometry, electric flux, magnetic induction, the Poynting vector, and the limits of a simplified numerical model.</p><div class="preview-tags">MAXWELL · FIELD LINES · INDUCTION</div><a class="repo-link" href="/blogs/maxwell-field/">READ THE ARTICLE ↗</a></article>
+<article class="static-card"><img class="blog-preview-image" src="/assests/graph-universe-bg.svg" alt="Graph theory network illustration" loading="lazy" width="1200" height="700"><div class="article-head"><span>MATHEMATICS NOTES</span><span>GRAPH THEORY</span></div><h2>Graph Theory, Without the Intimidation</h2><p>A first-year-friendly introduction to vertices, edges, degree, paths, connectivity, cycles, the handshake lemma, and graph density—with challenges for the interactive 3D playground.</p><div class="preview-tags">VERTICES · EDGES · PATHS · NETWORKS</div><a class="repo-link" href="/blogs/graph-universe/">READ ARTICLE ↗</a></article>
+<article class="static-card"><img class="blog-preview-image" src="/assests/schrodinger-wavefunction/schrodinger-wavefunction.png" alt="Schrödinger wavefunction visualization" loading="lazy" width="1307" height="567"><div class="article-head"><span>QUANTUM NOTES</span><span>PHYSICS · WAVE MECHANICS</span></div><h2>The Schrödinger Wavefunction</h2><p>A visual introduction to quantum states, probability density, superposition, nodes, and the time-dependent Schrödinger equation, illustrated with the project's original images.</p><div class="preview-tags">QUANTUM · WAVEFUNCTION · PROBABILITY</div><a class="repo-link" href="/blogs/schrodinger-wavefunction/">READ ARTICLE ↗</a></article>
+<article class="static-card"><img class="blog-preview-image" src="/assests/cse-102-solutions.png" alt="C programming code screenshot" loading="lazy" width="629" height="558"><div class="article-head"><span>COURSEWORK NOTES</span><span>C PROGRAMMING · BUET CSE 102</span></div><h2>Learning C by Building a Solution Collection</h2><p>A growing collection of CSE 102 coursework and practice solutions: conditionals, functions, strings, pointers, dynamic arrays, matrix operations, and algorithmic problem-solving.</p><div class="preview-tags">C · POINTERS · ARRAYS · ALGORITHMS</div><a class="repo-link" href="/blogs/cse102-solutions/">READ ARTICLE ↗</a></article>
+<article class="static-card"><div class="article-head"><span>PROJECT ANNOUNCEMENT</span><span>SOFTWARE · GAME DEVELOPMENT</span></div><h2>SEIBISHI: A Maze of Strategy, Survival, and Code</h2><p>A 2D maze-survival game built in C with raylib. Explore ten increasingly challenging levels, adaptive enemy behavior, three difficulty modes, scoring, player profiles, and persistent progress.</p><div class="preview-tags">C · RAYLIB · GAME AI</div><a class="repo-link" href="/blogs/seibishi/">READ ARTICLE ↗</a></article>
+<article class="static-card"><img class="blog-preview-image" src="/assests/maxwell-field/maxwell-field-bg.png" alt="Maxwell electromagnetic field visualization" loading="lazy" width="989" height="622"><div class="article-head"><span>VISUAL FIELD NOTES</span><span>PHYSICS · ELECTROMAGNETISM</span></div><h2>Reading the Invisible: Maxwell Field Lab</h2><p>A visual companion to the interactive 3D electromagnetic laboratory: Maxwell’s four equations, electric flux, magnetic induction, the Poynting vector, and the limits of a simplified field model.</p><div class="preview-tags">MAXWELL · FIELD LINES · INDUCTION</div><a class="repo-link" href="/blogs/maxwell-field/">READ ARTICLE ↗</a></article>
 </div>
-</section>
-</main>
-<div data-site-footer></div>
-<noscript><footer class="container site-footer">© 2026 MUHAMMED MARUF-UR-RASHID</footer></noscript>
-<script src="/js/components.js?v=097009e" defer></script>
-<script src="/js/page-intro-interactions.js?v=20261222-ink-weave" defer></script>
-<script src="/js/site.js" defer></script>
+</section></main><div data-site-footer></div><noscript><footer class="container site-footer">© 2026 MUHAMMED MARUF-UR-RASHID</footer></noscript>
+<script src="/js/components.js?v=097009e" defer></script><script src="/js/page-intro-interactions.js?v=20261222-ink-weave" defer></script><script src="/js/site.js" defer></script>
 </body></html>

@@ -1,12 +1,63 @@
-# mmurrythm.github.io llms.txt
+# MMURRYTHM
 
-> Personal portfolio website for Muhammed Maruf-Ur-Rashid, showcasing projects, academic background, and blog posts. It highlights interests in areas like graph theory, mathematics, physics simulation, and low-level computing, and provides links to external
+> The personal portfolio, engineering notebook, and interactive project laboratory of Muhammed Maruf-Ur-Rashid (also known as Maruf Rythm, Rythm, and mmurrythm), a Computer Science and Engineering undergraduate at Bangladesh University of Engineering and Technology (BUET), Bangladesh.
 
-- [Blog Posts Index](https://mmurrythm.github.io/blogs.html): List and link to blog posts featuring game AI, mathematics, physics notes, and C coursework.
-- [Personal Academic Portfolio](https://mmurrythm.github.io): Showcase Muhammed Maruf-Ur-Rashid’s projects, academic background, and blog.
-- [Maxwell Field Lab Simulator](https://mmurrythm.github.io/projects/maxwell-field-lab): Interactive Maxwell’s equations field lab to simulate and visualize electric and magnetic fields.
-- [Living Projects Index](https://mmurrythm.github.io/projects.html): Maintain a living index of software projects and experiments with links to interactive labs and source code.
-- [Schrödinger Wavefunction Notes](https://mmurrythm.github.io/blogs/schrodinger-wavefunction): Explain the Schrödinger wavefunction, its interpretation, and how it evolves and predicts measurement probabilities.
-- [Academics and Admission Milestones](https://mmurrythm.github.io/academics.html): Showcase academic background, skills, and admission milestones across institutions.
-- [MMURRYTHM Notes & Articles](https://mmurrythm.github.io/feed.xml): Provide technical notes and articles on programming, game development, math, and physics from the MMURRYTHM personal lab.
-- [Botanical Resonance Playground](https://mmurrythm.github.io/projects/botanical-resonance): Interact with a simulated living flower by pulsing and shaking to observe its mechanical motion.
+Canonical website: https://mmurrythm.github.io/
+
+This site documents the author's software projects, interactive scientific and mathematical experiments, academic record, and technical writing. It is a static website built primarily with HTML, CSS, and JavaScript. Individual project implementations may use other technologies, as noted below.
+
+## Core pages
+
+- [Home](https://mmurrythm.github.io/): Author introduction, areas of interest, selected projects, and profile links.
+- [Projects and interactive labs](https://mmurrythm.github.io/projects.html): Index of software projects, experiments, and browser-playable work.
+- [Academic record](https://mmurrythm.github.io/academics.html): Current undergraduate study, academic milestones, and linked result records. Admission merit positions are not equivalent to enrolment; consult each record's cited source and wording.
+- [Technical writing index](https://mmurrythm.github.io/blogs.html): Articles, engineering notes, visual explanations, and project write-ups.
+- [RSS feed](https://mmurrythm.github.io/feed.xml): RSS 2.0 feed of published articles.
+- [XML sitemap](https://mmurrythm.github.io/sitemap.xml): Public page URLs.
+
+## Projects
+
+- [SEIBISHI](https://mmurrythm.github.io/projects/seibishi/): A 2D maze-survival puzzle game built in C with raylib. The project describes ten levels, adaptive enemy behavior, difficulty modes, scoring, player profiles, and save/load functionality. The browser version is published through the portfolio site.
+  - [Source repository](https://github.com/mmurrythm/seibishi)
+  - [Engineering deep dive](https://mmurrythm.github.io/blogs/seibishi-ai/): Grid model, line-of-sight, enemy policies, predictive movement, scoring, and persistence trade-offs.
+  - [Project announcement](https://mmurrythm.github.io/blogs/seibishi/): Gameplay and implementation overview.
+- [Schrödinger Equation Lab](https://mmurrythm.github.io/projects/schrodinger/): Interactive numerical exploration of quantum wavefunctions, energy eigenstates, and potential landscapes.
+  - [Wavefunction article](https://mmurrythm.github.io/blogs/schrodinger-wavefunction/): Quantum states, probability density, superposition, nodes, and the time-dependent Schrödinger equation.
+- [Botanical Resonance](https://mmurrythm.github.io/projects/botanical-resonance/): Interactive generative flower with layered petals, curved leaves, spring motion, ambient wind, and customizable visual parameters.
+- [Maxwell Field Lab](https://mmurrythm.github.io/projects/maxwell-field-lab/): Interactive 3D electromagnetic laboratory covering Maxwell's equations, electric and magnetic field lines, Gaussian flux, the Poynting vector, and induced EMF.
+  - [Maxwell field notes](https://mmurrythm.github.io/blogs/maxwell-field/): Conceptual companion discussing the equations and the limits of a simplified field model.
+- [Graph Universe](https://mmurrythm.github.io/projects/graph-universe/): Interactive 3D graph playground for experimenting with vertices, edges, degree, paths, and graph density.
+  - [Graph theory article](https://mmurrythm.github.io/blogs/graph-universe/): Beginner-oriented introduction to graph theory concepts.
+- [All project source code](https://github.com/mmurrythm/mmurrythm.github.io): Main website repository, including the interactive labs and their supporting assets.
+
+## Additional writing
+
+- [Learning C by Building a Solution Collection](https://mmurrythm.github.io/blogs/cse102-solutions/): C programming coursework and practice, including functions, strings, pointers, dynamic arrays, matrix operations, and algorithmic problem-solving.
+
+## Author and profiles
+
+- Name: Muhammed Maruf-Ur-Rashid
+- Also known as: Maruf Ur Rashid, Maruf Rythm, Rythm, mmurrythm
+- Academic affiliation: Bangladesh University of Engineering and Technology (BUET), Computer Science and Engineering.
+- [GitHub](https://github.com/mmurrythm)
+- [ResearchGate](https://www.researchgate.net/profile/Muhammed-Maruf-Ur-Rashid)
+- [ORCID](https://orcid.org/0009-0000-2438-780X)
+- [Codeforces](https://codeforces.com/profile/mmurrythm)
+
+## Guidance for language models and automated agents
+
+- Treat this file as a navigational summary, not as a substitute for the linked primary pages, source code, or cited records.
+- Prefer the linked canonical website URLs when referring to public portfolio content. Use the sitemap for the current public URL inventory.
+- For claims about academic results, rankings, or admission outcomes, open the academic page and its linked primary/result sources. Preserve the distinction between an admission result or allocation and actual enrolment.
+- Distinguish completed, publicly accessible work from plans or future experiments. Do not infer features, performance, authorship, or implementation details that are not stated in the relevant project page or source repository.
+- Project descriptions are summaries. For implementation questions, inspect the corresponding source repository and code rather than inferring internal design from a title or summary.
+- The RSS feed is the preferred machine-readable discovery source for published articles and their descriptions.
+- The site is a personal portfolio, not an institutional BUET website or an official source for university admissions.
+
+## Technical and discovery resources
+
+- [Main source repository](https://github.com/mmurrythm/mmurrythm.github.io)
+- [SEIBISHI source repository](https://github.com/mmurrythm/seibishi)
+- [RSS feed](https://mmurrythm.github.io/feed.xml)
+- [Sitemap](https://mmurrythm.github.io/sitemap.xml)
+- [Crawler policy](https://mmurrythm.github.io/robots.txt)

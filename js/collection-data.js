@@ -24,7 +24,7 @@ window.PortfolioCollections = {
         "<p>An interactive numerical laboratory for exploring quantum wave functions, energy eigenstates, and potential landscapes. Adjust parameters, inspect the resulting states, and explore the mathematics through live visualizations.</p>"
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">WAVE FUNCTIONS</span><span class=\"tag\">EIGENSTATES</span><span class=\"tag\">INTERACTIVE</span></div>",
-      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/schrodinger/\">OPEN THE LAB <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/schrodinger/\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
+      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/schrodinger/\">OPEN THE LAB <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/schrodinger.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
       "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive numerical-lab design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Three.js</p></div>"
     },
     {
@@ -37,7 +37,7 @@ window.PortfolioCollections = {
         "<p>An interactive flower built from layered petals, curved leaves, spring motion, and ambient wind. Shape the bloom, tune its elasticity, customize its iridescent palette, and give the stem a pulse.</p>"
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">SPRING PHYSICS</span><span class=\"tag\">GENERATIVE BOTANY</span><span class=\"tag\">INTERACTIVE</span></div>",
-      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/botanical-resonance/\">EXPLORE THE FLOWER <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/botanical-resonance/\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
+      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/botanical-resonance/\">EXPLORE THE FLOWER <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/botanical-resonance.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
       "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Generative-visual design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Canvas 2D</p></div>"
     },
     {
@@ -50,7 +50,7 @@ window.PortfolioCollections = {
         "<p>An interactive 3D electromagnetic laboratory for exploring Maxwell’s equations, electric and magnetic field lines, Gaussian flux, the Poynting vector, and induced EMF.</p>"
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">MAXWELL’S EQUATIONS</span><span class=\"tag\">3D FIELD LINES</span><span class=\"tag\">LIVE READOUTS</span></div>",
-      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/maxwell-field-lab/\">OPEN THE FIELD LAB <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/maxwell-field/\">READ FIELD NOTES <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/maxwell-field-lab/\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
+      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/maxwell-field-lab/\">OPEN THE FIELD LAB <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/maxwell-field/\">READ FIELD NOTES <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/maxwell-field-lab.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
       "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive simulation design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Three.js</p></div>"
     },
     {
@@ -63,7 +63,7 @@ window.PortfolioCollections = {
         "<p>A beginner-friendly 3D graph playground. Rotate the network, move vertices, build connections, and learn vertices, edges, degree, paths, and density by experimenting.</p>"
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">3D INTERACTION</span><span class=\"tag\">GRAPH THEORY</span><span class=\"tag\">BUILD YOUR OWN</span></div>",
-      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/graph-universe/\">OPEN THE PLAYGROUND <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/graph-universe.html\">READ BEGINNER NOTES <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/graph-universe/\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
+      "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/graph-universe/\">OPEN THE PLAYGROUND <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/graph-universe.html\">READ BEGINNER NOTES <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/graph-universe.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
       "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive graph-playground design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Canvas 2D</p></div>"
     }
   ],

@@ -76,7 +76,6 @@
         }
       });
       line2.append(badge);
-      line2.setAttribute('aria-label', item.line2);
     }
   } catch (error) {
     console.warn('Headline interaction skipped:', error);

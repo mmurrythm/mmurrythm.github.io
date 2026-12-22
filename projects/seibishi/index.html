@@ -72,10 +72,14 @@ fetch(gamePath,{method:'HEAD',cache:'no-store'}).then(response=>{
   frame.allow='autoplay; fullscreen; gamepad';
   frame.allowFullscreen=true;
   frame.loading='eager';
-  frame.style.width='100%';
-  frame.style.aspectRatio='1';
+  frame.style.display='block';
+  frame.style.width='min(100%, 800px)';
+  frame.style.maxWidth='800px';
+  frame.style.aspectRatio='1 / 1';
+  frame.style.height='auto';
   frame.style.border='0';
   frame.style.background='#000';
+  frame.style.marginInline='auto';
   stage.replaceWith(frame);
   status.textContent='WEBASSEMBLY · RUNNING';
 }).catch(()=>{

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A110E">
+<meta name="description" content="A source-grounded engineering deep dive into SEIBISHI's grid model, line-of-sight checks, difficulty-scaled enemy behavior, predictive movement, and binary save system.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Inside SEIBISHI: Building a Maze Enemy That Adapts">
+<meta property="og:description" content="A technical walkthrough of the C and raylib game: grid state, enemy decision logic, difficulty tiers, scoring, and persistence.">
+<meta property="og:url" content="https://mmurrythm.github.io/blogs/seibishi-ai/">
+<meta property="og:site_name" content="MMURRYTHM">
+<meta property="og:image" content="https://mmurrythm.github.io/assests/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mmurrythm.github.io/blogs/seibishi-ai/">
+<link rel="alternate" type="application/rss+xml" title="MMURRYTHM RSS" href="/feed.xml">
+<link rel="icon" href="/assests/logo.png" type="image/png">
+<link rel="stylesheet" href="/css/forest-night.css">
+<link rel="stylesheet" href="/css/site-navigation.css">
+<link rel="stylesheet" href="/css/home-header.css">
+<title>Inside SEIBISHI: Building a Maze Enemy That Adapts | MMURRYTHM</title>
+<style>
+:root{--article-width:920px}
+main{width:min(var(--article-width),calc(100% - 44px));margin:auto;padding:clamp(58px,9vw,105px) 0 90px}
+.eyebrow,.meta,.figure-label{font:10px/1.5 Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:#ff7654}
+h1{max-width:850px;margin:18px 0;font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-.06em}
+.lead{max-width:760px;color:#b7c6b8;font-size:18px;line-height:1.9}
+.article-meta{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 34px}
+.article-meta span{padding:7px 10px;border:1px solid rgba(255,74,42,.22);color:#c6d0c3;font:9px Consolas,monospace;letter-spacing:.08em}
+.prose{max-width:780px}
+.prose h2{margin:48px 0 12px;font-size:clamp(27px,4vw,38px);line-height:1.15;letter-spacing:-.04em}
+.prose h3{margin:28px 0 8px;font-size:19px}
+.prose p,.prose li{color:#aebdae;font-size:15px;line-height:2}
+.prose strong{color:#edf2e9}
+.prose ul,.prose ol{padding-left:22px}
+.prose a{color:#ff9272;text-decoration:underline;text-underline-offset:3px}
+.code{margin:18px 0;padding:20px 22px;overflow-x:auto;border:1px solid rgba(255,74,42,.2);border-left:2px solid #ff4a2a;background:#07100c;color:#e6eee4;font:12px/1.8 Consolas,monospace;white-space:pre}
+.callout{margin:24px 0;padding:19px 22px;border:1px solid rgba(255,74,42,.22);border-left:3px solid #ff4a2a;background:rgba(255,74,42,.045);color:#d6e0d4;line-height:1.9}
+.diagram{margin:26px 0;padding:18px;border:1px solid rgba(255,74,42,.2);background:#07100c}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram figcaption{margin-top:12px;color:#9eaf9f;font:10px/1.7 Consolas,monospace;letter-spacing:.04em}
+.math{padding:15px 18px;margin:17px 0;border:1px solid rgba(255,74,42,.18);background:#07100c;color:#ffad91;font:15px Consolas,monospace;overflow-x:auto}
+.backlinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,74,42,.2)}
+.backlinks a{padding:11px 14px;border:1px solid rgba(255,74,42,.3);color:#ff9272;font:10px Consolas,monospace;letter-spacing:.07em}
+@media(max-width:650px){main{width:calc(100% - 36px)}.lead{font-size:16px}.prose p,.prose li{font-size:14px}.code{font-size:11px;padding:15px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="container navigation">
+<a class="brand" href="/" aria-label="MMURRYTHM home"><img src="/assests/logo.png" alt="" width="264" height="264"><span class="brand-name">MMURRYTHM<span class="gradient-text">.</span><small class="brand-subtitle">PERSONAL LABORATORY</small></span></a>
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">MENU +</button>
+<nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="/">HOME</a><a href="/projects.html">PROJECTS</a><a href="/academics.html">ACADEMICS</a><a href="/blogs.html" aria-current="page">BLOGS</a></nav>
+<a class="psychedelic-portal-link" href="https://playground0001.github.io" aria-label="Open psychedelic playground"><span>ENTER THE PSYCHEDELIC PLAYGROUND</span><span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<main id="main">
+<div class="eyebrow"><a href="/blogs.html">NOTES FROM THE WORKBENCH</a> / ENGINEERING DEEP DIVE 001</div>
+<h1>Inside SEIBISHI:<br><span class="gradient-text">Building a maze enemy that adapts.</span></h1>
+<p class="lead">A source-level walkthrough of the decisions behind a small C game: how a 16 × 16 board represents a maze, how enemies choose moves, why difficulty changes their behavior rather than only their speed, and what the save system actually persists.</p>
+<div class="article-meta"><span>C</span><span>RAYLIB</span><span>GRID SYSTEMS</span><span>GAME AI</span><span>ENGINEERING NOTES</span></div>
+<article class="prose">
+<p><strong>SEIBISHI</strong> is a 2D maze-survival game built in C with raylib. The interesting engineering problem is not drawing a maze; it is making a compact set of rules produce readable, increasingly demanding encounters. The implementation keeps the board, player, enemies, and persistence data explicit in C structures and arrays.</p>
+<figure class="diagram"><svg viewBox="0 0 760 260" role="img" aria-label="Schematic 16 by 16 grid showing walls, player, goals, boxes and enemy"><rect width="760" height="260" rx="8" fill="#08120d"/><g transform="translate(30 20)"><rect width="220" height="220" fill="#101e15" stroke="#49604a"/><g stroke="#253b2a" stroke-width="1"><path d="M0 13.75H220 M0 27.5H220 M0 41.25H220 M0 55H220 M0 68.75H220 M0 82.5H220 M0 96.25H220 M0 110H220 M0 123.75H220 M0 137.5H220 M0 151.25H220 M0 165H220 M0 178.75H220 M0 192.5H220 M13.75 0V220 M27.5 0V220 M41.25 0V220 M55 0V220 M68.75 0V220 M82.5 0V220 M96.25 0V220 M110 0V220 M123.75 0V220 M137.5 0V220 M151.25 0V220 M165 0V220 M178.75 0V220 M192.5 0V220 M206.25 0V220"/></g><g fill="#71816d"><rect x="0" y="0" width="220" height="13.75"/><rect x="0" y="206.25" width="220" height="13.75"/><rect x="0" y="0" width="13.75" height="220"/><rect x="206.25" y="0" width="13.75" height="220"/><rect x="68.75" y="55" width="13.75" height="55"/><rect x="82.5" y="96.25" width="55" height="13.75"/></g><circle cx="48" cy="48" r="7" fill="#ff4a2a"/><rect x="150" y="69" width="12" height="12" fill="#d8b56a"/><circle cx="176" cy="150" r="6" fill="#b99aff"/><path d="M48 48L62 48L62 76L103 76L103 138L150 138L176 150" fill="none" stroke="#ff9272" stroke-width="2.5" stroke-dasharray="5 5"/></g><g transform="translate(300 40)" font-family="Consolas,monospace"><text x="0" y="0" fill="#ff9272" font-size="13">BOARD MODEL</text><text x="0" y="38" fill="#edf2e9" font-size="16">char board[16][16]</text><text x="0" y="68" fill="#a8b9aa" font-size="12">#  wall</text><text x="0" y="91" fill="#a8b9aa" font-size="12">.  goal</text><text x="0" y="114" fill="#a8b9aa" font-size="12">$  box / blocked tile</text><text x="0" y="137" fill="#a8b9aa" font-size="12">space  traversable floor</text><text x="0" y="183" fill="#ff9272" font-size="12">The board is the source of truth</text><text x="0" y="204" fill="#a8b9aa" font-size="12">for movement and line-of-sight.</text></g></svg><figcaption>FIG. 01 — A conceptual board diagram. The source defines ten fixed 16 × 16 layouts; this illustration explains the tile model, not a literal level screenshot.</figcaption></figure>
+<h2>01 / Start with a small, explicit world model</h2>
+<p>The game declares <code>BOARD_SIZE</code> as 16 and stores the current board in <code>char board[BOARD_SIZE][BOARD_SIZE]</code>. A second array, <code>goals</code>, preserves the original tile layout so the game can count objectives independently of the current board state. The four tile symbols are intentionally simple: empty floor, wall, goal, and box.</p>
+<pre class="code"><code>#define BOARD_SIZE 16
+#define MAX_ENEMIES 5
+
+const char tileTypes[] = {' ', '#', '.', '$'};
+char board[BOARD_SIZE][BOARD_SIZE];
+char goals[BOARD_SIZE][BOARD_SIZE];</code></pre>
+<p><code>init_Board(levelNum)</code> selects one of ten statically defined layouts and copies it into both arrays. This makes levels deterministic and easy to inspect in source control. The trade-off is equally clear: changing a level means editing a character grid and rebuilding, rather than loading a level authored in an external editor.</p>
+<h2>02 / Give each enemy a compact state</h2>
+<p>An enemy stores its grid position, an optional route buffer, and two state flags: <code>active</code> and <code>chasing</code>. The route fields support stored coordinates, while the current movement logic makes decisions from the board and the player's position.</p>
+<pre class="code"><code>struct Enemy {
+    int x, y;
+    int routeIndex;
+    int routeLength;
+    int routeX[MAX_ROUTE_LENGTH];
+    int routeY[MAX_ROUTE_LENGTH];
+    int active, chasing;
+};</code></pre>
+<p>Movement validity is centralized in <code>isValidEnemyPosition</code>. It rejects coordinates outside the board and tiles containing a wall or box. Keeping this check in one helper prevents each movement strategy from inventing its own collision rules.</p>
+<h2>03 / Perception before pursuit</h2>
+<p><code>scanForPlayer</code> checks the four cardinal directions—up, down, left, and right—from an enemy's current cell. It advances one tile at a time until it reaches the player, leaves the board, or hits a wall or box. A clear corridor therefore creates a direct line-of-sight signal; obstacles terminate the scan.</p>
+<figure class="diagram"><svg viewBox="0 0 760 210" role="img" aria-label="Line of sight in a grid corridor; an obstacle blocks the enemy's view"><rect width="760" height="210" rx="8" fill="#08120d"/><g transform="translate(28 28)"><rect width="400" height="150" fill="#101e15" stroke="#49604a"/><g stroke="#29402e"><path d="M0 30H400M0 60H400M0 90H400M0 120H400M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150M320 0V150M360 0V150"/></g><g fill="#72826e"><rect x="0" y="0" width="400" height="10"/><rect x="0" y="140" width="400" height="10"/><rect x="160" y="60" width="40" height="30"/></g><circle cx="80" cy="75" r="12" fill="#b99aff"/><circle cx="320" cy="75" r="12" fill="#ff4a2a"/><path d="M92 75H155" stroke="#ff9272" stroke-width="3" stroke-dasharray="6 5"/><path d="M205 75H308" stroke="#73816f" stroke-width="2" stroke-dasharray="4 6"/><path d="M154 65L164 85" stroke="#ff4a2a" stroke-width="3"/></g><g transform="translate(475 58)" font-family="Consolas,monospace"><text x="0" y="0" fill="#b99aff" font-size="12">ENEMY</text><text x="0" y="28" fill="#ff9272" font-size="12">WALL / BOX</text><text x="0" y="56" fill="#a8b9aa" font-size="12">PLAYER OUT OF SIGHT</text><text x="0" y="92" fill="#a8b9aa" font-size="11">Scan stops at the first</text><text x="0" y="110" fill="#a8b9aa" font-size="11">blocking tile.</text></g></svg><figcaption>FIG. 02 — Line-of-sight is a four-direction corridor scan, not a full field-of-view cone or pathfinding search.</figcaption></figure>
+<div class="callout"><strong>Important distinction:</strong> this is deliberately lightweight perception. It does not calculate a shortest path around obstacles. It asks whether the player is visible along a straight row or column.</div>
+<h2>04 / Three difficulty bands, three behaviors</h2>
+<p>The most consequential design choice is that difficulty changes the decision policy, not just the movement interval. The source divides the ten levels into three bands:</p>
+<ul><li><strong>Levels 1–3:</strong> an enemy pursues when it sees the player; otherwise it moves randomly.</li><li><strong>Levels 4–6:</strong> it moves toward the player's coordinates even without line-of-sight. Walls can still block the preferred step, in which case the fallback movement is random.</li><li><strong>Levels 7–10:</strong> visible players are pursued directly. Without line-of-sight, alternating enemies target either the player's current position or a short prediction based on the player's last movement direction.</li></ul>
+<p>The prediction is intentionally simple. The code computes the last displacement, projects it three tiles forward, clamps the result to the interior of the board, and falls back to the current player cell if the projected tile is a wall or box.</p>
+<pre class="code"><code>int dirX = player->x - player->lastX;
+int dirY = player->y - player->lastY;
+
+int predX = player->x + dirX * 3;
+int predY = player->y + dirY * 3;</code></pre>
+<p>This is not a full predictive model: it assumes the player's most recent direction continues briefly. But it creates a useful gameplay difference. Later enemies can attempt to intercept a route rather than simply follow the player's current location.</p>
+<figure class="diagram"><svg viewBox="0 0 760 240" role="img" aria-label="Three-stage enemy behavior progression from random movement to pursuit to predictive interception"><rect width="760" height="240" rx="8" fill="#08120d"/><g font-family="Consolas,monospace"><g transform="translate(24 28)"><rect width="205" height="174" rx="7" fill="#101e15" stroke="#405743"/><text x="14" y="25" fill="#ff9272" font-size="11">LEVELS 1–3</text><circle cx="38" cy="78" r="8" fill="#b99aff"/><path d="M48 78L82 50L110 86L146 48" stroke="#a8b9aa" stroke-width="2" fill="none" stroke-dasharray="4 5"/><text x="14" y="142" fill="#edf2e9" font-size="12">Random when hidden</text></g><g transform="translate(277 28)"><rect width="205" height="174" rx="7" fill="#101e15" stroke="#405743"/><text x="14" y="25" fill="#ff9272" font-size="11">LEVELS 4–6</text><circle cx="38" cy="78" r="8" fill="#b99aff"/><circle cx="158" cy="78" r="8" fill="#ff4a2a"/><path d="M49 78H145" stroke="#ff9272" stroke-width="2.5" stroke-dasharray="5 4"/><text x="14" y="142" fill="#edf2e9" font-size="12">Persistent pursuit</text></g><g transform="translate(530 28)"><rect width="205" height="174" rx="7" fill="#101e15" stroke="#405743"/><text x="14" y="25" fill="#ff9272" font-size="11">LEVELS 7–10</text><circle cx="38" cy="78" r="8" fill="#b99aff"/><circle cx="118" cy="78" r="8" fill="#ff4a2a"/><circle cx="170" cy="45" r="7" fill="none" stroke="#ff9272" stroke-width="2" stroke-dasharray="3 3"/><path d="M48 78L108 78L163 49" stroke="#ff9272" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/><text x="14" y="142" fill="#edf2e9" font-size="12">Predictive target option</text></g></g></svg><figcaption>FIG. 03 — Conceptual progression of the decision policy; not a live gameplay capture.</figcaption></figure>
+<h2>05 / Time controls movement; level controls pressure</h2>
+<p><code>getEnemyInterval</code> combines the selected difficulty with the current level band. Easy, Normal, and Hard start from different base intervals (0.50 s, 0.34 s, and 0.24 s respectively). Early levels add 0.10 s; middle levels use the base; later levels subtract 0.05 s. Smaller intervals mean more frequent enemy movement.</p>
+<div class="math">move interval = difficulty base + level-band adjustment</div>
+<p>This separates two design dimensions: the difficulty setting changes the baseline pace, while progression changes the pressure as the player advances. The AI policy also changes by level, so the challenge does not rely on speed alone.</p>
+<h2>06 / A hit has state consequences</h2>
+<p>When an enemy occupies the player's cell, <code>handleEnemyHit</code> removes one heart. If hearts remain, the current level is reset and the player's level-earned points are deducted from the total. The player's name and remaining hearts are restored after reset; the level score starts again at zero. If no hearts remain, the game-over state is set.</p>
+<p>The scoring rule also makes movement costly: every second move subtracts one point, while collecting a goal adds 100. This creates a small incentive to plan routes instead of wandering indefinitely.</p>
+<h2>07 / Persistence: a snapshot plus text files</h2>
+<p>The save operation writes a <code>SaveData</code> structure in binary mode. It includes the level number, complete player structure, board array, enemy count, and active enemy records. Loading reads that structure back, rebuilds the level layout, restores the saved board, and validates the enemy count against <code>MAX_ENEMIES</code>.</p>
+<pre class="code"><code>struct SaveData {
+    int levelNum;
+    Player player;
+    char board[BOARD_SIZE][BOARD_SIZE];
+    int enemyCount;
+    Enemy enemies[MAX_ENEMIES];
+};</code></pre>
+<p>Other persistent data is stored separately as text: profile name, settings, and leaderboard entries. This is a straightforward local-file design, but it has an important limitation: the binary save stores a raw C structure. Its layout can depend on compiler, architecture, padding, and future changes to the structure. The declared <code>SAVE_VERSION</code> is not yet used to serialize or migrate versions in the save/load functions shown here.</p>
+<div class="callout"><strong>Engineering lesson:</strong> raw structure dumps are convenient for a small same-build project. A versioned field-by-field format is a safer next step if saves must survive compiler changes or future releases.</div>
+<h2>08 / What this implementation does—and does not—claim</h2>
+<p>The current enemy logic is a small rule-based controller: four-direction line-of-sight, axis-prioritized greedy movement, random fallback, and a simple three-cell prediction. It is not A*, Dijkstra, BFS, or a general maze pathfinder. That distinction matters. The code favors a compact, explainable behavior model over globally optimal routes.</p>
+<p>That makes SEIBISHI a useful engineering exercise: a modest number of state variables and decision rules can produce a clear difficulty curve, while the source remains readable enough to reason about and improve.</p>
+<div class="backlinks"><a href="/projects.html">PROJECT SHELF ↗</a><a href="https://github.com/mmurrythm/seibishi" target="_blank" rel="noopener noreferrer">SOURCE CODE ↗</a><a href="/blogs/seibishi/">GAME OVERVIEW ↗</a><a href="/blogs.html">ALL NOTES ↗</a></div>
+</article>
+</main>
+<div data-site-footer></div>
+<script src="/js/components.js?v=097009e" defer></script>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

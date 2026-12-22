@@ -30,10 +30,19 @@
     }
 
     if (item.mode === 'draft-to-ink') {
-      const caret = document.createElement('span');
-      caret.className = 'hero-caret';
-      caret.setAttribute('aria-hidden', 'true');
-      line2.append(caret);
+      const pen = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      pen.classList.add('hero-pen-stroke');
+      pen.setAttribute('viewBox', '0 0 600 90');
+      pen.setAttribute('preserveAspectRatio', 'none');
+      pen.setAttribute('aria-hidden', 'true');
+      pen.setAttribute('focusable', 'false');
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.classList.add('hero-ink-path');
+      path.setAttribute('pathLength', '780');
+      path.setAttribute('d', 'M -10,58 C 45,32 90,72 150,48 C 215,24 270,66 340,42 C 405,22 470,64 535,44 C 570,34 590,52 615,48');
+      pen.append(path);
+      line2.append(pen);
       const reveal = () => intro.classList.add('is-revealed');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {

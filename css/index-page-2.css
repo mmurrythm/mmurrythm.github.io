@@ -62,3 +62,15 @@ body .background-art { display:none; }
 .hero-interests .interest-list{gap:6px 7px}
 .hero-interests .interest-list span{padding:5px 8px;border:1px solid #d9dfda;border-radius:3px;background:#fafbf9;color:#34453b;font:10px/1.35 var(--mono);letter-spacing:0}
 @media(max-width:760px){.hero-name{font-size:22px}.hero-summary{font-size:13px}.hero-interests{margin-top:13px}}
+
+/* Homepage primary CTA: off-white surface, electric vermillion label. */
+.hero .hero-cta-primary,
+.hero .hero-cta-primary:hover,
+.hero .hero-cta-primary:focus-visible{
+  background:#f7f4ec!important;
+  color:#e83e20!important;
+  border-color:#e83e20!important;
+  -webkit-text-fill-color:#e83e20!important;
+}
+.hero .hero-cta-primary:hover{border-color:#ff4a2a!important}
+.hero .hero-cta-primary:focus-visible{outline:2px solid #ff4a2a;outline-offset:3px}

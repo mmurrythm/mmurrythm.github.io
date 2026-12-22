@@ -54,3 +54,71 @@ main{padding-bottom:14px}
 .footer{padding-block:12px 16px;border-color:#aeb8b1;color:#45544a}
 @media(max-width:760px){.projects{grid-template-columns:1fr}.card,.small-card{min-height:126px}.intro{padding-block:28px 18px}.intro h1{font-size:clamp(36px,10vw,50px)}.rule{margin-inline:-18px}.container{width:calc(100% - 36px)}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* Project shelf thumbnails: framed image panels matching the supplied reference. */
+.projects .card.seibishi-card,.projects .card.schrodinger-card,
+.projects .card.botanical-card,.projects .card.maxwell-card,
+.projects .card.graph-universe-card{
+  grid-template-columns:minmax(0,1fr);
+  padding:12px 31% 12px 12px;
+  min-height:124px;
+  background:#fff!important;
+  overflow:hidden;
+}
+.projects .card.seibishi-card:after,.projects .card.schrodinger-card:after,
+.projects .card.botanical-card:after,.projects .card.maxwell-card:after,
+.projects .card.graph-universe-card:after{
+  content:"";display:block!important;position:absolute;z-index:0;
+  right:10px;top:10px;bottom:10px;width:27%;
+  border:1px solid #89968c;border-radius:5px;background-color:#f4f6f4;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+}
+.projects .card.seibishi-card:after{background-image:url("https://raw.githubusercontent.com/mmurrythm/seibishi/main/screenshots/gameplay.png")}
+.projects .card.schrodinger-card:after{background-image:url("assests/schrodinger-wavefunction/schrodinger-wavefunction.png")}
+.projects .card.botanical-card:after{background-image:url("assests/botanical-resonance-bg.svg")}
+.projects .card.maxwell-card:after{background-image:url("assests/maxwell-field/maxwell-field-bg.png")}
+.projects .card.graph-universe-card:after{background-image:url("assests/graph-universe-bg.svg")}
+.projects .card .meta,.projects .card h3,.projects .card p,
+.projects .card .tags,.projects .card .project-actions,.projects .card>.action{
+  position:relative;z-index:1;grid-column:1;max-width:100%;
+}
+.projects .card h3{font-family:"Arial Narrow",Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:0}
+.projects .card .meta,.projects .card .action,.projects .card .tag{font-family:var(--mono)}
+.projects .card .action{white-space:normal}
+@media(max-width:760px){
+ .projects .card.seibishi-card,.projects .card.schrodinger-card,
+ .projects .card.botanical-card,.projects .card.maxwell-card,
+ .projects .card.graph-universe-card{padding-right:34%;min-height:130px}
+ .projects .card.seibishi-card:after,.projects .card.schrodinger-card:after,
+ .projects .card.botanical-card:after,.projects .card.maxwell-card:after,
+ .projects .card.graph-universe-card:after{width:29%}
+}
+
+
+/* Keep project artwork visible as real image elements, independent of CSS backgrounds. */
+.projects .card.seibishi-card,.projects .card.schrodinger-card,
+.projects .card.botanical-card,.projects .card.maxwell-card,
+.projects .card.graph-universe-card{padding-right:31%!important}
+.projects .card.seibishi-card:after,.projects .card.schrodinger-card:after,
+.projects .card.botanical-card:after,.projects .card.maxwell-card:after,
+.projects .card.graph-universe-card:after{display:none!important}
+.projects .card .project-card-image{
+ position:absolute;z-index:0;right:10px;top:10px;bottom:10px;
+ width:27%;height:calc(100% - 20px);object-fit:contain;
+ border:1px solid #89968c;border-radius:5px;background:#f4f6f4;
+}
+.projects .card .meta,.projects .card h3,.projects .card p,
+.projects .card .tags,.projects .card .project-actions,.projects .card>.action{z-index:1}
+@media(max-width:760px){.projects .card .project-card-image{width:29%}}
+
+/* Project evidence: readable role, implementation stack, status and source. */
+.projects .card .project-evidence{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;padding-top:8px;border-top:1px solid #d5dbd6}
+.projects .card .project-evidence p{margin:0!important;color:#26382d!important;font:12px/1.55 Arial,sans-serif!important}
+.projects .card .project-evidence strong{color:#10251b;font-weight:700}
+.projects .card .project-source{grid-column:1/-1;margin:7px 0 0!important}
+.projects .card .project-source a{display:inline-flex;align-items:center;min-height:40px;color:#a92310!important;font:700 12px/1.4 Arial,sans-serif!important;text-decoration:underline;text-underline-offset:3px}
+.projects .card .meta{font-size:11px!important;color:#8b2616!important}
+.projects .card .tag{font-size:10px!important;padding:4px 7px!important;color:#26382d!important;border-color:#b9c4bc!important}
+.projects .card .action{min-height:40px;font-size:11px!important;color:#a92310!important}
+.projects .card p:not(.meta){font-size:13px!important;line-height:1.6!important;color:#26382d!important}
+@media(max-width:700px){.projects .card .project-evidence{display:grid;grid-template-columns:1fr;gap:3px}.projects .card .project-evidence p{font-size:12px!important}}

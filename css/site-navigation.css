@@ -217,3 +217,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 @media(max-width:760px){
  .site-header .nav-links a[aria-current=page]::after,.header.site-unified .links a[aria-current=page]::after{display:block!important;}
 }
+
+/* Shared homepage copyright-only footer. */
+.site-footer{display:flex;justify-content:space-between;gap:20px;padding-block:14px;border-top:1px solid #aeb8b1;color:#45544a;font:9px var(--mono,"Liberation Mono",monospace);letter-spacing:.09em;}

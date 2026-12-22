@@ -13,7 +13,6 @@
   "projects.html": {
     "mode": "highlight-build",
     "line1": "Built, tested,",
-    "line2": "still becoming.",
-    "statusTags": ["[v0.4-alpha]", "[iterating...]", "[open log]"]
+    "line2": "still becoming."", "[iterating...]", "[open log]"]
   }
 }

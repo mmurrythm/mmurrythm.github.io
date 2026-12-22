@@ -380,3 +380,27 @@ body main :is(.intro,.hero) h1 :is(.gradient,.gradient-text,.typing-cursor) {
 @media (prefers-reduced-motion:reduce) {
   .typing-cursor { display:none!important; animation:none!important; }
 }
+
+
+/* Accessibility improvements: keyboard access and minimum touch targets. */
+.skip-link{
+  position:fixed!important;z-index:1000!important;top:10px!important;left:10px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:44px!important;padding:10px 14px!important;
+  color:#fff!important;background:#a92310!important;border:2px solid #fff!important;
+  transform:translateY(-160%)!important;
+}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0)!important;outline:3px solid #0a110e!important;outline-offset:3px!important}
+.site-header .nav-links a,.header.site-unified .links a{
+  min-height:44px!important;display:inline-flex!important;align-items:center!important;
+}
+.site-header .menu-button,.header.site-unified .menu{
+  min-width:44px!important;min-height:44px!important;align-items:center!important;justify-content:center!important;
+}
+.site-header a:focus-visible,.site-header button:focus-visible,.site-footer a:focus-visible,
+main a:focus-visible,main button:focus-visible,main input:focus-visible,main select:focus-visible,main textarea:focus-visible{
+  outline:3px solid #c92e16!important;outline-offset:3px!important;
+}
+@media(max-width:760px){
+  .site-header .nav-links a,.header.site-unified .links a{min-height:48px!important}
+}

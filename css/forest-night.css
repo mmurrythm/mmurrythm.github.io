@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap");
 /* Forest Night & Electric Vermilion — editorial tech */
 :root,:root[data-theme=dark]{
@@ -88,7 +87,7 @@ h2,h3 { font-weight:700; }
  --line:rgba(10,17,14,.18); --ln:rgba(10,17,14,.18);
  --cyan:#C72F16; --accent:#C72F16; --ac:#C72F16; --accent-ink:#FFFFFF;
  --violet:#C72F16; --pink:#C72F16; --gold:#C72F16; --gold-bright:#C72F16; --blue:#C72F16;
- --font-display:"UnifrakturMaguntia", Georgia, serif;
+ --font-display:"Arial Narrow",Arial,sans-serif;
  --font-mono:"JetBrains Mono",ui-monospace,monospace;
  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  --serif:Georgia,serif;
@@ -241,3 +240,9 @@ body :is(button:disabled,[role="button"][aria-disabled="true"],input:disabled,se
   opacity:1;
   cursor:not-allowed;
 }
+
+
+/* Typography reset: Arial throughout; animated/display text uses Arial Narrow. */
+:root { --font-display:"Arial Narrow",Arial,sans-serif; --font-mono:Arial,sans-serif; --sans:Arial,sans-serif; --serif:Arial,sans-serif; --mono:Arial,sans-serif; }
+html,body,body * { font-family:Arial,sans-serif !important; }
+body :is(h1,h2,h3,h4,.hero-title,.animated-text,.text-animation,.text-animate,[class*="text-reveal"],[class*="title-reveal"],[class*="headline"],.intro h1,.hero h1,.brand-name) { font-family:"Arial Narrow",Arial,sans-serif !important; }

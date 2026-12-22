@@ -70,7 +70,11 @@ html[data-palette],html[data-palette] body{background:var(--palette-bg)!importan
 html[data-palette] body *:not(img):not(video):not(canvas):not(iframe):not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon):not(use){
   color:var(--palette-ink)!important;
   border-color:var(--palette-line)!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
 }
+html[data-palette] body *::before,html[data-palette] body *::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important}
 html[data-palette] body :is(main,header,footer,nav,section,article,aside,div,form,fieldset,pre,code,blockquote,table,thead,tbody,tr,td,th){
   background-color:transparent;
 }

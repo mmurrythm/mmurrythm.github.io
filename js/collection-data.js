@@ -12,7 +12,7 @@ window.PortfolioCollections = {
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">10 LEVELS</span><span class=\"tag\">ENEMY AI</span><span class=\"tag\">SAVE / LOAD</span></div>",
       "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/seibishi.html\">OPEN THE GAME <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/seibishi\" target=\"_blank\" rel=\"noopener noreferrer\">SOURCE REPOSITORY <span aria-hidden=\"true\">↗</span></a></div>",
-      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Game design &amp; implementation</p><p><strong>Stack</strong> C · raylib</p><p><strong>Status</strong> Playable game · 10 levels</p></div>"
+      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Game design &amp; implementation</p><p><strong>Stack</strong> C · raylib</p></div>"
     },
     {
       "open": "<article class=\"card schrodinger-card\">",
@@ -25,7 +25,7 @@ window.PortfolioCollections = {
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">WAVE FUNCTIONS</span><span class=\"tag\">EIGENSTATES</span><span class=\"tag\">INTERACTIVE</span></div>",
       "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/schrodinger.html\">OPEN THE LAB <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/schrodinger.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
-      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive numerical-lab design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Three.js</p><p><strong>Status</strong> Live interactive lab</p></div>"
+      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive numerical-lab design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Three.js</p></div>"
     },
     {
       "open": "<article class=\"card botanical-card\">",
@@ -38,7 +38,7 @@ window.PortfolioCollections = {
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">SPRING PHYSICS</span><span class=\"tag\">GENERATIVE BOTANY</span><span class=\"tag\">INTERACTIVE</span></div>",
       "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/botanical-resonance.html\">EXPLORE THE FLOWER <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/botanical-resonance.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
-      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Generative-visual design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Canvas 2D</p><p><strong>Status</strong> Live interactive experiment</p></div>"
+      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Generative-visual design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Canvas 2D</p></div>"
     },
     {
       "open": "<article class=\"card maxwell-card\">",
@@ -51,7 +51,7 @@ window.PortfolioCollections = {
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">MAXWELL’S EQUATIONS</span><span class=\"tag\">3D FIELD LINES</span><span class=\"tag\">LIVE READOUTS</span></div>",
       "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/maxwell-field-lab.html\">OPEN THE FIELD LAB <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/maxwell-field/\">READ FIELD NOTES <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/maxwell-field-lab.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
-      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive simulation design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Three.js</p><p><strong>Status</strong> Live 3D field lab</p></div>"
+      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive simulation design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Three.js</p></div>"
     },
     {
       "open": "<article class=\"card graph-universe-card\">",
@@ -64,7 +64,7 @@ window.PortfolioCollections = {
       ],
       "tags": "<div class=\"tags\"><span class=\"tag\">3D INTERACTION</span><span class=\"tag\">GRAPH THEORY</span><span class=\"tag\">BUILD YOUR OWN</span></div>",
       "actions": "<div class=\"project-actions\"><a class=\"action\" href=\"projects/graph-universe.html\">OPEN THE PLAYGROUND <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"blogs/graph-universe.html\">READ BEGINNER NOTES <span aria-hidden=\"true\">↗</span></a><a class=\"action\" href=\"https://github.com/mmurrythm/mmurrythm.github.io/blob/main/projects/graph-universe.html\" target=\"_blank\" rel=\"noopener noreferrer\">VIEW SOURCE CODE <span aria-hidden=\"true\">↗</span></a></div>",
-      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive graph-playground design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Canvas 2D</p><p><strong>Status</strong> Live interactive playground</p></div>"
+      "footer": "<div class=\"project-evidence\"><p><strong>Role</strong> Interactive graph-playground design &amp; implementation</p><p><strong>Stack</strong> HTML · CSS · JavaScript · Canvas 2D</p></div>"
     }
   ],
   "blogs": [

@@ -11,7 +11,7 @@
 .site-header .nav-links a{position:relative!important;display:inline-flex!important;align-items:center!important;height:100%!important;margin:0!important;padding:0!important;color:#0A110E!important;background:transparent!important;border:0!important;font:700 14px/1.2 "Arial Narrow",Arial,sans-serif!important;letter-spacing:.025em!important;text-decoration:none!important;white-space:nowrap!important}
 .site-header .nav-links a:hover,.site-header .nav-links a[aria-current="page"]{color:#C92E16!important}
 .site-header .nav-links a[aria-current="page"]::after{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:19px!important;display:block!important;height:2px!important;margin:0!important;background:#FF4A2A!important}
-.site-header .psychedelic-portal-link{position:static!important;display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:290px!important;height:37px!important;min-height:37px!important;margin:0!important;padding:0 16px!important;color:#fff!important;background:#FF4A2A!important;border:0!important;border-radius:6px!important;box-shadow:none!important;filter:none!important;transform:none!important;animation:none!important;font:700 12px/1 "Arial Narrow",Arial,sans-serif!important;letter-spacing:.055em!important;text-decoration:none!important;white-space:nowrap!important}
+.site-header .psychedelic-portal-link{position:static!important;display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:205px!important;height:37px!important;min-height:37px!important;margin:0!important;padding:0 16px!important;color:#fff!important;background:#FF4A2A!important;border:0!important;border-radius:6px!important;box-shadow:none!important;filter:none!important;transform:none!important;animation:none!important;font:700 12px/1 "Arial Narrow",Arial,sans-serif!important;letter-spacing:.055em!important;text-decoration:none!important;white-space:nowrap!important}
 .site-header .psychedelic-portal-link span{display:inline!important;color:#fff!important;font:inherit!important;letter-spacing:inherit!important}
 .site-header .psychedelic-portal-link span[aria-hidden]{display:none!important}
 .site-header .psychedelic-portal-link::before,.site-header .psychedelic-portal-link::after{display:none!important;content:none!important}
@@ -40,3 +40,7 @@
   }
   .site-header .brand-name { font-size:18px!important; }
 }
+
+/* Reserve injected shell geometry to prevent late-header layout shifts. */
+[data-site-header]{min-height:76px}
+@media(max-width:760px){[data-site-header]{min-height:60px}}

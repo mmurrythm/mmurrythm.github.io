@@ -122,3 +122,7 @@ body main.container > .intro h1 .academic-intro-first{
 @media(prefers-reduced-motion:reduce){
   body main.container > .intro h1 .academic-intro-first{animation:none!important}
 }
+
+/* BUET highlight: dark text on vermillion meets normal-text contrast. */
+.record-unit.buet .record-card :is(h3,.record-rank,.record-detail strong){color:#0a110e!important;-webkit-text-fill-color:#0a110e!important}
+.record-unit.buet .record-card :is(.record-type,.record-subtitle,.record-rank small,.record-detail p,.record-detail a){color:#0a110e!important;-webkit-text-fill-color:#0a110e!important}

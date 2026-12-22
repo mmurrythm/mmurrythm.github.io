@@ -3,7 +3,7 @@ window.PortfolioCollections = {
   "projects": [
     {
       "open": "<article class=\"card seibishi-card\">",
-      "image": "",
+      "image": "<img class=\"project-card-image\" src=\"https://raw.githubusercontent.com/mmurrythm/seibishi/main/screenshots/gameplay.png\" alt=\"SEIBISHI maze-survival gameplay screenshot\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
       "meta": "<div class=\"meta\">C + RAYLIB</div>",
       "head": "",
       "heading": "<h3>SEIBISHI</h3>",
@@ -16,7 +16,7 @@ window.PortfolioCollections = {
     },
     {
       "open": "<article class=\"card schrodinger-card\">",
-      "image": "",
+      "image": "<img class=\"project-card-image\" src=\"/assests/schrodinger-wavefunction/schrodinger-wavefunction.png\" alt=\"Schrödinger wavefunction visualization\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
       "meta": "<div class=\"meta\">QUANTUM MECHANICS LAB</div>",
       "head": "",
       "heading": "<h3>Schrödinger Equation Lab</h3>",
@@ -29,7 +29,7 @@ window.PortfolioCollections = {
     },
     {
       "open": "<article class=\"card botanical-card\">",
-      "image": "",
+      "image": "<img class=\"project-card-image\" src=\"/assests/botanical-resonance-bg.svg\" alt=\"Botanical Resonance generative flower illustration\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
       "meta": "<div class=\"meta\">BOTANICAL PHYSICS</div>",
       "head": "",
       "heading": "<h3>Botanical Resonance</h3>",
@@ -42,7 +42,7 @@ window.PortfolioCollections = {
     },
     {
       "open": "<article class=\"card maxwell-card\">",
-      "image": "",
+      "image": "<img class=\"project-card-image\" src=\"/assests/maxwell-field/maxwell-field-bg.png\" alt=\"Maxwell electromagnetic field visualization\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
       "meta": "<div class=\"meta\">ELECTROMAGNETISM LAB</div>",
       "head": "",
       "heading": "<h3>Maxwell Field Lab</h3>",
@@ -55,7 +55,7 @@ window.PortfolioCollections = {
     },
     {
       "open": "<article class=\"card graph-universe-card\">",
-      "image": "",
+      "image": "<img class=\"project-card-image\" src=\"/assests/graph-universe-bg.svg\" alt=\"Graph Universe 3D network visualization\" loading=\"lazy\" decoding=\"async\" width=\"1200\" height=\"700\">",
       "meta": "<div class=\"meta\">GRAPH THEORY LAB</div>",
       "head": "",
       "heading": "<h3>Graph Universe</h3>",

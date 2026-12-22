@@ -187,3 +187,81 @@ body main.container > .intro p{
 .hero-ink-path{fill:none;stroke:rgba(13,18,15,1);stroke-width:11.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:860 623;stroke-dashoffset:1483;animation:nonstopInkLoop 4s linear infinite}
 @keyframes nonstopInkLoop{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.hero-ink-path{animation:none;stroke-dasharray:860 623;stroke-dashoffset:0}}
+
+
+/* Keep the canonical entrance reveal, then layer each page's own editorial motion. */
+body main.container > .intro h1.hero-text-uniform .hero-line-1,
+body main.container > .intro h1.hero-text-uniform .hero-line-2{
+  display:inline-block;
+  position:relative;
+  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) both!important;
+}
+body main.container > .intro h1.hero-text-uniform .hero-line-2{animation-delay:.12s!important}
+
+/* BLOGS — a pen-like ink sweep writes the second line, with a quiet cursor. */
+.mode-draft-to-ink .hero-write-line{
+  background:linear-gradient(90deg,#ff7b54 0%,#ff9878 52%,#ffb299 100%)!important;
+  background-size:220% 100%!important;
+  background-position:100% 0!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  clip-path:inset(0 100% 0 0);
+  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) .12s both,ink-write 1.55s cubic-bezier(.65,0,.25,1) .35s forwards!important;
+}
+.mode-draft-to-ink .hero-write-line::after{
+  content:"";
+  position:absolute;
+  top:.12em;right:0;width:.075em;height:.72em;
+  background:#ff7654;
+  opacity:0;
+  animation:ink-cursor 1.55s steps(1,end) .35s both;
+}
+@keyframes ink-write{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes ink-cursor{0%,95%{opacity:1}100%{opacity:0}}
+
+/* ACADEMICS — a focused light travels along the path, then leaves a fine underline. */
+.mode-spotlight-path .hero-spotlight-line{
+  background:linear-gradient(100deg,currentColor 0%,currentColor 38%,#ff7654 49%,#ffd0ba 52%,currentColor 65%,currentColor 100%)!important;
+  background-size:260% 100%!important;
+  background-position:100% 0!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) .12s both,path-spotlight 1.8s cubic-bezier(.2,.7,.2,1) .25s both!important;
+}
+.mode-spotlight-path .hero-spotlight-line::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:-.09em;height:2px;
+  background:linear-gradient(90deg,transparent,#ff7654 12%,#ffad83 50%,#ff7654 88%,transparent);
+  transform:scaleX(0);transform-origin:left;
+  animation:path-underline .9s cubic-bezier(.2,.7,.2,1) 1.25s forwards;
+}
+@keyframes path-spotlight{0%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes path-underline{to{transform:scaleX(1)}}
+
+/* PROJECTS — a restrained vermillion marker passes under the second line. */
+.mode-highlight-build .hero-marker-line{
+  isolation:isolate;
+  padding:.025em .12em .075em!important;
+  margin-left:-.12em;
+  color:var(--palette-bg,#F4F1E9)!important;
+  -webkit-text-fill-color:var(--palette-bg,#F4F1E9)!important;
+  background:linear-gradient(105deg,#ff4a2a 0%,#ffad83 48%,#ff4a2a 100%)!important;
+  background-size:0% 100%!important;
+  background-repeat:no-repeat!important;
+  animation:site-text-rise .72s cubic-bezier(.2,.7,.2,1) .12s both,marker-build .9s cubic-bezier(.2,.7,.2,1) .3s forwards!important;
+}
+@keyframes marker-build{to{background-size:100% 100%}}
+
+@media(prefers-reduced-motion:reduce){
+  body main.container > .intro h1.hero-text-uniform .hero-line-1,
+  body main.container > .intro h1.hero-text-uniform .hero-line-2,
+  .mode-draft-to-ink .hero-write-line,
+  .mode-spotlight-path .hero-spotlight-line,
+  .mode-highlight-build .hero-marker-line,
+  .mode-draft-to-ink .hero-write-line::after,
+  .mode-spotlight-path .hero-spotlight-line::after{animation:none!important;clip-path:none!important;transform:none!important}
+}

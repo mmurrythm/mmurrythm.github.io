@@ -19,6 +19,16 @@
     line2.classList.add('hero-line-2');
     line2.setAttribute('data-hero-line', '2');
 
+    if (item.mode === 'highlight-build') {
+      const firstText = [...heading.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      if (firstText) {
+        const firstLine = document.createElement('span');
+        firstLine.className = 'hero-line-1';
+        firstLine.textContent = firstText.textContent.trim();
+        heading.replaceChild(firstLine, firstText);
+      }
+    }
+
     if (item.mode === 'draft-to-ink') {
       const caret = document.createElement('span');
       caret.className = 'hero-caret';

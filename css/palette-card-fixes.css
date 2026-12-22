@@ -28,3 +28,16 @@ html[data-palette] body :is(.projects .card .tag){background-color:var(--palette
 html[data-palette] body :is(.article-feature .feature-art){background-color:var(--palette-panel)!important}
 html[data-palette] body :is(.article-feature .eyebrow,.static-card .preview-tags,.article-preview .preview-tags,.projects .card .meta){color:var(--electric-vermillion)!important}
 html[data-palette] body :is(.article-feature:before,.static-card:before){background:var(--electric-vermillion)!important}
+
+
+/* Status badges and stack/status overlays are intentionally not part of project cards. */
+.projects .stack-status,
+.projects .project-status,
+.projects .status,
+.projects [data-status],
+.projects [class*="stack-status"],
+.projects [class*="project-status"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

@@ -69,3 +69,19 @@ a:focus-visible,button:focus-visible{outline-color:var(--academic-primary)!impor
 
 /* External official SVG marks use the same compact footprint as the former inline icons. */
 .skills-list .skill-item img{display:block;width:24px!important;height:24px!important;flex:0 0 24px!important;object-fit:contain}
+
+/* Current BUET record: vermillion surface with off-white primary and forest-night secondary. */
+.record-unit.buet .record-card{
+  background:#FF4A2A!important;color:#F4F1E9!important;
+  border:1px solid #0A110E!important;box-shadow:none!important;
+}
+.record-unit.buet .record-card :is(h3,.record-rank,.record-detail strong){
+  color:#F4F1E9!important;-webkit-text-fill-color:#F4F1E9!important;
+}
+.record-unit.buet .record-card :is(.record-type,.record-subtitle,.record-rank small,.record-detail p,.record-detail a,.record-card summary:after){
+  color:#0A110E!important;-webkit-text-fill-color:#0A110E!important;
+}
+.record-unit.buet .record-type{border-color:#0A110E!important}
+.record-unit.buet .record-detail{border-color:rgba(10,17,14,.45)!important}
+.record-unit.buet .record-detail a:hover{text-decoration:underline!important}
+.record-unit.buet .record-card summary:focus-visible{outline:2px solid #0A110E!important}

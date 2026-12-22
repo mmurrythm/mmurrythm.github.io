@@ -48,6 +48,94 @@ jobs:
           include = "#include <emscripten.h>\n"
           if include not in code:
               code = include + code
+
+          # Bridge browser mouse/touch PointerEvents into raylib button hit tests.
+          bridge = r'''
+          EM_JS(int, WebPointerHit, (float x, float y, float w, float h), {
+              const p = window.__seibishiPointer;
+              if (!p || !p.pressed || Date.now() - p.time > 500) return 0;
+              const c = Module.canvas;
+              if (!c) return 0;
+              const r = c.getBoundingClientRect();
+              const px = (p.x - r.left) * (c.width / r.width);
+              const py = (p.y - r.top) * (c.height / r.height);
+              if (px < x || px > x + w || py < y || py > y + h) return 0;
+              p.pressed = false;
+              return 1;
+          });
+          EM_JS(int, WebPointerIsDown, (), {
+              return !!(window.__seibishiPointer && window.__seibishiPointer.down);
+          });
+          EM_JS(float, WebPointerX, (), {
+              const p = window.__seibishiPointer, c = Module.canvas;
+              if (!p || !c) return 0;
+              const r = c.getBoundingClientRect();
+              return (p.x - r.left) * (c.width / r.width);
+          });
+          EM_JS(float, WebPointerY, (), {
+              const p = window.__seibishiPointer, c = Module.canvas;
+              if (!p || !c) return 0;
+              const r = c.getBoundingClientRect();
+              return (p.y - r.top) * (c.height / r.height);
+          });
+          static void InstallWebPointerBridge(void) {
+              EM_ASM({
+                  const c = Module.canvas;
+                  if (!c || c.dataset.pointerBridge) return;
+                  c.dataset.pointerBridge = '1';
+                  c.style.touchAction = 'none';
+                  window.__seibishiPointer = { x: 0, y: 0, down: false, pressed: false, time: 0 };
+                  const update = e => {
+                      const p = window.__seibishiPointer;
+                      p.x = e.clientX; p.y = e.clientY; p.time = Date.now();
+                  };
+                  c.addEventListener('pointerdown', e => {
+                      update(e);
+                      window.__seibishiPointer.down = true;
+                      window.__seibishiPointer.pressed = true;
+                      if (c.setPointerCapture) c.setPointerCapture(e.pointerId);
+                      e.preventDefault();
+                  }, { passive: false });
+                  c.addEventListener('pointermove', e => { update(e); }, { passive: true });
+                  const release = e => {
+                      update(e);
+                      window.__seibishiPointer.down = false;
+                      e.preventDefault();
+                  };
+                  c.addEventListener('pointerup', release, { passive: false });
+                  c.addEventListener('pointercancel', release, { passive: false });
+                  c.addEventListener('contextmenu', e => e.preventDefault());
+              });
+          }
+          static int webMouseClicked(Rectangle button) {
+              int pointerHit = WebPointerHit(button.x, button.y, button.width, button.height);
+              return pointerHit || (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+                                    CheckCollisionPointRec(GetMousePosition(), button));
+          }
+          '''
+          if "WebPointerHit" not in code:
+              code = code.replace('#include <string.h>', '#include <string.h>\n' + bridge, 1)
+          code = code.replace(
+              'return IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(GetMousePosition(), button);',
+              'return webMouseClicked(button);'
+          )
+          code = code.replace(
+              'if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT))',
+              'if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || WebPointerIsDown())'
+          )
+          code = code.replace(
+              'if (mouseOver && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || IsKeyPressed(KEY_ENTER))',
+              'if ((mouseOver && webMouseClicked(menuButton)) || IsKeyPressed(KEY_ENTER))'
+          )
+          code = code.replace(
+              'if ((mouseOver && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) || IsKeyPressed(KEY_ENTER))',
+              'if ((mouseOver && webMouseClicked(menuButton)) || IsKeyPressed(KEY_ENTER))'
+          )
+          init = 'InitWindow(screenwidth, screenheight, "SEIBISHI");'
+          if init not in code:
+              raise SystemExit("Could not locate InitWindow for pointer bridge installation.")
+          code = code.replace(init, init + '\n    InstallWebPointerBridge();', 1)
+
           needle = "while (!WindowShouldClose() &&(exitRequested==0))"
           if code.count(needle) != 1:
               raise SystemExit("Could not identify the SEIBISHI game loop; refusing an unsafe patch.")

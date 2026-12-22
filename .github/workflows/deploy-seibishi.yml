@@ -1,0 +1,90 @@
+name: Deploy portfolio with SEIBISHI WebAssembly
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out portfolio
+        uses: actions/checkout@v4
+
+      - name: Check out SEIBISHI source
+        uses: actions/checkout@v4
+        with:
+          repository: mmurrythm/seibishi
+          ref: main
+          path: .build/seibishi
+
+      - name: Set up Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '3.1.64'
+
+      - name: Build raylib for WebAssembly
+        run: |
+          git clone --depth 1 --branch 5.5 https://github.com/raysan5/raylib.git .build/raylib
+          emmake make -C .build/raylib/src PLATFORM=PLATFORM_WEB RAYLIB_LIBTYPE=STATIC
+
+      - name: Adapt the native game loop for browsers
+        working-directory: .build/seibishi
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path("seibishi.c")
+          code = source.read_text()
+          include = "#include <emscripten.h>\\n"
+          if include not in code:
+              code = include + code
+          needle = "while (!WindowShouldClose() &&(exitRequested==0))"
+          if code.count(needle) != 1:
+              raise SystemExit("Could not identify the SEIBISHI game loop; refusing an unsafe patch.")
+          line_end = code.index("\\n", code.index(needle))
+          brace_end = code.index("{", line_end)
+          insert_at = brace_end + 1
+          if "emscripten_sleep(0);" not in code:
+              code = code[:insert_at] + "\\n        emscripten_sleep(0);" + code[insert_at:]
+          source.write_text(code)
+          PY
+
+      - name: Compile SEIBISHI
+        run: |
+          mkdir -p projects/seibishi/seibishi-web
+          emcc .build/seibishi/seibishi.c \\
+            -I.build/raylib/src .build/raylib/src/libraylib.a \\
+            -DPLATFORM_WEB -s USE_GLFW=3 -s ASYNCIFY=1 \\
+            -s ALLOW_MEMORY_GROWTH=1 -s FORCE_FILESYSTEM=1 \\
+            -s ASSERTIONS=1 -s EXIT_RUNTIME=1 \\
+            --preload-file .build/seibishi/assets@/assets \\
+            -O2 -o projects/seibishi/seibishi-web/index.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload complete website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v4

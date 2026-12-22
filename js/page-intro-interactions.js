@@ -47,6 +47,31 @@
         path.classList.add('hero-ink-path');
         path.setAttribute('pathLength', '1483');
         path.setAttribute('d', 'M -35,108 C 10,45 38,148 72,118 C 106,88 122,22 158,64 C 188,98 212,136 244,72 C 272,14 318,22 332,78 C 346,136 392,142 428,84 C 454,42 478,12 512,56 C 548,102 582,144 632,102 C 674,66 688,18 726,64 C 758,104 786,144 824,84 C 854,36 888,28 914,82 C 938,132 978,138 1025,92 C 1052,66 1055,112 1030,118');
+        if (layer === 'hero-pen-over') {
+          const mask = document.createElementNS('http://www.w3.org/2000/svg', 'mask');
+          mask.setAttribute('id', 'hero-ink-over-mask');
+          mask.setAttribute('maskUnits', 'userSpaceOnUse');
+          mask.setAttribute('x', '0');
+          mask.setAttribute('y', '0');
+          mask.setAttribute('width', '1000');
+          mask.setAttribute('height', '170');
+          const base = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          base.setAttribute('width', '1000');
+          base.setAttribute('height', '170');
+          base.setAttribute('fill', 'white');
+          mask.append(base);
+          [[95,35],[275,35],[455,35],[650,35],[835,35]].forEach(([x,w]) => {
+            const gap = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            gap.setAttribute('x', String(x));
+            gap.setAttribute('y', '0');
+            gap.setAttribute('width', String(w));
+            gap.setAttribute('height', '170');
+            gap.setAttribute('fill', 'black');
+            mask.append(gap);
+          });
+          pen.append(mask);
+          path.setAttribute('mask', 'url(#hero-ink-over-mask)');
+        }
         pen.append(path);
         return pen;
       };

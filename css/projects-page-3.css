@@ -96,3 +96,36 @@
  .projects .card h3{font-size:23px}
  .projects .card>p:not(.meta){font-size:13px}
 }
+
+
+/* Prevent project evidence rows from sharing horizontal space or colliding. */
+.projects .card .project-evidence{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:7px!important;
+  min-width:0;
+  width:auto;
+  margin:0 20px!important;
+  padding:12px 0!important;
+  border-top:1px solid #e0e5e1;
+}
+.projects .card .project-evidence p{
+  display:block;
+  min-width:0;
+  max-width:100%;
+  margin:0!important;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  white-space:normal;
+  font:12px/1.55 Arial,sans-serif!important;
+  color:#35473c!important;
+}
+.projects .card .project-evidence strong{
+  display:block;
+  min-width:0;
+  margin:0 0 1px;
+  color:#10251b;
+}
+@media(min-width:761px){
+  .projects .card .project-evidence p{max-width:100%}
+}

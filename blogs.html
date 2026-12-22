@@ -41,6 +41,7 @@
 (()=>{const endpoint='https://api.counterapi.dev/v1/mmurrythm-github-io/total-page-views/up';fetch(endpoint,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Counter unavailable');return r.json()}).then(data=>{const count=document.getElementById('site-visit-count');if(count&&Number.isFinite(Number(data.count)))count.textContent=Number(data.count).toLocaleString()}).catch(()=>{const count=document.getElementById('site-visit-count');if(count)count.textContent='Unavailable'})})();
 </script>
   <script src="/js/components.js" defer></script>
+  <script src="/js/collection-data.js" defer></script>
   <script src="/js/collections.js" defer></script>
   <script src="/js/academic-carousel.js" defer></script>
   <script src="/js/depth-portrait.js" defer></script>

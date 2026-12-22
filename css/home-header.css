@@ -51,71 +51,53 @@ body main#main{padding-top:22px!important}
 
 
 
-/* MMURRYTHM: the only interface palette — Matte White / Forest Green Night / Electric Vermillion. */
-:root {
+
+
+/* Global palette enforcement: no legacy page-level colour may escape these three tokens. */
+:root{
   --matte-white:#F4F1E9;
   --forest-green-night:#0A110E;
   --electric-vermillion:#FF4A2A;
   --palette-bg:var(--matte-white);
   --palette-ink:var(--forest-green-night);
   --palette-accent:var(--electric-vermillion);
-  --palette-line:color-mix(in srgb,var(--palette-ink) 20%,transparent);
+  --palette-line:color-mix(in srgb,var(--palette-ink) 24%,transparent);
   --palette-panel:color-mix(in srgb,var(--palette-bg) 94%,var(--palette-ink));
 }
-html[data-palette="light"] {
-  color-scheme:light;
-  --palette-bg:var(--matte-white);
-  --palette-ink:var(--forest-green-night);
-}
-html[data-palette="dark"] {
-  color-scheme:dark;
-  --palette-bg:var(--forest-green-night);
-  --palette-ink:var(--matte-white);
-}
-html[data-palette] body,
-html[data-palette] body .background-art,
-html[data-palette] body .ambient {
-  background:var(--palette-bg)!important;
-  color:var(--palette-ink)!important;
-}
-html[data-palette] body :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,strong,b,em,blockquote,figcaption,.brand-name,.brand-subtitle,.site-footer,.nav-links a) {
-  color:var(--palette-ink);
-}
-html[data-palette] body :is(a,.gradient-text,.gradient,.eyebrow,.meta,.section-kicker,.project-meta,.pill):not(.psychedelic-portal-link) {
-  color:var(--palette-accent);
-}
-html[data-palette] body :is(button,.button,.btn,input,select,textarea,[role="button"],.card,.preview-card,.academic-strip,.record-card,.skill-item,.profile-widget,.identity-panel,.article,.side,.cta,.callout,.equation,.figure,.interest-list span) {
-  border-color:var(--palette-line);
-}
-html[data-palette] body :is(.card,.preview-card,.academic-strip,.record-card,.skill-item,.profile-widget,.identity-panel,.article,.side,.cta,.callout,.equation,.figure,.interest-list span,#language-switcher,#localized-language-links) {
-  background-color:var(--palette-panel);
-  color:var(--palette-ink);
-}
-html[data-palette] body :is(.site-header,.nav-links,.nav-links.is-open,.site-footer,.footer-theme) {
-  background:var(--palette-bg)!important;
+html[data-palette="light"]{color-scheme:light;--palette-bg:var(--matte-white);--palette-ink:var(--forest-green-night)}
+html[data-palette="dark"]{color-scheme:dark;--palette-bg:var(--forest-green-night);--palette-ink:var(--matte-white)}
+html[data-palette],html[data-palette] body{background:var(--palette-bg)!important;color:var(--palette-ink)!important}
+html[data-palette] body *:not(img):not(video):not(canvas):not(iframe):not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon):not(use){
   color:var(--palette-ink)!important;
   border-color:var(--palette-line)!important;
 }
-html[data-palette] body :is(.site-header .brand-name,.site-header .brand-subtitle,.site-header .nav-links a,.site-header .menu-button) {
-  color:var(--palette-ink)!important;
+html[data-palette] body :is(main,header,footer,nav,section,article,aside,div,form,fieldset,pre,code,blockquote,table,thead,tbody,tr,td,th){
+  background-color:transparent;
 }
-html[data-palette] body .site-header .psychedelic-portal-link,
-html[data-palette] body .primary-link,
-html[data-palette] body .hero-cta-primary,
-html[data-palette] body .action.primary {
-  background:var(--palette-accent)!important;
+html[data-palette] body :is(.card,.preview-card,.academic-strip,.record-card,.skill-item,.profile-widget,.identity-panel,.article,.side,.cta,.callout,.equation,.figure,.interest-list span,.project-card,.blog-card,.post-card,.panel,.widget,.code-panel){
+  background-color:var(--palette-panel)!important;
+}
+html[data-palette] body :is(a,.gradient-text,.gradient,.eyebrow,.meta,.section-kicker,.project-meta,.pill,.tag,.accent,.highlight){
+  color:var(--palette-accent)!important;
+}
+html[data-palette] body :is(a:hover,button:hover,.nav-links a[aria-current="page"]){color:var(--palette-accent)!important}
+html[data-palette] body :is(button,.button,.btn,[role="button"],input[type="submit"],input[type="button"],.primary-link,.hero-cta-primary,.action.primary){
+  background-color:var(--palette-accent)!important;
   color:var(--forest-green-night)!important;
   border-color:var(--palette-accent)!important;
 }
-html[data-palette] body :is(.site-header .nav-links a:hover,.site-header .nav-links a[aria-current="page"],a:hover) {
-  color:var(--palette-accent)!important;
+html[data-palette] body :is(input,select,textarea){background-color:var(--palette-panel)!important;color:var(--palette-ink)!important}
+html[data-palette] body :is(.site-header,.site-footer,.nav-links,.nav-links.is-open,.footer-theme){
+  background:var(--palette-bg)!important;color:var(--palette-ink)!important;border-color:var(--palette-line)!important;
 }
-html[data-palette] body :is(button,input,select,textarea):focus-visible {
-  outline-color:var(--palette-accent)!important;
-}
-html[data-palette] ::selection { background:var(--palette-accent);color:var(--forest-green-night); }
+html[data-palette] body :is(.site-header .brand-name,.site-header .brand-subtitle,.site-header .nav-links a,.site-header .menu-button){color:var(--palette-ink)!important}
+html[data-palette] body :is(.site-header .psychedelic-portal-link,.primary-link,.hero-cta-primary,.action.primary){background:var(--electric-vermillion)!important;color:var(--forest-green-night)!important}
+html[data-palette] body :is(hr, .divider, .rule){border-color:var(--palette-line)!important}
+html[data-palette] body :is(svg [fill]:not([fill="none"]),svg [stroke]:not([stroke="none"])){fill:var(--palette-ink);stroke:var(--palette-ink)}
+html[data-palette] ::selection{background:var(--electric-vermillion);color:var(--forest-green-night)}
+html[data-palette] body :is(button,input,select,textarea,a,[tabindex]):focus-visible{outline-color:var(--electric-vermillion)!important}
 
-/* Draggable two-stop capsule. Vermillion is the fixed third colour. */
+/* Capsule selector: the vermillion thumb is the permanent third palette colour. */
 .site-footer{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
 .footer-theme{display:flex;align-items:center;gap:8px;margin-left:auto;padding:7px 11px;border:1px solid var(--palette-line);border-radius:999px;background:var(--palette-bg);color:var(--palette-ink)}
 .footer-theme-label{font:700 9px/1 Arial,sans-serif;letter-spacing:.12em;color:var(--palette-ink)}

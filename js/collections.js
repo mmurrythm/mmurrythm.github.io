@@ -29,7 +29,8 @@
   const render = () => {
     document.querySelectorAll('[data-collection]').forEach(container => {
       const entries = collections[container.dataset.collection];
-      if (!Array.isArray(entries) || container.dataset.rendered === 'true') return;
+      // Static HTML is the source of truth; retain rendering for dynamically inserted collections.
+      if (container.children.length || !Array.isArray(entries) || container.dataset.rendered === 'true') return;
       const fragment = document.createDocumentFragment();
       entries.forEach(item => {
         if (typeof item === 'string') {

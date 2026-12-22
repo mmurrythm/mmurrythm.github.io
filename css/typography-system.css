@@ -1,0 +1,29 @@
+/* MMURRYTHM typography system: 3 sizes × 3 treatments = 9 combinations. */
+:root{
+  --type-small:clamp(.72rem,.68rem + .12vw,.8rem);
+  --type-medium:clamp(.875rem,.82rem + .18vw,1rem);
+  --type-large:clamp(1.25rem,1.08rem + .65vw,1.65rem);
+  --type-weight-normal:400;
+  --type-weight-bold:700;
+  --type-style-normal:normal;
+  --type-style-italic:italic;
+}
+
+/* Apply one size and one treatment: .type-small.type-italic, etc. */
+.type-small{font-size:var(--type-small)!important}
+.type-medium{font-size:var(--type-medium)!important}
+.type-large{font-size:var(--type-large)!important}
+.type-normal{font-style:var(--type-style-normal)!important;font-weight:var(--type-weight-normal)!important}
+.type-italic{font-style:var(--type-style-italic)!important;font-weight:var(--type-weight-normal)!important}
+.type-bold{font-style:var(--type-style-normal)!important;font-weight:var(--type-weight-bold)!important}
+
+/* Explicit nine-combination aliases for predictable authoring. */
+.type-small.type-normal,.type-small-normal{font-size:var(--type-small)!important;font-style:normal!important;font-weight:400!important}
+.type-small.type-italic,.type-small-italic{font-size:var(--type-small)!important;font-style:italic!important;font-weight:400!important}
+.type-small.type-bold,.type-small-bold{font-size:var(--type-small)!important;font-style:normal!important;font-weight:700!important}
+.type-medium.type-normal,.type-medium-normal{font-size:var(--type-medium)!important;font-style:normal!important;font-weight:400!important}
+.type-medium.type-italic,.type-medium-italic{font-size:var(--type-medium)!important;font-style:italic!important;font-weight:400!important}
+.type-medium.type-bold,.type-medium-bold{font-size:var(--type-medium)!important;font-style:normal!important;font-weight:700!important}
+.type-large.type-normal,.type-large-normal{font-size:var(--type-large)!important;font-style:normal!important;font-weight:400!important}
+.type-large.type-italic,.type-large-italic{font-size:var(--type-large)!important;font-style:italic!important;font-weight:400!important}
+.type-large.type-bold,.type-large-bold{font-size:var(--type-large)!important;font-style:normal!important;font-weight:700!important}

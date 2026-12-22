@@ -32,7 +32,7 @@ main{padding-bottom:75px}.intro{padding-block:clamp(70px,10vw,110px) 42px;max-wi
 <header class="site-header">
     <div class="container navigation">
       <a class="brand" href="https://mmurrythm.github.io/" aria-label="MMURRYTHM home">
-        <img src="assests/logo.png" alt="">
+        <img src="/assests/logo.png" alt="">
         <span class="brand-name">MMURRYTHM<span class="gradient-text">.</span><small class="brand-subtitle">PERSONAL LABORATORY</small></span>
       </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">MENU +</button>
@@ -51,33 +51,33 @@ main{padding-bottom:75px}.intro{padding-block:clamp(70px,10vw,110px) 42px;max-wi
 <section class="intro"><div class="eyebrow"><a href="../../blogs.html">04 / NOTES FROM THE WORKBENCH</a> · ENTRY 004</div><h1>The Schrödinger<br><span class="gradient">Wavefunction</span></h1><p>Quantum mechanics does not usually tell us a particle’s exact position before a measurement. It gives us a state from which we calculate the probabilities of possible outcomes. The wavefunction is the mathematical object at the center of that description.</p></section>
 <article class="article">
 <div class="article-head"><span>QUANTUM NOTES / 004</span><span>PHYSICS · MATHEMATICS · VISUALIZATION</span></div>
-<h2>01 / What is a wavefunction?</h2>
+<h2>What is a wavefunction?</h2>
 <p>A wavefunction, written <strong>ψ (psi)</strong>, represents a quantum state in a chosen description. For a single non-relativistic particle in one dimension, ψ(x,t) is generally a complex-valued function of position and time. Its amplitude and phase carry information used to predict measurement outcomes.</p>
 <div class="equation">ψ = ψ(x,t) &nbsp; and &nbsp; ρ(x,t) = |ψ(x,t)|²</div>
 <p>The quantity <strong>|ψ(x,t)|²</strong> is the probability density for position. For a normalized state, integrating this density over a region gives the probability of finding the particle in that region. The wavefunction itself is not simply a tiny material wave sloshing through space; it is a quantum-state description whose measurable predictions follow from the theory.</p>
 <figure class="shot wide"><img src="../../assests/schrodinger-wavefunction/schrodinger-wavefunction.png" alt="Wavefunction visualization, original project illustration" loading="lazy" decoding="async"><figcaption><span>FIG. 01 / THE WAVEFUNCTION</span><span>Original project asset</span></figcaption></figure>
 <h3>Amplitude is not probability</h3><p>For a complex wavefunction, ψ can contain real and imaginary components. Probability density is the squared magnitude, ψ*ψ, not the signed value of ψ. A negative or complex amplitude can still contribute a non-negative probability density.</p>
 <div class="equation">|ψ|² = ψ*ψ ≥ 0 &nbsp; ; &nbsp; ∫ |ψ(x,t)|² dx = 1</div>
-<h2>02 / Time evolution: the Schrödinger equation</h2>
+<h2>Time evolution: the Schrödinger equation</h2>
 <p>The time-dependent Schrödinger equation specifies how a quantum state evolves when its Hamiltonian—the operator associated with total energy—is known.</p>
 <div class="equation">iℏ ∂ψ/∂t = Ĥψ</div>
 <p>For a particle of mass m moving in a potential V(x,t), the one-dimensional form is</p>
 <div class="equation">iℏ ∂ψ/∂t = [−(ℏ²/2m) ∂²/∂x² + V(x,t)] ψ</div>
 <p>The second spatial derivative describes the kinetic-energy contribution, while the potential term describes the environment. Boundary conditions and the potential shape determine which states are allowed and how they change over time.</p>
 <figure class="shot wide"><img src="../../assests/schrodinger-wavefunction/schrodinger-wavefunction (1).png" alt="Schrödinger equation visualization from the project assets" loading="lazy" decoding="async"><figcaption><span>FIG. 02 / TIME EVOLUTION</span><span>Original project asset</span></figcaption></figure>
-<h2>03 / States, nodes, and interference</h2>
+<h2>States, nodes, and interference</h2>
 <p>Quantum states can combine through <strong>superposition</strong>. If ψ₁ and ψ₂ are possible state amplitudes, a linear combination can be another valid state (subject to normalization and the physical setup). Their amplitudes add first; probabilities are calculated afterward. This is why interference can strengthen the probability in some regions and suppress it in others.</p>
 <div class="gallery">
 <figure class="shot"><img src="../../assests/schrodinger-wavefunction/schrodinger-wavefunction (2).png" alt="Wavefunction state illustration, second project image" loading="lazy" decoding="async"><figcaption><span>FIG. 03 / STATE STRUCTURE</span><span>Original asset</span></figcaption></figure>
 <figure class="shot"><img src="../../assests/schrodinger-wavefunction/schrodinger-wavefunction (3).png" alt="Wavefunction visualization, third project image" loading="lazy" decoding="async"><figcaption><span>FIG. 04 / NODES AND SHAPE</span><span>Original asset</span></figcaption></figure>
 </div>
 <p>A <strong>node</strong> is a location where the wavefunction vanishes. In a stationary state, nodes can reveal important structure about the state. In bound systems, energy quantization arises from the Hamiltonian together with the physical constraints and boundary conditions—not from the drawing of a wave alone.</p>
-<h2>04 / From ψ to a measurement</h2>
+<h2>From ψ to a measurement</h2>
 <p>The Born rule connects the state to the statistics of measurements. In position space, the probability of detecting a particle between a and b is</p>
 <div class="equation">P(a ≤ x ≤ b) = ∫ₐᵇ |ψ(x,t)|² dx</div>
 <p>For a continuous position variable, |ψ|² is a density, so the probability at one exact point is not obtained by reading the curve height as a point probability. Instead, integrate over a finite interval. The wavefunction must also be normalized (or appropriately treated as a generalized state) for predictions to be meaningful.</p>
 <figure class="shot wide"><img src="../../assests/schrodinger-wavefunction/schrodinger-wavefunction (4).png" alt="Probability and wavefunction illustration, fourth numbered project image" loading="lazy" decoding="async"><figcaption><span>FIG. 05 / PROBABILITY INTERPRETATION</span><span>Original project asset</span></figcaption></figure>
-<h2>05 / How to read the visualizations</h2>
+<h2>How to read the visualizations</h2>
 <ul><li><strong>Check the plotted quantity.</strong> A curve labelled ψ may show an amplitude; a curve labelled |ψ|² shows probability density. They are not interchangeable.</li><li><strong>Look for axes and units.</strong> A schematic surface may communicate shape without representing a calibrated physical measurement.</li><li><strong>Distinguish a state from its measurement.</strong> The wavefunction predicts outcome distributions; an individual measurement returns a particular result.</li><li><strong>Keep the model in context.</strong> The equations above describe non-relativistic quantum mechanics. More advanced systems can require different frameworks.</li></ul>
 <div class="callout">The key idea: ψ is the state amplitude; |ψ|² gives position probability density; the Schrödinger equation governs the state’s time evolution.</div>
 <h2>Further exploration</h2><p>This note accompanies the Schrödinger wavefunction project. Return to the project page to explore the implementation and its visual model.</p><a href="../../projects/schrodinger.html" style="display:inline-flex;margin-top:8px;padding:11px 14px;border:1px solid rgba(102,220,255,.35);color:var(--cyan);font:10px var(--mono);letter-spacing:.08em">OPEN SCHRÖDINGER PROJECT ↗</a>

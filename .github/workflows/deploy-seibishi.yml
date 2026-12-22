@@ -84,7 +84,7 @@ jobs:
                   if (!c || c.dataset.pointerBridge) return;
                   c.dataset.pointerBridge = '1';
                   c.style.touchAction = 'none';
-                  window.__seibishiPointer = { x: 0, y: 0, down: false, pressed: false, time: 0 };
+                  window.__seibishiPointer = ({ x: 0, y: 0, down: false, pressed: false, time: 0 });
                   const update = e => {
                       const p = window.__seibishiPointer;
                       p.x = e.clientX; p.y = e.clientY; p.time = Date.now();

@@ -1,0 +1,56 @@
+
+/* Projects page: compact editorial shelf, matching the homepage header. */
+:root{color-scheme:light;--bg:#fff;--panel:#f4f6f4;--text:#0a110e;--muted:#435047;--cyan:#c92e16;--violet:#c92e16;--line:rgba(10,17,14,.22)}
+body{background:#fff;color:#0a110e}
+.ambient{display:none}
+.container{width:min(1020px,calc(100% - 48px))}
+main{padding-bottom:14px}
+.intro{max-width:760px;padding-block:22px 20px}
+.intro h1{margin:12px 0;font:800 clamp(38px,5vw,54px)/.98 system-ui,sans-serif;letter-spacing:-.055em;text-transform:uppercase;color:#10251b}
+.intro .gradient{color:#10251b;background:none;-webkit-text-fill-color:currentColor}
+.intro p{margin:0;color:#35473c;font-size:12px;line-height:1.55}
+.rule{margin:6px calc((min(100vw,100%) - min(1020px,calc(100% - 48px)))/-2) 12px;height:1px;background:#aeb8b1}
+.section-head{margin-bottom:8px;align-items:center}
+.section-head h2{font:700 13px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.section-head span{color:#68756b}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card,.small-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 30%;grid-template-rows:auto auto auto auto;column-gap:12px;align-content:center;align-items:center;min-height:124px;padding:10px;border:1px solid #89968c;border-radius:6px;background:#fff;color:#10251b;box-shadow:none;aspect-ratio:auto;transition:border-color .18s ease}
+.card:before{display:none}
+.card .meta{grid-column:1;grid-row:1;color:#526157;font-size:9px}
+.card h3{grid-column:1;grid-row:2;margin:2px 0 3px;font:800 15px/1.2 system-ui,sans-serif;color:#10251b}
+.card p:not(.meta){grid-column:1;grid-row:3;margin:0;color:#35473c;font-size:10px;line-height:1.4}
+.card .tags{grid-column:1;grid-row:4;gap:5px;margin:4px 0 0}
+.card .tag{padding:2px 5px;border:1px solid #d5dbd6;border-radius:2px;background:#f4f6f4;color:#34453b;font:8px/1.3 var(--mono)}
+.card .action,.card .project-actions{grid-column:1;grid-row:5;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px;padding-top:0}
+.card .action{display:inline-flex;align-items:center;color:#10251b;font:9px/1.4 var(--mono);letter-spacing:.02em}
+.card .action span{display:none}
+.card .action:hover{color:#c92e16}
+.card.seibishi-card,.card.schrodinger-card,.card.botanical-card,.card.maxwell-card,.card.graph-universe-card{background-color:#fff;background-repeat:no-repeat;background-position:right 10px center;background-size:30% 78%;border-color:#89968c}
+.card.seibishi-card{background-image:url("https://raw.githubusercontent.com/mmurrythm/seibishi/main/screenshots/gameplay.png")}
+.card.schrodinger-card{background-image:url("assests/schrodinger-wavefunction/schrodinger-wavefunction.png")}
+.card.botanical-card{background-image:url("assests/botanical-resonance-bg.svg")}
+.card.maxwell-card{background-image:url("assests/maxwell-field/maxwell-field-bg.png")}
+.card.graph-universe-card{background-image:url("assests/graph-universe-bg.svg")}
+.card.seibishi-card:after{display:none}
+.card.seibishi-card h3,.card.seibishi-card p,.card.seibishi-card .meta,.card.seibishi-card .tags,.card.seibishi-card .action,
+.card.schrodinger-card h3,.card.schrodinger-card p,.card.schrodinger-card .meta,.card.schrodinger-card .tags,.card.schrodinger-card .action,
+.card.botanical-card h3,.card.botanical-card p,.card.botanical-card .meta,.card.botanical-card .tags,.card.botanical-card .action,
+.card.maxwell-card h3,.card.maxwell-card p,.card.maxwell-card .meta,.card.maxwell-card .tags,.card.maxwell-card .action,
+.card.graph-universe-card h3,.card.graph-universe-card p,.card.graph-universe-card .meta,.card.graph-universe-card .tags,.card.graph-universe-card .action{text-shadow:none}
+.card.seibishi-card .tag,.card.schrodinger-card .tag,.card.botanical-card .tag,.card.maxwell-card .tag,.card.graph-universe-card .tag{background:#f4f6f4;backdrop-filter:none}
+.card:hover{transform:none;border-color:#10251b}
+.workbench-card{display:grid;grid-template-columns:1fr 30%;min-height:124px;aspect-ratio:auto;background:#fff}
+.workbench-card .paper-rays,.workbench-card .paper-parcel{grid-column:1/-1}
+.workbench-card .paper-parcel{padding:8px;gap:5px}
+.workbench-card .paper-object{width:72px;height:60px}
+.workbench-card .paper-instruction{font-size:8px;color:#526157}
+.workbench-card .paper-progress span{background:#d5dbd6}
+.workbench-card .paper-copy{max-width:100%}
+.workbench-card .paper-copy h3{font-size:15px;color:#10251b}
+.workbench-card .paper-copy p{color:#35473c}
+.workbench-card .paper-copy .action{color:#10251b}
+.note{grid-template-columns:130px 1fr;margin-top:12px;padding:12px 0;border-color:#aeb8b1}
+.note-label{color:#c92e16}.note p{color:#435047;font-size:11px}
+.footer{padding-block:12px 16px;border-color:#aeb8b1;color:#45544a}
+@media(max-width:760px){.projects{grid-template-columns:1fr}.card,.small-card{min-height:126px}.intro{padding-block:28px 18px}.intro h1{font-size:clamp(36px,10vw,50px)}.rule{margin-inline:-18px}.container{width:calc(100% - 36px)}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}

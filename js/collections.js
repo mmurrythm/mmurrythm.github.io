@@ -8,7 +8,7 @@
       el.innerHTML = entries.map(item => {
         if (typeof item === 'string') return item;
         if (item.template) return item.template;
-        if (item.title && item.link) return '<article class="preview-card">' + [item.image, '<p class="project-meta">' + item.meta + '</p>', '<h3>' + item.title + '</h3>', item.link].filter(Boolean).join('\n') + '</article>';
+        if (item.title && item.link) return '<article class="preview-card' + (item.image ? '' : ' preview-card-no-image') + '">' + [item.image, '<p class="project-meta">' + item.meta + '</p>', '<h3>' + item.title + '</h3>', item.link].filter(Boolean).join('\n') + '</article>';
         return [item.open, item.image, item.meta, item.head, item.heading,
           ...(item.paragraphs || []), item.tags, item.actions, item.footer,
           '</article>'].filter(Boolean).join('\n');

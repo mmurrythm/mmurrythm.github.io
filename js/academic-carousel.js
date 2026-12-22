@@ -1,5 +1,4 @@
-
-(()=> {
+function initAcademicCarousel(){
  const stage=document.querySelector('.record-stage');
  const strip=document.querySelector('.record-strip');
  if(!stage||!strip)return;
@@ -49,4 +48,6 @@
  stage.addEventListener('mouseenter',()=>{strip.style.animationPlayState='paused'});
  stage.addEventListener('mouseleave',()=>{if(!stage.contains(document.activeElement))strip.style.animationPlayState='running'});
  window.addEventListener('resize',()=>{if(reduced)centerBuet()});
-})();
+}
+initAcademicCarousel();
+document.addEventListener('portfolio:pagechange',initAcademicCarousel);

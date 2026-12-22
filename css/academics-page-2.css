@@ -47,3 +47,22 @@ main.container{width:min(976px,calc(100% - 40px))!important;padding-bottom:34px!
 }
 @media(max-width:440px){.record-strip{grid-template-columns:1fr!important}.record-card summary{min-height:0!important}}
 @media(prefers-reduced-motion:reduce){.record-strip{animation:none!important}}
+
+/* Academic page palette: vermillion field, matte-white primary, forest-night secondary. */
+:root{color-scheme:light;--academic-bg:#FF4A2A;--academic-primary:#F4F1E9;--academic-secondary:#0A110E;--bg:var(--academic-bg);--panel:var(--academic-primary);--text:var(--academic-primary);--muted:var(--academic-secondary);--cyan:var(--academic-secondary);--violet:var(--academic-secondary);--line:rgba(10,17,14,.42)}
+html,body,body{background:var(--academic-bg)!important;color:var(--academic-primary)!important}
+.ambient{display:none!important}
+main.container{color:var(--academic-primary)!important}
+.intro:before,.intro h1,.intro .gradient,.section-head h2{color:var(--academic-primary)!important;-webkit-text-fill-color:var(--academic-primary)!important}
+.section-head span,.school-year,.school p,.school .institution,.record-subtitle,.record-rank small,.record-detail p,.record-detail strong,.record-note,.skill-item{color:var(--academic-secondary)!important}
+.skill-item,.record-card,.record-unit.buet .record-card,.school,.result,.institution-mark{background:var(--academic-primary)!important;color:var(--academic-secondary)!important;border-color:rgba(10,17,14,.48)!important;box-shadow:none!important}
+.skill-item:hover{background:#fff!important}
+.record-type,.record-rank,.record-unit.buet .record-rank,.record-card h3,.record-detail a,.record-card summary:after,.record-card[open] summary:after,.school a,.result a,.meta,.rank{color:var(--academic-secondary)!important}
+.record-emblem,.record-unit.buet .record-emblem{background:var(--academic-primary)!important;border:1px solid var(--academic-secondary)!important;box-shadow:none!important}
+.record-stage:before{background:linear-gradient(90deg,var(--academic-bg),transparent)!important}
+.record-stage:after{background:linear-gradient(270deg,var(--academic-bg),transparent)!important}
+.record-detail{border-color:rgba(10,17,14,.28)!important}
+.subject-marks td,.subject-marks th{border-color:rgba(10,17,14,.24)!important;color:var(--academic-secondary)!important}
+.footer{color:var(--academic-primary)!important;border-color:rgba(10,17,14,.4)!important}
+a:focus-visible,button:focus-visible{outline-color:var(--academic-primary)!important}
+::selection{background:var(--academic-secondary)!important;color:var(--academic-primary)!important}

@@ -93,3 +93,10 @@ a:focus-visible,button:focus-visible{outline-color:var(--academic-primary)!impor
     -webkit-text-fill-color: var(--academic-secondary, #0A110E) !important;
   }
 }
+
+/* The academic page uses a fixed light palette regardless of OS preference. */
+body main.container > .intro h1 .academic-intro-first {
+  color: #0A110E !important;
+  -webkit-text-fill-color: #0A110E !important;
+  background: none !important;
+}

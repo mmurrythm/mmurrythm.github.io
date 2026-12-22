@@ -21,7 +21,7 @@
 main{padding-bottom:75px}.intro{padding-block:clamp(70px,10vw,115px) 48px;max-width:850px}.eyebrow,.meta{color:var(--cyan);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.intro h1{margin:18px 0;font-size:clamp(48px,8vw,84px);line-height:1.03;letter-spacing:-.065em;font-weight:550}.gradient{color:var(--cyan);background:linear-gradient(105deg,#ffad83,#ff7654 53%,#ffc0a4 80%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}.intro p{max-width:660px;color:var(--muted);font-size:15px;line-height:1.95}.notebook{position:relative;margin-top:22px;padding:clamp(24px,5vw,48px);border:1px solid var(--line);background:linear-gradient(130deg,rgba(12,33,54,.82),rgba(7,14,26,.78));overflow:hidden}.notebook:after{content:"";position:absolute;right:-55px;bottom:-90px;width:230px;height:230px;border:1px solid rgba(255,74,42,.13);border-radius:50%;box-shadow:0 0 0 25px rgba(255,74,42,.025),0 0 0 55px rgba(185,154,255,.025);pointer-events:none}.status{display:inline-flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid var(--line);color:#b8cadb;font:9px var(--mono);letter-spacing:.08em}.dot{width:6px;height:6px;border-radius:50%;background:var(--violet);box-shadow:0 0 10px rgba(185,154,255,.7)}.notebook h2{position:relative;z-index:1;margin:24px 0 10px;font:clamp(28px,4vw,42px) var(--serif);letter-spacing:-.025em}.notebook p{position:relative;z-index:1;max-width:640px;color:var(--muted);font-size:13px;line-height:1.95}.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}.topic{padding:21px;border:1px solid var(--line);background:rgba(8,20,33,.56)}.topic .number{color:var(--violet);font:10px var(--mono)}.topic h3{margin:12px 0 6px;font-size:16px;font-weight:550}.topic p{margin:0;color:var(--muted);font-size:12px;line-height:1.85}.principle{display:grid;grid-template-columns:150px 1fr;gap:24px;margin-top:42px;padding:22px 0;border-top:1px solid var(--line)}.principle strong{color:var(--cyan);font:10px var(--mono);letter-spacing:.1em}.principle p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}.footer{display:flex;justify-content:space-between;gap:20px;padding-block:22px 30px;border-top:1px solid var(--line);color:#6f879d;font:9px var(--mono);letter-spacing:.09em}
 @media(max-width:700px){.container{width:calc(100% - 36px)}.topics{grid-template-columns:1fr}.topic{padding:18px}.principle{grid-template-columns:1fr;gap:8px}.footer{flex-direction:column;gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
-.article-list { display:grid; gap:18px; margin-top:22px; }
+.feed-subscribe{margin:0 0 18px;color:var(--muted);font:10px var(--mono);letter-spacing:.04em}.feed-subscribe a{display:inline-block;margin-right:12px;color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:4px}.article-list { display:grid; gap:18px; margin-top:22px; }
 .article { padding:clamp(22px,4vw,38px); border:1px solid var(--line); background:linear-gradient(145deg,rgba(10,25,41,.88),rgba(5,12,22,.88)); position:relative; overflow:hidden; }
 .article:before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--cyan),var(--violet),transparent 80%); }
 .article-head { display:flex; justify-content:space-between; gap:16px; align-items:center; color:var(--cyan); font:9px var(--mono); letter-spacing:.12em; }
@@ -65,6 +65,7 @@ main{padding-bottom:75px}.intro{padding-block:clamp(70px,10vw,115px) 48px;max-wi
 
   
   <link rel="stylesheet" href="/css/home-header.css">
+  <link rel="alternate" type="application/rss+xml" title="MMURRYTHM | Notes &amp; Articles" href="https://mmurrythm.github.io/feed.xml">
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="ambient" aria-hidden="true"></div>
 <header class="site-header">
@@ -86,9 +87,10 @@ main{padding-bottom:75px}.intro{padding-block:clamp(70px,10vw,115px) 48px;max-wi
     </div>
   </header>
 <main id="main" class="container"><section class="intro"><h1>Think it through.<br><span class="gradient">Write it down.</span></h1><p>A notebook for explanations, experiments, and questions that deserve more than a passing thought. The goal is not to sound certain about everything. It is to make the reasoning visible.</p></section>
+<p class="feed-subscribe"><a href="/feed.xml" type="application/rss+xml">RSS FEED ↗</a> <span>Subscribe to new articles in your feed reader.</span></p>
 <section class="article-list" aria-label="Published articles">
 <article class="article article-preview" id="graph-universe">
-<img class="blog-preview-image" src="https://www.torontomu.ca/content/dam/graphs-group/Images/Graphs@Ryerson-graph-theory.jpg?auto=format&fit=crop&w=1200&q=80" alt="Graph theory visualization preview" loading="lazy" decoding="async">
+<img class="blog-preview-image" src="/assests/graph-universe-bg.svg" alt="Graph theory visualization preview" loading="lazy" decoding="async">
 <div class="article-head"><span>MATHEMATICS NOTES</span><span>GRAPH THEORY · COMPUTER SCIENCE</span></div>
 <h2>Graph Theory, Without the Intimidation</h2>
 <p>A first-year-friendly introduction to vertices, edges, degree, paths, connected graphs, cycles, the handshake lemma, and density—with small challenges for the interactive 3D playground.</p>

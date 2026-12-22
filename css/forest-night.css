@@ -246,3 +246,11 @@ body :is(button:disabled,[role="button"][aria-disabled="true"],input:disabled,se
 :root { --font-display:"Arial Narrow",Arial,sans-serif; --font-mono:Arial,sans-serif; --sans:Arial,sans-serif; --serif:Arial,sans-serif; --mono:Arial,sans-serif; }
 html,body,body * { font-family:Arial,sans-serif !important; }
 body :is(h1,h2,h3,h4,.hero-title,.animated-text,.text-animation,.text-animate,[class*="text-reveal"],[class*="title-reveal"],[class*="headline"],.intro h1,.hero h1,.brand-name) { font-family:"Arial Narrow",Arial,sans-serif !important; }
+
+/* Consistent title animation typography and two-line colour treatment. */
+html,body,body *{font-family:Arial,sans-serif!important}
+body :is(h1,h2,.hero-title,.animated-text,.text-animation,.text-animate,[class*="text-reveal"],[class*="title-reveal"]){font-family:"Arial Narrow",Arial,sans-serif!important;font-weight:900!important}
+body main :is(.intro h1,.hero h1,.page-title,.hero-title){color:#0A110E!important;font-family:"Arial Narrow",Arial,sans-serif!important;font-weight:900!important}
+body main :is(.intro h1,.hero h1,.page-title,.hero-title) :is(span,.gradient,.gradient-text){color:#C92E16!important;-webkit-text-fill-color:#C92E16!important;background:none!important}
+body main>.intro{margin-top:0!important;padding-top:18px!important}
+body main>.intro:before,body main>.intro>.eyebrow,body main>.intro>.number,body main>.rule{display:none!important}

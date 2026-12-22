@@ -220,3 +220,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 
 /* Shared homepage copyright-only footer. */
 .site-footer{display:flex;justify-content:space-between;gap:20px;padding-block:14px;border-top:1px solid #aeb8b1;color:#45544a;font:9px var(--mono,"Liberation Mono",monospace);letter-spacing:.09em;}
+
+/* Common footer: homepage copyright plus compact profile icons. */
+.site-footer{display:flex;align-items:center;justify-content:space-between;flex-direction:row;flex-wrap:wrap;gap:12px;}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-links a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #aeb8b1;border-radius:50%;color:#0a110e;text-decoration:none;font:800 10px/1 var(--mono,monospace);letter-spacing:0;}
+.footer-links a:hover,.footer-links a:focus-visible{color:#c92e16;border-color:#c92e16;}
+@media(max-width:600px){.site-footer{justify-content:flex-start;}}

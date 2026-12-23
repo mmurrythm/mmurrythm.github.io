@@ -190,6 +190,9 @@
       if (id !== navigationId) return;
 
       window.dispatchEvent(new CustomEvent('mmurrythm:pagewillchange', {detail:{url:url.href}}));
+      document.body.className = parsed.body.className;
+      [...document.body.attributes].filter(attribute => attribute.name.startsWith('data-')).forEach(attribute => document.body.removeAttribute(attribute.name));
+      [...parsed.body.attributes].filter(attribute => attribute.name.startsWith('data-')).forEach(attribute => document.body.setAttribute(attribute.name, attribute.value));
       document.querySelectorAll('body script').forEach(script => {
         if (!isShellScript(script, location.href)) script.remove();
       });

@@ -1,5 +1,17 @@
 /* Shared site behaviour: the sole owner of navigation state and menu interaction. */
 (() => {
+  /* Google Tag Manager: load once for the persistent site shell and all PJAX pages. */
+  if (!window.__mmurrythmGtmLoaded) {
+    window.__mmurrythmGtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    const gtmScript = document.createElement('script');
+    gtmScript.async = true;
+    gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TZPDQ2DT';
+    document.head.appendChild(gtmScript);
+  }
+
+  
   const normalizePath = path => {
     const normalized = path.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
     return normalized;

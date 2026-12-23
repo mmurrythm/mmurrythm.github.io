@@ -87,7 +87,174 @@
     document.querySelectorAll('.site-year').forEach(element => { element.textContent = currentYear; });
   };
 
+
+  /* Persistent-shell navigation: keep the live header/footer nodes and swap
+     only the document content between them for same-origin page navigation. */
+  const startPersistentNavigation = () => {
+    if (window.__mmurrythmNavigationStarted) return;
+    window.__mmurrythmNavigationStarted = true;
+
+    const permanentStyles = /\/(?:typography-system|site-navigation|palette-system)\.css(?:\?|$)/;
+    let activeRequest = null;
+    let navigationId = 0;
+
+    const isShellScript = script => {
+      if (!script.src) return false;
+      const path = new URL(script.src, location.href).pathname;
+      return path.endsWith('/js/components.js') || path.endsWith('/js/site.js');
+    };
+
+    const updateHead = async parsed => {
+      document.title = parsed.title || document.title;
+      const nextDescription = parsed.querySelector('meta[name="description"]');
+      let description = document.querySelector('meta[name="description"]');
+      if (nextDescription) {
+        if (!description) {
+          description = document.createElement('meta');
+          description.name = 'description';
+          document.head.append(description);
+        }
+        description.content = nextDescription.content;
+      }
+      document.documentElement.lang = parsed.documentElement.lang || 'en';
+
+      document.querySelectorAll('link[data-pjax-page-style],style[data-pjax-page-style]').forEach(node => node.remove());
+      const styles = [...parsed.querySelectorAll('link[rel~="stylesheet"],style')];
+      for (const source of styles) {
+        if (source.matches('link[rel~="stylesheet"]')) {
+          const href = new URL(source.getAttribute('href'), parsed.baseURI).href;
+          if (permanentStyles.test(new URL(href).pathname + new URL(href).search)) continue;
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = href;
+          link.dataset.pjaxPageStyle = 'true';
+          if (source.media) link.media = source.media;
+          if (source.crossOrigin) link.crossOrigin = source.crossOrigin;
+          document.head.append(link);
+          await new Promise(resolve => {
+            if (link.sheet) resolve();
+            else { link.addEventListener('load', resolve, {once:true}); link.addEventListener('error', resolve, {once:true}); }
+            setTimeout(resolve, 4500);
+          });
+        } else {
+          const style = document.createElement('style');
+          style.dataset.pjaxPageStyle = 'true';
+          style.textContent = source.textContent;
+          document.head.append(style);
+        }
+      }
+    };
+
+    const runPageScripts = async parsed => {
+      const scripts = [...parsed.body.querySelectorAll('script')].filter(script =>
+        !isShellScript(script) &&
+        !['application/ld+json','application/json'].includes((script.type || '').toLowerCase())
+      );
+      for (const source of scripts) {
+        const script = document.createElement('script');
+        for (const attr of source.attributes) {
+          if (attr.name === 'src') continue;
+          script.setAttribute(attr.name, attr.value);
+        }
+        if (source.src) {
+          script.src = new URL(source.getAttribute('src'), parsed.baseURI).href;
+          await new Promise(resolve => {
+            script.addEventListener('load', resolve, {once:true});
+            script.addEventListener('error', resolve, {once:true});
+            document.body.append(script);
+          });
+        } else {
+          script.textContent = source.type === 'module'
+            ? source.textContent
+            : '(function(){\n' + source.textContent + '\n}).call(window);';
+          document.body.append(script);
+          script.remove();
+        }
+      }
+    };
+
+    const renderDocument = async (parsed, url, id) => {
+      const header = document.querySelector('.site-header');
+      const footer = document.querySelector('.site-footer');
+      if (!header || !footer) throw new Error('Persistent site shell is unavailable');
+
+      await updateHead(parsed);
+      if (id !== navigationId) return;
+
+      window.dispatchEvent(new CustomEvent('mmurrythm:pagewillchange', {detail:{url:url.href}}));
+      let node = header.nextSibling;
+      while (node && node !== footer) {
+        const next = node.nextSibling;
+        node.remove();
+        node = next;
+      }
+
+      const incoming = [...parsed.body.childNodes].filter(child => {
+        if (child.nodeType === Node.ELEMENT_NODE) {
+          if (child.matches('[data-site-header],[data-site-footer],noscript,script,link[rel~="stylesheet"],style')) return false;
+          if (child.matches('.site-header,.site-footer')) return false;
+        }
+        return true;
+      });
+      incoming.forEach(child => footer.parentNode.insertBefore(document.importNode(child, true), footer));
+
+      await runPageScripts(parsed);
+      if (id !== navigationId) return;
+      history.scrollRestoration = 'manual';
+      window.scrollTo({top:0,left:0,behavior:'instant'});
+      window.MMURRYTHM_INIT?.();
+      window.dispatchEvent(new CustomEvent('mmurrythm:pagechange', {detail:{url:url.href}}));
+    };
+
+    const navigate = async (url, {replace=false,popstate=false}={}) => {
+      const id = ++navigationId;
+      activeRequest?.abort();
+      activeRequest = new AbortController();
+      try {
+        const response = await fetch(url.href, {
+          signal:activeRequest.signal,
+          headers:{'X-Requested-With':'MMURRYTHM-Navigation'}
+        });
+        if (!response.ok || !/text\/html/i.test(response.headers.get('content-type') || '')) throw new Error('Page fetch failed');
+        const html = await response.text();
+        const parsed = new DOMParser().parseFromString(html, 'text/html');
+        if (!parsed.querySelector('body')) throw new Error('Invalid page response');
+        await renderDocument(parsed, url, id);
+        if (id !== navigationId) return;
+        if (!popstate) {
+          if (replace) history.replaceState({mmurrythm:true}, '', url.href);
+          else history.pushState({mmurrythm:true}, '', url.href);
+        }
+        document.querySelectorAll('.site-header .nav-links a').forEach(link => {
+          const target = new URL(link.href, location.href);
+          if (target.origin === location.origin && target.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') === location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '')) link.setAttribute('aria-current','page');
+          else link.removeAttribute('aria-current');
+        });
+      } catch (error) {
+        if (error.name !== 'AbortError') location.href = url.href;
+      }
+    };
+
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href]');
+      if (!link || link.target || link.hasAttribute('download') || link.getAttribute('rel')?.includes('external')) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.pathname.endsWith('.pdf') || url.pathname.endsWith('.zip')) return;
+      event.preventDefault();
+      navigate(url);
+    });
+
+    window.addEventListener('popstate', () => navigate(new URL(location.href), {popstate:true}));
+    history.replaceState({mmurrythm:true}, '', location.href);
+  };
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
   window.addEventListener('pageshow', init);
+  window.MMURRYTHM_INIT = init;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startPersistentNavigation, {once:true});
+  else startPersistentNavigation();
 })();

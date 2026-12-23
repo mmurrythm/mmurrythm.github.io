@@ -32,3 +32,15 @@ main{padding-bottom:75px}.intro{padding-block:clamp(70px,10vw,115px) 48px;max-wi
 .article-preview .article-head{margin-top:0}
 .blog-preview-image.code-preview{object-position:top center}
 @media(max-width:700px){.article-preview .blog-preview-image{height:155px}}
+
+
+/* Plain light page surface; retain individual article and feature-card treatments. */
+:root{color-scheme:light!important;--bg:#fff;--text:#10251b;--muted:#536057;--line:#d9dfda}
+html,body{background:#fff!important;color:#10251b!important}
+body{background-image:none!important}
+.ambient,.ambient:before,.ambient:after{display:none!important;background:none!important;animation:none!important}
+main{background:transparent!important;color:#10251b!important}
+.intro p,.article p,.article li,.static-card p,.article-feature p{color:#536057!important}
+.article strong,.static-card h2,.article-feature h2,.article h2,.article h3{color:#10251b!important}
+.footer{color:#536057!important;border-color:#d9dfda!important}
+::selection{background:#FF4A2A!important;color:#fff!important}

@@ -126,3 +126,14 @@ body main.container > .intro h1 .academic-intro-first{
 /* BUET highlight: dark text on vermillion meets normal-text contrast. */
 .record-unit.buet .record-card :is(h3,.record-rank,.record-detail strong){color:#0a110e!important;-webkit-text-fill-color:#0a110e!important}
 .record-unit.buet .record-card :is(.record-type,.record-subtitle,.record-rank small,.record-detail p,.record-detail a){color:#0a110e!important;-webkit-text-fill-color:#0a110e!important}
+
+
+/* Plain page surface: remove the vermillion full-page field. */
+html,body{background:#fff!important;color:#10251b!important}
+body{color-scheme:light!important}
+main.container{background:transparent!important;color:#10251b!important}
+.intro:before,.intro h1,.intro .gradient,.section-head h2{color:#10251b!important;-webkit-text-fill-color:#10251b!important}
+.section-head span,.school-year,.school p,.school .institution,.record-subtitle,.record-rank small,.record-detail p,.record-detail strong,.record-note{color:#536057!important}
+.footer{color:#536057!important;border-color:#d9dfda!important}
+a:focus-visible,button:focus-visible{outline-color:#FF4A2A!important}
+::selection{background:#FF4A2A!important;color:#fff!important}

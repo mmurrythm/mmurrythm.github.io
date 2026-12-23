@@ -35,8 +35,8 @@ button,.button,.action{font-family:Arial,Helvetica,sans-serif}
 footer{border-color:rgba(10,17,14,.16)!important;color:#47554E!important}
 </style>
 <link rel="stylesheet" href="/css/typography-system.css?v=20261223-universal">
-<link rel="stylesheet" href="/css/site-navigation.css?v=20261224-palette-v2">
-<link rel="stylesheet" href="/css/palette-system.css?v=20261224-palette-v2">
+<link rel="stylesheet" href="/css/site-navigation.css?v=20261224-palette-v3">
+<link rel="stylesheet" href="/css/palette-system.css?v=20261224-palette-v3">
 </head><body>
 <header class="site-header">
     <div class="container navigation">
@@ -64,6 +64,6 @@ footer{border-color:rgba(10,17,14,.16)!important;color:#47554E!important}
 const menu=document.querySelector('.menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 // The build can be deployed under projects/seibishi-web/ on this site.
 fetch('seibishi-web/index.html',{method:'HEAD',cache:'no-store'}).then(r=>{if(!r.ok||!r.headers.get('content-type')?.includes('text/html'))throw Error('not deployed');const frame=document.createElement('iframe');frame.title='SEIBISHI browser game';frame.src='seibishi-web/index.html';frame.allow='autoplay; fullscreen; gamepad';frame.allowFullscreen=true;document.getElementById('stage').replaceWith(frame);document.getElementById('status').textContent='WEBASSEMBLY · GAME';}).catch(()=>{document.getElementById('status').textContent='BUILD NOT DEPLOYED';document.getElementById('message').textContent='The browser build is not deployed here yet. Explore the source or check the automated build workflow on GitHub.';});
-</script><script src="/js/components.js?v=20261224-palette-v2"></script>
-<script src="/js/site.js?v=20261224-palette-v2"></script>
+</script><script src="/js/components.js?v=20261224-palette-v3"></script>
+<script src="/js/site.js?v=20261224-palette-v3"></script>
 </body></html>

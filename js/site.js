@@ -165,6 +165,7 @@
           await new Promise(resolve => {
             script.addEventListener('load', resolve, {once:true});
             script.addEventListener('error', resolve, {once:true});
+            script.dataset.pjaxPageScript = 'true';
             document.body.append(script);
           });
         } else {
@@ -186,6 +187,9 @@
       if (id !== navigationId) return;
 
       window.dispatchEvent(new CustomEvent('mmurrythm:pagewillchange', {detail:{url:url.href}}));
+      document.querySelectorAll('body script').forEach(script => {
+        if (!isShellScript(script, location.href)) script.remove();
+      });
       let node = header.nextSibling;
       while (node && node !== footer) {
         const next = node.nextSibling;

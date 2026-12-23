@@ -159,3 +159,7 @@ html[data-palette] body .record-card .record-rank small{
   color:var(--palette-muted)!important;
   -webkit-text-fill-color:var(--palette-muted)!important;
 }
+
+
+/* Alignment and overflow repair */
+main.container{width:min(976px,calc(100% - 40px))!important;margin-inline:auto!important}.skills-section{width:100%;margin-inline:0!important}.skills-list{width:100%;margin-inline:0!important;justify-items:stretch!important}.skill-item{width:100%;min-width:0!important;justify-content:flex-start!important}

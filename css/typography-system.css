@@ -77,3 +77,13 @@ body main.container > .intro p{
 @media(prefers-reduced-motion:reduce){
   .hero-text-uniform,.hero-text-uniform .hero-line-2,body main.container > .intro p{animation:none!important}
 }
+
+/* Keep the persistent shell on the same family even where its layout CSS uses font shorthand. */
+html body .site-header .brand-name,
+html body .site-header .brand-subtitle,
+html body .site-header .nav-links a,
+html body .site-header .psychedelic-portal-link,
+html body .site-header .menu-button,
+html body .site-footer{
+  font-family:var(--site-font)!important;
+}

@@ -98,13 +98,13 @@
     let activeRequest = null;
     let navigationId = 0;
 
-    const isShellScript = script => {
+    const isShellScript = (script, pageUrl) => {
       if (!script.src) return false;
-      const path = new URL(script.src, location.href).pathname;
+      const path = new URL(script.getAttribute('src'), pageUrl).pathname;
       return path.endsWith('/js/components.js') || path.endsWith('/js/site.js');
     };
 
-    const updateHead = async parsed => {
+    const updateHead = async (parsed, pageUrl) => {
       document.title = parsed.title || document.title;
       const nextDescription = parsed.querySelector('meta[name="description"]');
       let description = document.querySelector('meta[name="description"]');
@@ -122,7 +122,7 @@
       const styles = [...parsed.querySelectorAll('link[rel~="stylesheet"],style')];
       for (const source of styles) {
         if (source.matches('link[rel~="stylesheet"]')) {
-          const href = new URL(source.getAttribute('href'), parsed.baseURI).href;
+          const href = new URL(source.getAttribute('href'), pageUrl).href;
           if (permanentStyles.test(new URL(href).pathname + new URL(href).search)) continue;
           const link = document.createElement('link');
           link.rel = 'stylesheet';
@@ -145,9 +145,9 @@
       }
     };
 
-    const runPageScripts = async parsed => {
+    const runPageScripts = async (parsed, pageUrl) => {
       const scripts = [...parsed.body.querySelectorAll('script')].filter(script =>
-        !isShellScript(script) &&
+        !isShellScript(script, pageUrl) &&
         !['application/ld+json','application/json'].includes((script.type || '').toLowerCase())
       );
       for (const source of scripts) {
@@ -157,7 +157,7 @@
           script.setAttribute(attr.name, attr.value);
         }
         if (source.src) {
-          script.src = new URL(source.getAttribute('src'), parsed.baseURI).href;
+          script.src = new URL(source.getAttribute('src'), pageUrl).href;
           await new Promise(resolve => {
             script.addEventListener('load', resolve, {once:true});
             script.addEventListener('error', resolve, {once:true});
@@ -178,7 +178,7 @@
       const footer = document.querySelector('.site-footer');
       if (!header || !footer) throw new Error('Persistent site shell is unavailable');
 
-      await updateHead(parsed);
+      await updateHead(parsed, url);
       if (id !== navigationId) return;
 
       window.dispatchEvent(new CustomEvent('mmurrythm:pagewillchange', {detail:{url:url.href}}));
@@ -198,10 +198,10 @@
       });
       incoming.forEach(child => footer.parentNode.insertBefore(document.importNode(child, true), footer));
 
-      await runPageScripts(parsed);
+      await runPageScripts(parsed, url);
       if (id !== navigationId) return;
       history.scrollRestoration = 'manual';
-      window.scrollTo({top:0,left:0,behavior:'instant'});
+      window.scrollTo(0,0);
       window.MMURRYTHM_INIT?.();
       window.dispatchEvent(new CustomEvent('mmurrythm:pagechange', {detail:{url:url.href}}));
     };

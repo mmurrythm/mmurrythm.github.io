@@ -74,3 +74,33 @@ body .background-art { display:none; }
 }
 .hero .hero-cta-primary:hover{border-color:#ff4a2a!important}
 .hero .hero-cta-primary:focus-visible{outline:2px solid #ff4a2a;outline-offset:3px}
+
+
+/* Homepage title: match the shared large type scale and use the site's uniform text reveal. */
+#main .hero-copy h1.evasive-title{
+  font-family:var(--site-font)!important;
+  font-size:var(--type-large)!important;
+  line-height:1.18!important;
+  font-weight:700!important;
+  letter-spacing:-.025em!important;
+  animation:home-idea-reveal 900ms cubic-bezier(.2,.72,.24,1) both;
+  will-change:opacity,transform,clip-path;
+}
+#main .hero-copy h1.evasive-title .gradient-text{
+  display:inline-block;
+  animation:home-idea-line-reveal 900ms 140ms cubic-bezier(.2,.72,.24,1) both;
+}
+@keyframes home-idea-reveal{
+  from{opacity:0;transform:translateY(18px);clip-path:inset(0 0 100% 0)}
+  to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}
+}
+@keyframes home-idea-line-reveal{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .hero-copy h1.evasive-title,
+  #main .hero-copy h1.evasive-title .gradient-text{
+    animation:none!important;opacity:1;transform:none;clip-path:none;
+  }
+}

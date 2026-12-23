@@ -81,8 +81,10 @@
       });
     }
 
+    const currentYear = new Date().getFullYear();
     const year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
+    if (year) year.textContent = currentYear;
+    document.querySelectorAll('.site-year').forEach(element => { element.textContent = currentYear; });
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

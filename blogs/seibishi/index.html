@@ -56,11 +56,11 @@ main{padding-bottom:75px}.intro{padding-block:clamp(70px,10vw,115px) 48px;max-wi
 <meta property="og:url" content="https://mmurrythm.github.io/blogs/seibishi/">
 <meta property="og:site_name" content="MMURRYTHM">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/css/forest-night.css"><link rel="stylesheet" href="/css/site-navigation.css">
-  <link rel="stylesheet" href="/css/home-header.css">
-<meta property="og:image" content="https://mmurrythm.github.io/assests/og-card.svg">
+<link rel="stylesheet" href="/css/forest-night.css"><meta property="og:image" content="https://mmurrythm.github.io/assests/og-card.svg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MMURRYTHM Personal Laboratory: Code, Science, Design">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mmurrythm.github.io/assests/og-card.svg">
+<link rel="stylesheet" href="/css/typography-system.css?v=20261223-universal">
+<link rel="stylesheet" href="/css/site-navigation.css?v=20261223-universal">
 </head>
 <body><div class="ambient" aria-hidden="true"></div>
 <header class="site-header">
@@ -132,15 +132,7 @@ select.addEventListener('change',function(){setLanguage(select.value);});
 window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,bn,ar,fr,ru,es,pt,zh-CN,id',autoDisplay:false},'google_translate_element');var pending=window.__pendingSiteLanguage,attempt=0;var timer=setInterval(function(){var combo=document.querySelector('.goog-te-combo');if(combo){clearInterval(timer);combo.value=pending||select.value;if(combo.value!=='en')combo.dispatchEvent(new Event('change'));select.value=combo.value||'en';}if(++attempt>40)clearInterval(timer);},250);};})();
 </script>
 
-<script>
-document.querySelectorAll('.site-year').forEach(el=>el.textContent=new Date().getFullYear());
-const menu=document.querySelector('.site-header .menu-button'), nav=document.querySelector('.site-header .nav-links');
-if(menu&&nav){
- const close=()=>{nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';};
- menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';nav.classList.toggle('is-open',open);});
- nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
- document.addEventListener('click',e=>{if(!e.target.closest('.site-header'))close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();menu.focus();}});
-}
-</script>
+
+<script src="/js/components.js?v=20261223-universal"></script>
+<script src="/js/site.js?v=20261223-universal"></script>
 </body></html>

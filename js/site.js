@@ -71,7 +71,7 @@
         });
         paletteSlider.dataset.order = order.join(",");
         const colors = {"off-white":"#F7F6F0","forest-night":"#0A110E","electric-vermillion":"#FF4A2A"};
-        const stops = order.map((name,index) => `${colors[name]} ${index*50}%`).join(", ");
+        const stops = `${colors[order[0]]} 0 33.333%,${colors[order[1]]} 33.333% 66.666%,${colors[order[2]]} 66.666% 100%`;
         paletteSlider.style.setProperty("--capsule-track", `linear-gradient(90deg,${stops})`);
       }
     };

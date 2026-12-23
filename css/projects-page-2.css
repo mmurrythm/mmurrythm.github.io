@@ -122,3 +122,7 @@ main{padding-bottom:14px}
 .projects .card .action{min-height:40px;font-size:11px!important;color:#a92310!important}
 .projects .card p:not(.meta){font-size:13px!important;line-height:1.6!important;color:#26382d!important}
 @media(max-width:700px){.projects .card .project-evidence{display:grid;grid-template-columns:1fr;gap:3px}.projects .card .project-evidence p{font-size:12px!important}}
+
+
+/* Alignment and overflow repair */
+.container{margin-inline:auto!important}.projects{width:100%;margin-inline:auto;justify-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))!important}.projects>.card{width:100%;min-width:0;margin:0!important}@media(max-width:760px){.projects{grid-template-columns:1fr!important}}

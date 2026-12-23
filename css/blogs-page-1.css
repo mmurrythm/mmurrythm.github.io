@@ -40,7 +40,10 @@ html,body{background:#fff!important;color:#10251b!important}
 body{background-image:none!important}
 .ambient,.ambient:before,.ambient:after{display:none!important;background:none!important;animation:none!important}
 main{background:transparent!important;color:#10251b!important}
-.intro p,.article p,.article li,.static-card p,.article-feature p{color:#536057!important}
-.article strong,.static-card h2,.article-feature h2,.article h2,.article h3{color:#10251b!important}
+.intro p{color:#536057!important}
+/* Keep the editorial cards dark and their text light; only the page canvas is white. */
+.static-card,.article-feature,.article{color:#edf2e9!important}
+.static-card h2,.article-feature h2,.article h2,.article h3,.article strong{color:#edf2e9!important}
+.static-card p,.article-feature p,.article p,.article li{color:#a8b9aa!important}
 .footer{color:#536057!important;border-color:#d9dfda!important}
 ::selection{background:#FF4A2A!important;color:#fff!important}

@@ -90,5 +90,5 @@ main{padding-bottom:75px}.intro{padding-block:clamp(70px,10vw,110px) 42px;max-wi
 <script>(()=>{const button=document.querySelector('.menu'),nav=document.querySelector('.links');const close=()=>{nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.textContent='MENU +'};button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.textContent=open?'CLOSE −':'MENU +';nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();button.focus()}});document.getElementById('year').textContent=new Date().getFullYear()})();</script>
 
 <script src="/js/components.js?v=20261224-lightdark"></script>
-<script src="/js/site.js?v=20261224-lightdark"></script>
+<script src="/js/site.js?v=20261224-persistent-shell"></script>
 </body></html>

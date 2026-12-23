@@ -75,3 +75,7 @@ body .background-art { display:none; }
 .hero .hero-cta-primary:hover{border-color:#ff4a2a!important}
 .hero .hero-cta-primary:focus-visible{outline:2px solid #ff4a2a;outline-offset:3px}
 
+
+
+/* Alignment and overflow repair */
+.section.container{width:min(1160px,calc(100% - 48px))!important;margin-inline:auto!important}.work-preview{width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-items:stretch!important;align-items:stretch!important;margin-inline:auto!important}.work-preview>.preview-card{width:100%;min-width:0;margin:0!important}@media(max-width:900px){.work-preview{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:760px){.work-preview{grid-template-columns:1fr!important}}

@@ -1,23 +1,31 @@
-/* MMURRYTHM typography system: 3 sizes × 3 treatments = 9 combinations. */
+/* MMURRYTHM typography: one font family, three sizes × three treatments. */
 :root{
-  --type-small:clamp(.72rem,.68rem + .12vw,.8rem);
-  --type-medium:clamp(.875rem,.82rem + .18vw,1rem);
-  --type-large:clamp(1.25rem,1.08rem + .65vw,1.65rem);
+  --site-font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --type-small:clamp(.78rem,.75rem + .12vw,.84rem);
+  --type-medium:clamp(.94rem,.9rem + .16vw,1.02rem);
+  --type-large:clamp(1.45rem,1.2rem + .8vw,2rem);
   --type-weight-normal:400;
   --type-weight-bold:700;
   --type-style-normal:normal;
   --type-style-italic:italic;
 }
-
-/* Apply one size and one treatment: .type-small.type-italic, etc. */
-.type-small{font-size:var(--type-small)!important}
-.type-medium{font-size:var(--type-medium)!important}
-.type-large{font-size:var(--type-large)!important}
-.type-normal{font-style:var(--type-style-normal)!important;font-weight:var(--type-weight-normal)!important}
-.type-italic{font-style:var(--type-style-italic)!important;font-weight:var(--type-weight-normal)!important}
-.type-bold{font-style:var(--type-style-normal)!important;font-weight:var(--type-weight-bold)!important}
-
-/* Explicit nine-combination aliases for predictable authoring. */
+/* Every page and component uses the same font family. */
+:where(html,body,body *){font-family:var(--site-font)!important}
+/* Three semantic size levels; descendants inherit rather than introducing extra sizes. */
+:where(body){font-size:var(--type-medium)!important;font-style:normal!important;font-weight:400!important}
+:where(body *){font-size:inherit!important;font-style:inherit!important;font-weight:inherit!important;line-height:inherit}
+:where(h1,h2,.hero-title,.page-title,.intro-title,.section-title){font-size:var(--type-large)!important;font-style:normal!important;font-weight:700!important}
+:where(h3,h4,h5,h6,.card-title,.project-title,.brand-name){font-size:var(--type-medium)!important;font-style:normal!important;font-weight:700!important}
+:where(small,.eyebrow,.meta,.project-meta,.tag,.caption,.micro-note,.portal-kicker,.footer-theme-label,.palette-endpoint,figcaption){font-size:var(--type-small)!important;font-style:normal!important;font-weight:400!important}
+:where(em,i,.italic,.lead-note,.article-deck){font-style:italic!important;font-weight:400!important}
+:where(strong,b,.bold,th){font-style:normal!important;font-weight:700!important}
+/* The nine allowed size/treatment combinations. */
+.type-small,.type-small-normal,.type-small-italic,.type-small-bold{font-size:var(--type-small)!important}
+.type-medium,.type-medium-normal,.type-medium-italic,.type-medium-bold{font-size:var(--type-medium)!important}
+.type-large,.type-large-normal,.type-large-italic,.type-large-bold{font-size:var(--type-large)!important}
+.type-normal{font-style:normal!important;font-weight:400!important}
+.type-italic{font-style:italic!important;font-weight:400!important}
+.type-bold{font-style:normal!important;font-weight:700!important}
 .type-small.type-normal,.type-small-normal{font-size:var(--type-small)!important;font-style:normal!important;font-weight:400!important}
 .type-small.type-italic,.type-small-italic{font-size:var(--type-small)!important;font-style:italic!important;font-weight:400!important}
 .type-small.type-bold,.type-small-bold{font-size:var(--type-small)!important;font-style:normal!important;font-weight:700!important}
@@ -27,24 +35,6 @@
 .type-large.type-normal,.type-large-normal{font-size:var(--type-large)!important;font-style:normal!important;font-weight:400!important}
 .type-large.type-italic,.type-large-italic{font-size:var(--type-large)!important;font-style:italic!important;font-weight:400!important}
 .type-large.type-bold,.type-large-bold{font-size:var(--type-large)!important;font-style:normal!important;font-weight:700!important}
-
-/* Site-wide enforcement: every rendered text node inherits one of the nine
-   size/treatment pairs. Semantic roles select the pair; page CSS cannot
-   silently introduce a fourth size or an intermediate weight/style. */
-/* Set typography on semantic parents; descendants inherit it. Applying a
-   medium size to every span was shrinking nested headline lines and causing
-   their baselines to collide with the surrounding large heading. */
-:where(body){font-size:var(--type-medium);font-style:normal;font-weight:400}
-:where(body *){font-size:inherit!important;font-style:inherit!important;font-weight:inherit!important}
-:where(h1,h2,.hero-title,.page-title,.intro-title,.section-title){font-size:var(--type-large)!important;font-style:normal!important;font-weight:700!important}
-:where(h3,h4,h5,h6,.card-title,.project-title,.brand-name){font-size:var(--type-medium)!important;font-style:normal!important;font-weight:700!important}
-:where(small,.eyebrow,.meta,.project-meta,.tag,.caption,.micro-note,.portal-kicker,.footer-theme-label,.palette-endpoint){font-size:var(--type-small)!important;font-style:normal!important;font-weight:400!important}
-:where(em,i,.italic,.lead-note,.article-deck){font-style:italic!important;font-weight:400!important}
-:where(strong,b,.bold,th){font-style:normal!important;font-weight:700!important}
-:where(.type-small,.type-small-normal,.type-small-italic,.type-small-bold){font-size:var(--type-small)!important}
-:where(.type-medium,.type-medium-normal,.type-medium-italic,.type-medium-bold){font-size:var(--type-medium)!important}
-:where(.type-large,.type-large-normal,.type-large-italic,.type-large-bold){font-size:var(--type-large)!important}
-
 
 /* Quiet opaque treatment for links that previously carried a decorative ↗. */
 a.soft-link-button{

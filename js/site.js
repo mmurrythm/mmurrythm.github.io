@@ -146,10 +146,14 @@
     };
 
     const runPageScripts = async (parsed, pageUrl) => {
-      const scripts = [...parsed.body.querySelectorAll('script')].filter(script =>
-        !isShellScript(script, pageUrl) &&
-        !['application/ld+json','application/json'].includes((script.type || '').toLowerCase())
-      );
+      const scripts = [...parsed.head.querySelectorAll('script'), ...parsed.body.querySelectorAll('script')].filter(script => {
+        const type = (script.type || '').toLowerCase();
+        const src = script.getAttribute('src') || '';
+        return !isShellScript(script, pageUrl) &&
+          !['application/ld+json','application/json'].includes(type) &&
+          !/googletagmanager\\.com|google-analytics\\.com/i.test(src) &&
+          !( !src && /\\bgtag\\s*\\(|dataLayer\\s*=/.test(script.textContent) );
+      });
       for (const source of scripts) {
         const script = document.createElement('script');
         for (const attr of source.attributes) {
@@ -219,6 +223,9 @@
         const html = await response.text();
         const parsed = new DOMParser().parseFromString(html, 'text/html');
         if (!parsed.querySelector('body')) throw new Error('Invalid page response');
+        const refresh = parsed.querySelector('meta[http-equiv="refresh" i]');
+        const refreshTarget = refresh?.content.match(/url\\s*=\\s*['\"]?([^'\"]+)['\"]?/i)?.[1];
+        if (refreshTarget) { navigate(new URL(refreshTarget, url), {replace:true}); return; }
         await renderDocument(parsed, url, id);
         if (id !== navigationId) return;
         if (!popstate) {

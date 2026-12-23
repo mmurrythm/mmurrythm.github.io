@@ -44,3 +44,8 @@
  .site-footer .footer-links{justify-content:flex-start!important;gap:10px!important}
  .site-footer .footer-palette{width:65px!important;flex:0 0 65px!important}
 }
+
+
+/* Alignment and overflow repair */
+/* Hide the visual scrollbar while preserving native scrolling. */
+html{scrollbar-width:none!important;-ms-overflow-style:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}

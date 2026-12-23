@@ -97,5 +97,5 @@ html[data-palette] body :is(input:not([type="range"]),select,textarea){
   background:var(--palette-panel)!important;color:var(--palette-ink)!important;border-color:var(--palette-line)!important;
 }
 html[data-palette] ::selection{background:var(--palette-accent)!important;color:var(--palette-accent-ink)!important}
-html[data-palette] .site-footer .palette-capsule{background:linear-gradient(90deg,var(--off-white) 0 33.333%,var(--forest-green-night) 33.333% 66.666%,var(--electric-vermillion) 66.666% 100%)!important}
+html[data-palette] .site-footer .palette-capsule{background:var(--capsule-track,linear-gradient(90deg,var(--off-white) 0 33.333%,var(--forest-green-night) 33.333% 66.666%,var(--electric-vermillion) 66.666% 100%))!important}
 @media(prefers-reduced-motion:reduce){html[data-palette] *{scroll-behavior:auto!important;transition-duration:.01ms!important}}

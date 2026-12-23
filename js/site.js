@@ -105,6 +105,9 @@
     };
 
     const updateHead = async (parsed, pageUrl) => {
+      let base = document.head.querySelector('base[data-pjax-base]');
+      if (!base) { base = document.createElement('base'); base.dataset.pjaxBase = 'true'; document.head.prepend(base); }
+      base.href = pageUrl.href;
       document.title = parsed.title || document.title;
       const nextDescription = parsed.querySelector('meta[name="description"]');
       let description = document.querySelector('meta[name="description"]');

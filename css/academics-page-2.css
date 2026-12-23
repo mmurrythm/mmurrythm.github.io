@@ -137,3 +137,25 @@ main.container{background:transparent!important;color:#10251b!important}
 .footer{color:#536057!important;border-color:#d9dfda!important}
 a:focus-visible,button:focus-visible{outline-color:#FF4A2A!important}
 ::selection{background:#FF4A2A!important;color:#fff!important}
+
+
+/* Final academic-page theme integration: inherit the shared light/dark palette. */
+.intro:before{content:none!important;display:none!important}
+html[data-palette="off-white"] body main.container > .intro h1 .academic-intro-first{
+  color:var(--palette-ink)!important;-webkit-text-fill-color:var(--palette-ink)!important;
+}
+html[data-palette="forest-night"] body main.container > .intro h1 .academic-intro-first{
+  color:var(--palette-ink)!important;-webkit-text-fill-color:var(--palette-ink)!important;
+}
+/* Use each programming language/tool's official brand colour. */
+.skills-list .skill-item img{filter:none!important;mix-blend-mode:normal!important}
+/* Make admission ranks legible and visually distinct in both themes. */
+html[data-palette] body .record-card .record-rank,
+html[data-palette] body .record-unit .record-rank{
+  color:var(--palette-accent)!important;
+  -webkit-text-fill-color:var(--palette-accent)!important;
+}
+html[data-palette] body .record-card .record-rank small{
+  color:var(--palette-muted)!important;
+  -webkit-text-fill-color:var(--palette-muted)!important;
+}

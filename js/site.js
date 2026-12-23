@@ -49,52 +49,34 @@
     });
 
     const paletteSlider = document.querySelector('[data-palette-slider]');
-    const paletteLabels = [...document.querySelectorAll('[data-palette-label]')];
-    const paletteNames = {
-      "off-white": "Off-white",
-      "forest-night": "Forest Night",
-      "electric-vermillion": "Electric Vermilion"
-    };
-    const orderFor = palette => palette === "forest-night"
-      ? ["forest-night", "off-white", "electric-vermillion"]
-      : ["off-white", "forest-night", "electric-vermillion"];
-    const applyPalette = palette => {
-      const selected = paletteNames[palette] ? palette : "off-white";
-      const order = orderFor(selected);
-      document.documentElement.dataset.palette = selected;
-      document.documentElement.style.colorScheme = selected === "forest-night" ? "dark" : "light";
+    const applyMode = mode => {
+      const dark = mode === "dark";
+      document.documentElement.dataset.palette = dark ? "forest-night" : "off-white";
+      document.documentElement.dataset.themeMode = dark ? "dark" : "light";
+      document.documentElement.style.colorScheme = dark ? "dark" : "light";
       if (paletteSlider) {
-        paletteSlider.value = String(order.indexOf(selected));
-        paletteSlider.setAttribute("aria-valuetext", paletteNames[selected]);
-        paletteLabels.forEach((label, index) => {
-          label.textContent = paletteNames[order[index]].toUpperCase();
-        });
-        paletteSlider.dataset.order = order.join(",");
-        const colors = {"off-white":"#F7F6F0","forest-night":"#0A110E","electric-vermillion":"#FF4A2A"};
-        const stops = `${colors[order[0]]} 0 33.333%,${colors[order[1]]} 33.333% 66.666%,${colors[order[2]]} 66.666% 100%`;
-        paletteSlider.style.setProperty("--capsule-track", `linear-gradient(90deg,${stops})`);
+        paletteSlider.value = dark ? "1" : "0";
+        paletteSlider.setAttribute("aria-valuetext", dark ? "Dark mode" : "Light mode");
+        paletteSlider.setAttribute("aria-label", "Toggle light and dark mode");
       }
     };
-    let savedPalette = null;
-    try { savedPalette = localStorage.getItem("mmurrythm-palette"); } catch {}
-    applyPalette(savedPalette || "off-white");
+    let savedMode = null;
+    try { savedMode = localStorage.getItem("mmurrythm-theme-mode"); } catch {}
+    applyMode(savedMode === "dark" ? "dark" : "light");
     if (paletteSlider && paletteSlider.dataset.initialized !== "true") {
       paletteSlider.dataset.initialized = "true";
-      const setPalette = () => {
-        const order = (paletteSlider.dataset.order || "off-white,forest-night,electric-vermillion").split(",");
-        const palette = order[Number(paletteSlider.value)] || "off-white";
-        applyPalette(palette);
-        try { localStorage.setItem("mmurrythm-palette", palette); } catch {}
+      const toggleMode = () => {
+        const mode = Number(paletteSlider.value) === 1 ? "dark" : "light";
+        applyMode(mode);
+        try { localStorage.setItem("mmurrythm-theme-mode", mode); } catch {}
       };
-      paletteSlider.addEventListener("input", setPalette);
-      paletteSlider.addEventListener("change", setPalette);
+      paletteSlider.addEventListener("input", toggleMode);
+      paletteSlider.addEventListener("change", toggleMode);
       paletteSlider.addEventListener("keydown", event => {
         if (["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) {
           event.preventDefault();
-          const current = Number(paletteSlider.value);
-          paletteSlider.value = String(event.key === "Home" ? 0 : event.key === "End" ? 2 :
-            Math.max(0, Math.min(2, current + (event.key === "ArrowRight" ? 1 : -1))));
-          setPalette();
+          paletteSlider.value = event.key === "Home" || event.key === "ArrowLeft" ? "0" : "1";
+          toggleMode();
         }
       });
     }

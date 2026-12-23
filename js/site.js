@@ -49,33 +49,48 @@
     });
 
     const paletteSlider = document.querySelector('[data-palette-slider]');
-    const applyPalette = mode => {
-      const dark = mode === 'dark';
-      document.documentElement.dataset.palette = dark ? 'dark' : 'light';
-      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    const paletteLabels = [...document.querySelectorAll('[data-palette-label]')];
+    const paletteNames = {
+      "off-white": "Off-white",
+      "forest-night": "Forest Night",
+      "electric-vermillion": "Electric Vermilion"
+    };
+    const orderFor = palette => palette === "forest-night"
+      ? ["forest-night", "off-white", "electric-vermillion"]
+      : ["off-white", "forest-night", "electric-vermillion"];
+    const applyPalette = palette => {
+      const selected = paletteNames[palette] ? palette : "off-white";
+      const order = orderFor(selected);
+      document.documentElement.dataset.palette = selected;
+      document.documentElement.style.colorScheme = selected === "forest-night" ? "dark" : "light";
       if (paletteSlider) {
-        paletteSlider.value = dark ? '1' : '0';
-        paletteSlider.setAttribute('aria-valuetext', dark
-          ? 'Dark theme'
-          : 'Light theme');
+        paletteSlider.value = String(order.indexOf(selected));
+        paletteSlider.setAttribute("aria-valuetext", paletteNames[selected]);
+        paletteLabels.forEach((label, index) => {
+          label.textContent = paletteNames[order[index]].toUpperCase();
+        });
+        paletteSlider.dataset.order = order.join(",");
       }
     };
     let savedPalette = null;
-    try { savedPalette = localStorage.getItem('mmurrythm-palette'); } catch {}
-    applyPalette(savedPalette === 'dark' ? 'dark' : 'light');
-    if (paletteSlider && paletteSlider.dataset.initialized !== 'true') {
-      paletteSlider.dataset.initialized = 'true';
+    try { savedPalette = localStorage.getItem("mmurrythm-palette"); } catch {}
+    applyPalette(savedPalette || "off-white");
+    if (paletteSlider && paletteSlider.dataset.initialized !== "true") {
+      paletteSlider.dataset.initialized = "true";
       const setPalette = () => {
-        const mode = Number(paletteSlider.value) === 1 ? 'dark' : 'light';
-        applyPalette(mode);
-        try { localStorage.setItem('mmurrythm-palette', mode); } catch {}
+        const order = (paletteSlider.dataset.order || "off-white,forest-night,electric-vermillion").split(",");
+        const palette = order[Number(paletteSlider.value)] || "off-white";
+        applyPalette(palette);
+        try { localStorage.setItem("mmurrythm-palette", palette); } catch {}
       };
-      paletteSlider.addEventListener('input', setPalette);
-      paletteSlider.addEventListener('change', setPalette);
-      paletteSlider.addEventListener('keydown', event => {
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+      paletteSlider.addEventListener("input", setPalette);
+      paletteSlider.addEventListener("change", setPalette);
+      paletteSlider.addEventListener("keydown", event => {
+        if (["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) {
           event.preventDefault();
-          paletteSlider.value = event.key === 'ArrowLeft' || event.key === 'Home' ? '0' : '1';
+          const current = Number(paletteSlider.value);
+          paletteSlider.value = String(event.key === "Home" ? 0 : event.key === "End" ? 2 :
+            Math.max(0, Math.min(2, current + (event.key === "ArrowRight" ? 1 : -1))));
           setPalette();
         }
       });

@@ -105,47 +105,71 @@
     };
 
     const updateHead = async (parsed, pageUrl) => {
-      let base = document.head.querySelector('base[data-pjax-base]');
-      if (!base) { base = document.createElement('base'); base.dataset.pjaxBase = 'true'; document.head.prepend(base); }
+      const base = document.head.querySelector('base[data-pjax-base]') || (() => {
+        const node = document.createElement('base');
+        node.dataset.pjaxBase = 'true';
+        document.head.prepend(node);
+        return node;
+      })();
       base.href = pageUrl.href;
-      document.title = parsed.title || document.title;
-      const nextDescription = parsed.querySelector('meta[name="description"]');
-      let description = document.querySelector('meta[name="description"]');
-      if (nextDescription) {
-        if (!description) {
-          description = document.createElement('meta');
-          description.name = 'description';
-          document.head.append(description);
-        }
-        description.content = nextDescription.content;
-      }
-      document.documentElement.lang = parsed.documentElement.lang || 'en';
 
-      document.querySelectorAll('link[data-pjax-page-style],style[data-pjax-page-style]').forEach(node => node.remove());
-      const styles = [...parsed.querySelectorAll('link[rel~="stylesheet"],style')];
-      for (const source of styles) {
+      const nextTitle = parsed.title || document.title;
+      const nextDescription = parsed.querySelector('meta[name="description"]')?.content;
+      const nextLang = parsed.documentElement.lang || 'en';
+      const staged = [];
+
+      /* Load destination styles while the current page remains fully styled. */
+      for (const source of [...parsed.querySelectorAll('link[rel~="stylesheet"],style')]) {
         if (source.matches('link[rel~="stylesheet"]')) {
           const href = new URL(source.getAttribute('href'), pageUrl).href;
-          if (permanentStyles.test(new URL(href).pathname + new URL(href).search)) continue;
+          const parsedHref = new URL(href);
+          if (permanentStyles.test(parsedHref.pathname + parsedHref.search)) continue;
           const link = document.createElement('link');
           link.rel = 'stylesheet';
           link.href = href;
-          link.dataset.pjaxPageStyle = 'true';
-          if (source.media) link.media = source.media;
+          link.media = 'not all';
+          link.dataset.pjaxNextStyle = 'true';
+          if (source.media) link.dataset.originalMedia = source.media;
           if (source.crossOrigin) link.crossOrigin = source.crossOrigin;
+          if (source.integrity) link.integrity = source.integrity;
           document.head.append(link);
+          staged.push(link);
           await new Promise(resolve => {
             if (link.sheet) resolve();
-            else { link.addEventListener('load', resolve, {once:true}); link.addEventListener('error', resolve, {once:true}); }
-            setTimeout(resolve, 4500);
+            else {
+              link.addEventListener('load', resolve, {once:true});
+              link.addEventListener('error', resolve, {once:true});
+              setTimeout(resolve, 4500);
+            }
           });
         } else {
           const style = document.createElement('style');
-          style.dataset.pjaxPageStyle = 'true';
+          style.dataset.pjaxNextStyle = 'true';
           style.textContent = source.textContent;
           document.head.append(style);
+          staged.push(style);
         }
       }
+
+      return () => {
+        document.title = nextTitle;
+        if (nextDescription !== undefined) {
+          let description = document.querySelector('meta[name="description"]');
+          if (!description) {
+            description = document.createElement('meta');
+            description.name = 'description';
+            document.head.append(description);
+          }
+          description.content = nextDescription;
+        }
+        document.documentElement.lang = nextLang;
+        staged.forEach(node => {
+          if (node.tagName === 'LINK') node.media = node.dataset.originalMedia || 'all';
+          delete node.dataset.pjaxNextStyle;
+        });
+        document.querySelectorAll('link[data-pjax-page-style],style[data-pjax-page-style]').forEach(node => node.remove());
+        staged.forEach(node => { node.dataset.pjaxPageStyle = 'true'; });
+      };
     };
 
     const runPageScripts = async (parsed, pageUrl) => {
@@ -186,8 +210,11 @@
       const footer = document.querySelector('.site-footer');
       if (!header || !footer) throw new Error('Persistent site shell is unavailable');
 
-      await updateHead(parsed, url);
-      if (id !== navigationId) return;
+      const commitHead = await updateHead(parsed, url);
+      if (id !== navigationId) {
+        document.querySelectorAll('[data-pjax-next-style]').forEach(node => node.remove());
+        return;
+      }
 
       window.dispatchEvent(new CustomEvent('mmurrythm:pagewillchange', {detail:{url:url.href}}));
       document.body.className = parsed.body.className;
@@ -211,6 +238,7 @@
         return true;
       });
       incoming.forEach(child => footer.parentNode.insertBefore(document.importNode(child, true), footer));
+      commitHead();
 
       await runPageScripts(parsed, url);
       if (id !== navigationId) return;

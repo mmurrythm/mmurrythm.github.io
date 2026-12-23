@@ -17,3 +17,7 @@
 .article-feature .repo-link:hover,.static-card .repo-link:hover{background:#a92310;color:#fff}
 @media(max-width:760px){.static-grid{grid-template-columns:1fr;gap:14px}.article-shelf{gap:14px}.article-feature>div,.static-card>.article-content{padding:16px}.static-card .article-head{flex-wrap:wrap}.article-feature h2,.static-card h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.article-feature,.static-card{transition:none}}
+
+
+/* Alignment and overflow repair */
+.feed-subscribe{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;margin:0 auto 18px!important;text-align:left}.article-shelf,.static-grid{width:100%;margin-inline:auto!important;justify-items:stretch}.article-feature,.static-card{width:100%;min-width:0;margin:0!important}

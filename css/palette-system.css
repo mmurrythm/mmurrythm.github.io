@@ -32,13 +32,13 @@ html[data-palette],html[data-palette] body{
   min-height:100%;
   background:var(--palette-bg)!important;
   color:var(--palette-ink)!important;
-  color-scheme:inherit;
 }
 html[data-palette] body .background-art,
 html[data-palette] body .ambient,
 html[data-palette] body::before,
 html[data-palette] body::after{
   background-color:var(--palette-bg)!important;
+  background-image:none!important;
 }
 html[data-palette] :is(.site-header,.site-footer){
   background:var(--palette-bg)!important;
@@ -71,7 +71,7 @@ html[data-palette] .site-footer .footer-links a{
   background:var(--palette-panel)!important;color:var(--palette-ink)!important;border-color:var(--palette-line)!important;
 }
 html[data-palette] body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,em,blockquote,figcaption){
-  color:inherit;
+  color:var(--palette-ink)!important;
 }
 html[data-palette] body :is(.card,.preview-card,.academic-strip,.record-card,.skill-item,.profile-widget,.identity-panel,.article,.article-feature,.static-card,.topic,.article-preview,.control-panel,.toolbar,.filter-bar){
   background:var(--palette-panel)!important;

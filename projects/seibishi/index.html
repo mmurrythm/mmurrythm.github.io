@@ -38,6 +38,33 @@ footer{border-color:rgba(10,17,14,.16)!important;color:#47554E!important}
 <link rel="stylesheet" href="/css/typography-system.css?v=20261224-nine-type-2">
 <link rel="stylesheet" href="/css/site-navigation.css?v=20261224-lightdark">
 <link rel="stylesheet" href="/css/palette-system.css?v=20261224-lightdark">
+
+<style id="seibishi-palette-adaptation">
+/* Keep this standalone project in sync with the portfolio's two-state theme. */
+html[data-palette="off-white"]{color-scheme:light}
+html[data-palette="forest-night"]{color-scheme:dark}
+html[data-palette="off-white"] body{background:var(--palette-bg)!important;color:var(--palette-ink)!important}
+html[data-palette="forest-night"] body{background:var(--palette-bg)!important;color:var(--palette-ink)!important}
+html[data-palette] body:before{background:radial-gradient(ellipse at 12% 12%,color-mix(in srgb,var(--palette-panel-soft) 85%,transparent),transparent 42%),radial-gradient(ellipse at 85% 42%,color-mix(in srgb,var(--palette-accent) 12%,transparent),transparent 43%),var(--palette-bg)!important}
+html[data-palette] body:after{background-image:linear-gradient(color-mix(in srgb,var(--palette-muted) 12%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--palette-muted) 12%,transparent) 1px,transparent 1px)!important}
+html[data-palette] body .hero p,
+html[data-palette] body .stage p,
+html[data-palette] body .pad p,
+html[data-palette] body .pad li,
+html[data-palette] body .micro{color:var(--palette-muted)!important}
+html[data-palette] body .pad h2,
+html[data-palette] body .panel h2,
+html[data-palette] body .stage h3,
+html[data-palette] body .brand{color:var(--palette-ink)!important}
+html[data-palette] body .panel{background:var(--palette-panel)!important;border-color:var(--palette-line)!important}
+html[data-palette] body .pad{background:var(--palette-panel)!important}
+html[data-palette] body .tag{color:var(--palette-accent)!important;border-color:var(--palette-line)!important}
+html[data-palette] body .eyebrow,
+html[data-palette] body .gradient{color:var(--palette-accent)!important;-webkit-text-fill-color:var(--palette-accent)!important;background:none!important}
+html[data-palette] body .btn{background:var(--palette-panel-soft)!important;color:var(--palette-ink)!important;border-color:var(--palette-line)!important}
+html[data-palette] body .btn.primary{background:var(--palette-accent)!important;color:var(--palette-accent-ink)!important;border-color:var(--palette-accent)!important}
+html[data-palette] body footer{color:var(--palette-muted)!important;border-color:var(--palette-line)!important}
+</style>
 </head><body>
 <header class="site-header">
     <div class="container navigation">

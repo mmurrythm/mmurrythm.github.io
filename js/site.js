@@ -151,8 +151,8 @@
         const src = script.getAttribute('src') || '';
         return !isShellScript(script, pageUrl) &&
           !['application/ld+json','application/json'].includes(type) &&
-          !/googletagmanager\\.com|google-analytics\\.com/i.test(src) &&
-          !( !src && /\\bgtag\\s*\\(|dataLayer\\s*=/.test(script.textContent) );
+          !/googletagmanager[.]com|google-analytics[.]com/i.test(src) &&
+          !( !src && /gtag[ ]*[(]|dataLayer[ ]*=/.test(script.textContent) );
       });
       for (const source of scripts) {
         const script = document.createElement('script');
@@ -224,7 +224,7 @@
         const parsed = new DOMParser().parseFromString(html, 'text/html');
         if (!parsed.querySelector('body')) throw new Error('Invalid page response');
         const refresh = parsed.querySelector('meta[http-equiv="refresh" i]');
-        const refreshTarget = refresh?.content.match(/url\\s*=\\s*['\"]?([^'\"]+)['\"]?/i)?.[1];
+        const refreshTarget = refresh?.content.match(/url[ ]*=[ ]*['\"]?([^'\"]+)['\"]?/i)?.[1];
         if (refreshTarget) { navigate(new URL(refreshTarget, url), {replace:true}); return; }
         await renderDocument(parsed, url, id);
         if (id !== navigationId) return;

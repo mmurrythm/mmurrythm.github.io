@@ -51,6 +51,22 @@ footer{border-color:rgba(10,17,14,.16)!important;color:#47554E!important}
 <link rel="stylesheet" href="/css/typography-system.css?v=20261224-nine-type-2">
 <link rel="stylesheet" href="/css/site-navigation.css?v=20261224-lightdark">
 <link rel="stylesheet" href="/css/palette-system.css?v=20261224-lightdark">
+<style id="shared-palette-page-adaptation">
+/* Page-owned light-theme overrides must follow the shared site palette. */
+html[data-palette="off-white"]{color-scheme:light}
+html[data-palette="forest-night"]{color-scheme:dark}
+html[data-palette] body{background:var(--palette-bg)!important;color:var(--palette-ink)!important}
+html[data-palette] body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,em,blockquote,figcaption,output){color:var(--palette-ink)!important}
+html[data-palette] body :is(.muted,.description,.lead,.intro,.hint,.micro,.label,.field label,.field output,.legend,.readout,.pad p,.pad li,.prose p,.prose li,.dek,.side a,.cta p,.figure figcaption,.brand-label,.meta){color:var(--palette-muted)!important}
+html[data-palette] body :is(.header,.top,.nav,.nav-links,.panel,.pad,.term,.stat,.controls,.side,.cta,.equation,.figure,.hero-art,.callout,.article-meta span){background-color:var(--palette-panel)!important;color:var(--palette-ink)!important;border-color:var(--palette-line)!important}
+html[data-palette] body :is(button,select,input:not([type=range]),textarea,.btn){background-color:var(--palette-panel-soft)!important;color:var(--palette-ink)!important;border-color:var(--palette-line)!important}
+html[data-palette] body :is(a,.eyebrow,.meta,.pill,.tag,.field output){color:var(--palette-accent)!important}
+html[data-palette] body :is(.primary,.btn.primary,.action.primary,.psychedelic-portal-link){background:var(--palette-accent)!important;color:var(--palette-accent-ink)!important;border-color:var(--palette-accent)!important}
+html[data-palette] body :is(.gradient,h1 span){background:none!important;color:var(--palette-accent)!important;-webkit-text-fill-color:var(--palette-accent)!important}
+html[data-palette] body :is(canvas,svg,img,video){color:initial}
+html[data-palette] body :is(.stage,#scene,.simulation-window){color:var(--palette-ink)}
+html[data-palette] body :is(.stage,#scene,.simulation-window) canvas{background:transparent}
+</style>
 </head><body>
 <header class="site-header">
     <div class="container navigation">

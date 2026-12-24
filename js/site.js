@@ -130,7 +130,8 @@
       const nextLang = parsed.documentElement.lang || 'en';
       const staged = [];
 
-      /* Load destination styles while the current page remains fully styled. */
+      /* Stage all destination styles concurrently; never serialize network waits. */
+      const stylesheetLoads = [];
       for (const source of [...parsed.querySelectorAll('link[rel~="stylesheet"],style')]) {
         if (source.matches('link[rel~="stylesheet"]')) {
           const href = new URL(source.getAttribute('href'), pageUrl).href;
@@ -144,16 +145,16 @@
           if (source.media) link.dataset.originalMedia = source.media;
           if (source.crossOrigin) link.crossOrigin = source.crossOrigin;
           if (source.integrity) link.integrity = source.integrity;
+          const loaded = new Promise(resolve => {
+            if (link.sheet) return resolve();
+            link.addEventListener('load', resolve, {once:true});
+            link.addEventListener('error', resolve, {once:true});
+            /* A single bounded fallback prevents a stalled request freezing navigation. */
+            setTimeout(resolve, 2500);
+          });
           document.head.append(link);
           staged.push(link);
-          await new Promise(resolve => {
-            if (link.sheet) resolve();
-            else {
-              link.addEventListener('load', resolve, {once:true});
-              link.addEventListener('error', resolve, {once:true});
-              setTimeout(resolve, 4500);
-            }
-          });
+          stylesheetLoads.push(loaded);
         } else {
           const style = document.createElement('style');
           style.dataset.pjaxNextStyle = 'true';
@@ -162,6 +163,7 @@
           staged.push(style);
         }
       }
+      await Promise.all(stylesheetLoads);
 
       return () => {
         document.title = nextTitle;

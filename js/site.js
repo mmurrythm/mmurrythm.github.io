@@ -51,9 +51,19 @@
     }
 
     const currentPath = normalizePath(location.pathname);
+    const navSectionFor = path => {
+      const p = normalizePath(path);
+      if (p === '/' || p === '/index.html') return 'home';
+      if (p === '/projects.html' || p.startsWith('/projects/')) return 'projects';
+      if (p === '/blogs.html' || p === '/blog.html' || p.startsWith('/blogs/') || p.startsWith('/blog/')) return 'blogs';
+      if (p === '/academics.html' || p.startsWith('/academics/')) return 'academics';
+      return p;
+    };
+    const activeSection = navSectionFor(currentPath);
     header?.querySelectorAll('.nav-links a').forEach(link => {
-      const target = normalizePath(new URL(link.href, location.href).pathname);
-      if (new URL(link.href, location.href).origin === location.origin && target === currentPath) {
+      const targetUrl = new URL(link.href, location.href);
+      const target = normalizePath(targetUrl.pathname);
+      if (targetUrl.origin === location.origin && navSectionFor(target) === activeSection) {
         link.setAttribute('aria-current', 'page');
       } else {
         link.removeAttribute('aria-current');
@@ -288,7 +298,15 @@
         }
         document.querySelectorAll('.site-header .nav-links a').forEach(link => {
           const target = new URL(link.href, location.href);
-          if (target.origin === location.origin && target.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') === location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '')) link.setAttribute('aria-current','page');
+          const section = path => {
+            const p = normalizePath(path);
+            if (p === '/' || p === '/index.html') return 'home';
+            if (p === '/projects.html' || p.startsWith('/projects/')) return 'projects';
+            if (p === '/blogs.html' || p === '/blog.html' || p.startsWith('/blogs/') || p.startsWith('/blog/')) return 'blogs';
+            if (p === '/academics.html' || p.startsWith('/academics/')) return 'academics';
+            return p;
+          };
+          if (target.origin === location.origin && section(target.pathname) === section(location.pathname)) link.setAttribute('aria-current','page');
           else link.removeAttribute('aria-current');
         });
       } catch (error) {

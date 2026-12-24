@@ -32,17 +32,12 @@ h3{font-size:10px;font-weight:700;color:var(--ac);margin:15px 0 7px;border-botto
 #bar{position:absolute;top:8px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10;padding:7px 10px;background:rgba(5,10,18,.86);border:1px solid var(--ln);backdrop-filter:blur(18px);min-height:48px}
 .simulation-label{color:var(--ink);font:700 10px ui-monospace,monospace;letter-spacing:.12em;white-space:nowrap}
 .simulation-label span{color:var(--ac);padding:0 5px}
-#bar .tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
-#bar .notes-link{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid rgba(185,154,255,.32);color:var(--S);font:9px ui-monospace,monospace;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
-#bar .notes-link:hover{background:rgba(185,154,255,.08);border-color:var(--S)}
-@media(max-width:520px){#bar{flex-wrap:wrap;justify-content:space-between}.simulation-label{font-size:9px}#bar .tools{margin-left:auto}#bar .notes-link{padding:6px 7px;font-size:8px}#bar button{padding:6px 7px;font-size:10px}}
 .pn::-webkit-scrollbar{width:6px}.pn::-webkit-scrollbar-track{background:transparent}.pn::-webkit-scrollbar-thumb{background:rgba(255,74,42,.22);border-radius:8px}.pn::-webkit-scrollbar-thumb:hover{background:rgba(255,74,42,.42)}
 .pn{scrollbar-color:rgba(255,74,42,.3) transparent;scrollbar-width:thin}
 input[type=range]{cursor:ew-resize}
 label{gap:12px;line-height:1.5}
 .eq{transition:border-color .2s ease,background .2s ease}.eq:hover{border-color:rgba(255,74,42,.34);background:rgba(255,74,42,.035)}
 #osc{border-radius:2px;background:rgba(3,9,17,.42)}
-#bar button{white-space:nowrap}
 
 @media(max-width:800px){.simulation-window{width:calc(100% - 24px);height:62vh;min-height:420px;margin:18px auto 14px}.simulation-panels{width:calc(100% - 24px);grid-template-columns:1fr;gap:12px}.simulation-panels .pn{padding:13px}#bar{left:6px;right:6px;gap:6px;padding:6px}.simulation-window #ins{font-size:8px}}
 
@@ -108,10 +103,7 @@ footer{border-color:var(--palette-line)!important;color:var(--palette-muted)!imp
     <a class="psychedelic-portal-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marufbd24fb@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Muhammed Maruf-Ur-Rashid"><span>CONTACT / COLLABORATE</span><span aria-hidden="true">↗</span></a>
     </div>
   </header>
-<section class="simulation-window" id="simulation-window" aria-label="Interactive Maxwell field simulation"><div id="bar">
-<span class="simulation-label">MAXWELL FIELD LAB <span aria-hidden="true">/</span> LIVE SIMULATION</span>
-<div class="tools"><a class="notes-link" href="../blogs/maxwell-field/" title="Read the Maxwell Field Lab notes">FIELD NOTES ↗</a><button id="bL" aria-controls="L" aria-expanded="true">Build</button><button id="bR" aria-controls="R" aria-expanded="true">Maxwell</button></div>
-</div>
+<section class="simulation-window" id="simulation-window" aria-label="Interactive Maxwell field simulation">
 <div id="ins">Drag: orbit · Right-drag: pan · Scroll: zoom · Click a source to select it · W / E: move / rotate</div>
 </section>
 <div class="simulation-panels" aria-label="Simulation control panels"><div id="L" class="pn">

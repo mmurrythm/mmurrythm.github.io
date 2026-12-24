@@ -1,0 +1,35 @@
+/* First-four-page layout contract: one shared content rail and consistent gutters. */
+:root{--page-content-width:1100px;--page-gutter:40px}
+body main.container,
+body main.container > .container,
+body main > .container,
+body main > .hero.container,
+body main > .section.container{
+  box-sizing:border-box!important;
+  width:min(var(--page-content-width),calc(100% - var(--page-gutter)))!important;
+  max-width:var(--page-content-width)!important;
+  margin-inline:auto!important;
+}
+body main.container > .intro,
+body main.container > section:not(.intro),
+body main > .hero.container,
+body main > .section.container{min-width:0}
+body main.container > .intro{width:100%;max-width:850px;margin-inline:0}
+body main.container > .intro + section,
+body main.container > .feed-subscribe,
+body main.container > .article-shelf,
+body main.container > .projects,
+body main.container > .skills-section,
+body main.container > .section{width:100%;max-width:none;min-width:0}
+body main.container :is(.projects,.article-shelf,.static-grid,.skills-list,.record-strip){box-sizing:border-box;min-width:0}
+body main.container :is(.projects,.article-shelf,.static-grid,.skills-list){margin-inline:0!important}
+body main.container :is(.projects,.article-shelf,.static-grid,.skills-list)>*{min-width:0}
+body main > .hero.container{grid-template-columns:minmax(0,29%) minmax(0,1fr)}
+body main > .section.container{padding-inline:0}
+@media(max-width:760px){
+  :root{--page-gutter:32px}
+  body main.container,body main.container > .container,body main > .container,
+  body main > .hero.container,body main > .section.container{width:calc(100% - var(--page-gutter))!important}
+  body main.container > .intro{max-width:100%}
+  body main > .hero.container{grid-template-columns:minmax(0,1fr)}
+}

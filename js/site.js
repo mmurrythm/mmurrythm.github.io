@@ -297,6 +297,8 @@
     };
 
     document.addEventListener('click', event => {
+      /* Standalone WebGL experiments opt out: their renderer lifecycle and page-owned CSS require a full document navigation. */
+      if (document.body.hasAttribute('data-pjax-off')) return;
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest('a[href]');
       if (!link || link.target || link.hasAttribute('download') || link.getAttribute('rel')?.includes('external')) return;

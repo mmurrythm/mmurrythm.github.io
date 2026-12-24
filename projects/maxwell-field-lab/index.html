@@ -263,7 +263,7 @@ $('clr').onclick=clearAll;
 $('tg').onchange=e=>{const v=e.target.value;if(v==='src'){if(sel)tc.attach(sel.mesh)}else tc.attach({probe,gauss,pick}[v])};
 $('md').onclick=()=>{const m=tc.mode==='translate'?'rotate':'translate';tc.setMode(m);$('md').textContent='Mode: '+(m==='translate'?'move':'rotate')};
 window.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea,button,[contenteditable="true"]'))return;if(e.key==='w'||e.key==='e'){tc.setMode(e.key==='w'?'translate':'rotate');$('md').textContent='Mode: '+(e.key==='w'?'move':'rotate')}},{signal});
-$('bL').onclick=()=>{const hidden=$('L').classList.toggle('h');$('bL').setAttribute('aria-expanded',String(!hidden))};$('bR').onclick=()=>{const hidden=$('R').classList.toggle('h');$('bR').setAttribute('aria-expanded',String(!hidden))};
+
 
 const ray=new THREE.Raycaster(),ms=new THREE.Vector2();
 rd.domElement.addEventListener('pointerdown',e=>{const rect=rd.domElement.getBoundingClientRect();if(!rect.width||!rect.height)return;

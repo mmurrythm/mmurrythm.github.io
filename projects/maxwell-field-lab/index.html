@@ -17,14 +17,15 @@
 <style>
 :root{--bg:#000000;--pn:rgba(7,16,29,.88);--ink:#edf2e9;--mu:#a8b9aa;--ln:rgba(255,74,42,.2);--ac:#FF4A2A;--E:#ffb36b;--B:#FF4A2A;--S:#ff9272;--ok:#69dbb0;--wn:#ffd166;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme=dark]{--bg:#000000;--pn:rgba(7,16,29,.9);--ink:#edf2e9;--mu:#a8b9aa;--ln:rgba(255,74,42,.2);--ac:#FF4A2A;--E:#ffb36b;--B:#FF4A2A;--S:#ff9272;--ok:#69dbb0;--wn:#ffd166;color-scheme:dark}
-*{box-sizing:border-box;margin:0}html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:13px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden}
+*{box-sizing:border-box;margin:0}html,body{min-height:100%;height:auto}
+body{background:var(--bg);color:var(--ink);font:13px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden;overflow-y:auto}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:none;mix-blend-mode:normal}
-#cv{position:fixed;inset:0;display:block;width:100vw;height:100vh;z-index:2;pointer-events:auto;outline:0}
-.pn{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));width:min(320px,calc(100vw - 20px));max-height:calc(100% - 126px - env(safe-area-inset-top,0px));overflow:auto;background:var(--pn);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:3px;padding:14px;z-index:5;box-shadow:0 18px 60px rgba(0,0,0,.22)}
+#cv{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:auto;outline:0}
+.simulation-window{position:relative;isolation:isolate;width:min(1440px,calc(100% - 44px));height:min(780px,calc(100vh - 150px));min-height:620px;margin:28px auto 36px;overflow:hidden;background:#000;border:1px solid var(--palette-line,rgba(255,255,255,.18));border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.18)}
+.pn{position:absolute;top:68px;width:min(320px,calc(100vw - 20px));max-height:calc(100% - 126px);overflow:auto;background:var(--pn);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:3px;padding:14px;z-index:5;box-shadow:0 18px 60px rgba(0,0,0,.22)}
 #L{left:10px}#R{right:10px;width:min(370px,calc(100vw - 20px))}.pn.h{display:none}
 h3{font-size:10px;font-weight:700;color:var(--ac);margin:15px 0 7px;border-bottom:1px solid var(--ln);padding-bottom:6px;text-transform:uppercase;letter-spacing:.12em}h3:first-child{margin-top:0}
-#bar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10;padding:7px 10px;background:rgba(5,10,18,.86);border:1px solid var(--ln);backdrop-filter:blur(18px);min-height:48px}
+#bar{position:absolute;top:8px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10;padding:7px 10px;background:rgba(5,10,18,.86);border:1px solid var(--ln);backdrop-filter:blur(18px);min-height:48px}
 #bar .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-size:11px;font-weight:750;letter-spacing:.13em;white-space:nowrap}
 #bar .brand img{width:29px;height:29px;object-fit:cover;border:1px solid var(--ln);border-radius:4px}
 #bar .brand small{display:block;color:var(--mu);font:8px ui-monospace,monospace;letter-spacing:.1em;margin-top:2px}
@@ -41,7 +42,8 @@ label{gap:12px;line-height:1.5}
 .eq{transition:border-color .2s ease,background .2s ease}.eq:hover{border-color:rgba(255,74,42,.34);background:rgba(255,74,42,.035)}
 #osc{border-radius:2px;background:rgba(3,9,17,.42)}
 #bar button{white-space:nowrap}
-@media(min-width:1100px){.pn{max-height:calc(100% - 132px - env(safe-area-inset-top,0px))}}
+@media(min-width:1100px){.pn{max-height:calc(100% - 132px)}}
+@media(max-width:700px){.simulation-window{width:calc(100% - 24px);height:850px;min-height:850px;margin:18px auto 28px}.pn{top:64px;max-height:calc(100% - 132px)}#L{left:6px}#R{right:6px}#bar{left:6px;right:6px;gap:6px;padding:6px}.simulation-window #ins{font-size:8px}}
 
 button,select{font:inherit;color:var(--ink);background:rgba(10,24,40,.9);border:1px solid var(--ln);border-radius:3px;padding:6px 9px;cursor:pointer;transition:border-color .18s ease,background .18s ease}
 button:hover,select:hover{border-color:rgba(255,74,42,.55)}
@@ -56,7 +58,7 @@ input[type=range]{width:100%;accent-color:var(--ac);margin:2px 0 8px}
 .n{font:11.5px ui-monospace,Menlo,Consolas,monospace;color:var(--mu);white-space:pre-wrap}.n i{font-style:normal;color:var(--ink)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px}
 #sel{transition:opacity .2s}
-#ins{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:9px ui-monospace,monospace;letter-spacing:.03em;color:var(--mu);z-index:4;pointer-events:none;width:max-content;max-width:90vw;text-align:center;background:rgba(5,10,18,.78);border:1px solid var(--ln);padding:5px 10px}
+#ins{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:9px ui-monospace,monospace;letter-spacing:.03em;color:var(--mu);z-index:4;pointer-events:none;width:max-content;max-width:90vw;text-align:center;background:rgba(5,10,18,.78);border:1px solid var(--ln);padding:5px 10px}
 #osc{width:100%;height:70px;border:1px solid var(--ln);border-radius:6px;display:block}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -76,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--ac);margin:2px 0 8px}
 :root{--bg:#000000!important;--pn:var(--palette-panel,rgba(7,16,29,.92))!important;--ink:var(--palette-ink,#edf2e9)!important;--mu:var(--palette-muted,#a8b9aa)!important;--ln:var(--palette-line,rgba(255,255,255,.18))!important;--ac:var(--palette-accent,#FF4A2A)!important}
 html{color-scheme:dark;scroll-behavior:smooth}
 html[data-palette] body{background:#000!important;color:var(--palette-ink)!important}
-#cv{background:#000!important;display:block!important;visibility:visible!important;opacity:1!important;z-index:2!important}
+#cv{background:#000!important;display:block!important;visibility:visible!important;opacity:1!important;z-index:0!important}
 .pn,#bar,#ins{background:var(--palette-panel,rgba(7,16,29,.92))!important;color:var(--palette-ink,#edf2e9)!important;border-color:var(--palette-line,rgba(255,255,255,.18))!important}
 #bar .brand,#bar .navlinks a,#bar .brand small,.pn label,.pn h3,#ins{color:var(--palette-ink,#edf2e9)!important}
 #bar .navlinks a:hover{color:var(--palette-accent,#FF4A2A)!important}
@@ -104,7 +106,7 @@ footer{border-color:var(--palette-line)!important;color:var(--palette-muted)!imp
     <a class="psychedelic-portal-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marufbd24fb@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Muhammed Maruf-Ur-Rashid"><span>CONTACT / COLLABORATE</span><span aria-hidden="true">↗</span></a>
     </div>
   </header>
-<div id="bar">
+<section class="simulation-window" id="simulation-window" aria-label="Interactive Maxwell field simulation"><div id="bar">
 <a class="brand" href="https://mmurrythm.github.io/" aria-label="MMURRYTHM home"><img src="../assests/logo.png" alt="MMURRYTHM logo" width="264" height="264"><span>MMURRYTHM<span style="color:var(--ac)">.</span><small>PERSONAL LABORATORY</small></span></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="https://mmurrythm.github.io/">HOME</a><a href="../projects.html">PROJECTS</a><a href="../academics.html">ACADEMICS</a><a href="../blogs.html">BLOGS</a><a href="../blogs.html">BLOGS</a></nav>
 <div class="tools"><a class="notes-link" href="../blogs/maxwell-field/" title="Read the Maxwell Field Lab notes">FIELD NOTES ↗</a><button id="bL" aria-controls="L" aria-expanded="true">Build</button><button id="bR" aria-controls="R" aria-expanded="true">Maxwell</button></div>
@@ -131,6 +133,7 @@ footer{border-color:var(--palette-line)!important;color:var(--palette-muted)!imp
 <div class="n"><span style="color:var(--B)">━</span> Φ_B   <span style="color:var(--S)">━</span> EMF = −N dΦ_B/dt</div>
 </div>
 <div id="ins">Drag: orbit · Right-drag: pan · Scroll: zoom · Click a source to select it · W / E: move / rotate</div>
+</section>
 <script>
 const $=id=>document.getElementById(id),cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const MU0=4*Math.PI,EPS0=1/MU0,TAU=6.2832,V3=THREE.Vector3;
@@ -150,7 +153,7 @@ const fm=()=>EQ.forEach(([,i,d],k)=>$('f'+k).innerHTML=P.diff?d:i);fm();
 // ---------- scene ----------
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0,.012);
 const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,600);cam.position.set(13,10,17);
-const rd=new THREE.WebGLRenderer({antialias:true});rd.setSize(innerWidth,innerHeight);rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.domElement.id='cv';const shellHeader=document.querySelector('.site-header');if(shellHeader)shellHeader.after(rd.domElement);else document.body.prepend(rd.domElement);
+const rd=new THREE.WebGLRenderer({antialias:true});const simWindow=$('simulation-window');rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.domElement.id='cv';simWindow.prepend(rd.domElement);
 const oc=new THREE.OrbitControls(cam,rd.domElement);oc.enableDamping=true;
 const tc=new THREE.TransformControls(cam,rd.domElement);tc.size=.8;scene.add(tc);
 tc.addEventListener('dragging-changed',e=>oc.enabled=!e.value);
@@ -269,7 +272,7 @@ if(innerWidth<860){$('R').classList.add('h');$('bR').setAttribute('aria-expanded
 const ray=new THREE.Raycaster(),ms=new THREE.Vector2();
 rd.domElement.addEventListener('pointerdown',e=>{ms.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ms,cam);
 const h=ray.intersectObjects([...S.map(s=>s.mesh),probe])[0];if(!h)return;if(h.object===probe){tc.attach(probe);$('tg').value='probe'}else select(h.object.userData.s)});
-addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight);if(innerWidth<860){$('R').classList.add('h');$('bR').setAttribute('aria-expanded','false')}else{$('R').classList.remove('h');$('bR').setAttribute('aria-expanded','true')}if(innerWidth<560){$('L').classList.add('h');$('bL').setAttribute('aria-expanded','false')}else{$('L').classList.remove('h');$('bL').setAttribute('aria-expanded','true')}});
+addEventListener('resize',()=>{const w=simWindow.clientWidth,h=simWindow.clientHeight;cam.aspect=w/h;cam.updateProjectionMatrix();rd.setSize(w,h);if(innerWidth<860){$('R').classList.add('h');$('bR').setAttribute('aria-expanded','false')}else{$('R').classList.remove('h');$('bR').setAttribute('aria-expanded','true')}if(innerWidth<560){$('L').classList.add('h');$('bL').setAttribute('aria-expanded','false')}else{$('L').classList.remove('h');$('bL').setAttribute('aria-expanded','true')}});
 
 // ---------- presets ----------
 const PR={

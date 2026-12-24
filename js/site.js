@@ -147,10 +147,12 @@
           if (source.integrity) link.integrity = source.integrity;
           const loaded = new Promise(resolve => {
             if (link.sheet) return resolve();
-            link.addEventListener('load', resolve, {once:true});
-            link.addEventListener('error', resolve, {once:true});
+            let timeout;
+            const finish = () => { clearTimeout(timeout); resolve(); };
+            link.addEventListener('load', finish, {once:true});
+            link.addEventListener('error', finish, {once:true});
             /* A single bounded fallback prevents a stalled request freezing navigation. */
-            setTimeout(resolve, 2500);
+            timeout = setTimeout(finish, 2500);
           });
           document.head.append(link);
           staged.push(link);

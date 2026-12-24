@@ -152,8 +152,8 @@ const fm=()=>EQ.forEach(([,i,d],k)=>$('f'+k).innerHTML=P.diff?d:i);fm();
 
 // ---------- scene ----------
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0,.012);
-const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,600);cam.position.set(13,10,17);
-const rd=new THREE.WebGLRenderer({antialias:true});const simWindow=$('simulation-window');rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.domElement.id='cv';simWindow.prepend(rd.domElement);
+const simWindow=$('simulation-window');const cam=new THREE.PerspectiveCamera(55,simWindow.clientWidth/simWindow.clientHeight,.1,600);cam.position.set(13,10,17);
+const rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(simWindow.clientWidth,simWindow.clientHeight,false);rd.domElement.id='cv';simWindow.prepend(rd.domElement);
 const oc=new THREE.OrbitControls(cam,rd.domElement);oc.enableDamping=true;
 const tc=new THREE.TransformControls(cam,rd.domElement);tc.size=.8;scene.add(tc);
 tc.addEventListener('dragging-changed',e=>oc.enabled=!e.value);

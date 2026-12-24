@@ -75,6 +75,8 @@ input[type=range]{width:100%;accent-color:var(--ac);margin:2px 0 8px}
 :root{--bg:#000000!important;--pn:var(--palette-panel,rgba(7,16,29,.92))!important;--ink:var(--palette-ink,#edf2e9)!important;--mu:var(--palette-muted,#a8b9aa)!important;--ln:var(--palette-line,rgba(255,255,255,.18))!important;--ac:var(--palette-accent,#FF4A2A)!important}
 html{color-scheme:dark;scroll-behavior:smooth}
 html[data-palette] body{background:#000!important;color:var(--palette-ink)!important}
+/* The global palette stylesheet paints body::after as an opaque full-screen layer. Disable that site-wide overlay on this isolated WebGL page; otherwise it covers the simulation as soon as the palette initializes (the brief splash-then-blank failure). */
+html:has(#cv) body::after{display:none!important;content:none!important;background:none!important}
 #cv{background:#000!important;display:block!important;visibility:visible!important;opacity:1!important;z-index:0!important}
 .pn,#bar,#ins{background:var(--palette-panel,rgba(7,16,29,.92))!important;color:var(--palette-ink,#edf2e9)!important;border-color:var(--palette-line,rgba(255,255,255,.18))!important}
 .simulation-label,.pn label,.pn h3,#ins{color:var(--palette-ink,#edf2e9)!important}

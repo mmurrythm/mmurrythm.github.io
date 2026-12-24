@@ -73,22 +73,17 @@ input[type=range]{width:100%;accent-color:var(--ac);margin:2px 0 8px}
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MMURRYTHM Personal Laboratory: Code, Science, Design">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mmurrythm.github.io/assests/og-card.svg">
 <style id="portfolio-project-theme">
-:root{--bg:#fff!important;--ink:#0A110E!important;--text:#0A110E!important;--muted:#47554E!important;--panel:#f4f6f4!important;--panel-2:#f4f6f4!important;--pn:#f4f6f4!important;--line:rgba(10,17,14,.16)!important;--ln:rgba(10,17,14,.16)!important;--cyan:#C72F16!important;--violet:#C72F16!important;--accent:#C72F16!important;--ac:#C72F16!important;--mono:Consolas,monospace}
-html{color-scheme:light;scroll-behavior:smooth}
-body{background:#fff!important;color:#0A110E!important;font-family:Arial,Helvetica,sans-serif!important}
-a{color:#C72F16}
-a:hover{color:#9F2514}
-.site-header,.header,.top{background:rgba(255,255,255,.94)!important;border-color:rgba(10,17,14,.16)!important;color:#0A110E!important;backdrop-filter:blur(18px)}
-.site-header a,.header a,.top a,.brand,.brand-name{color:#0A110E}
-.site-header .nav-links a,.header nav a,.top nav a{color:#47554E}
-.site-header .nav-links a[aria-current=page],.header nav a[aria-current=page],.top nav a[aria-current=page]{color:#C72F16;text-decoration:underline;text-underline-offset:7px}
-.psychedelic-portal-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:11px 15px;border:1px solid rgba(199,47,22,.45);border-radius:2px;background:#FF4A2A;color:#fff!important;font:700 10px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-decoration:none}
-.psychedelic-portal-link:hover{background:#C72F16;color:#fff!important}
-button,.button,.action{font-family:Arial,Helvetica,sans-serif}
-:focus-visible{outline-color:#C72F16!important}
-::selection{background:#FF4A2A;color:#fff}
-.skip-link{background:#FF4A2A!important;color:#fff!important}
-footer{border-color:rgba(10,17,14,.16)!important;color:#47554E!important}
+/* The simulation field remains pitch black; interface surfaces follow the site palette. */
+:root{--bg:#000000!important;--pn:var(--palette-panel,rgba(7,16,29,.92))!important;--ink:var(--palette-ink,#edf2e9)!important;--mu:var(--palette-muted,#a8b9aa)!important;--ln:var(--palette-line,rgba(255,255,255,.18))!important;--ac:var(--palette-accent,#FF4A2A)!important}
+html{color-scheme:dark;scroll-behavior:smooth}
+html[data-palette] body{background:#000!important;color:var(--palette-ink)!important}
+#cv{background:#000!important}
+.pn,#bar,#ins{background:var(--palette-panel,rgba(7,16,29,.92))!important;color:var(--palette-ink,#edf2e9)!important;border-color:var(--palette-line,rgba(255,255,255,.18))!important}
+#bar .brand,#bar .navlinks a,#bar .brand small,.pn label,.pn h3,#ins{color:var(--palette-ink,#edf2e9)!important}
+#bar .navlinks a:hover{color:var(--palette-accent,#FF4A2A)!important}
+button,select{background:var(--palette-panel-soft,var(--palette-panel,#111E17))!important;color:var(--palette-ink,#edf2e9)!important;border-color:var(--palette-line,rgba(255,255,255,.18))!important}
+button.p{background:linear-gradient(105deg,#FF4A2A,#ff9272)!important;color:#04101b!important;border:0!important}
+footer{border-color:var(--palette-line)!important;color:var(--palette-muted)!important}
 </style>
 <link rel="stylesheet" href="/css/typography-system.css?v=20261224-nine-type-2">
 <link rel="stylesheet" href="/css/site-navigation.css?v=20261224-lightdark">
